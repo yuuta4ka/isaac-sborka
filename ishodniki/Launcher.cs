@@ -293,7 +293,7 @@ public class Most
 
 class Okno : Form
 {
-    readonly WebBrowser wb = new WebBrowser(); readonly Dvizhok d; readonly string ui, startStranica, startTema, zhurnal; bool zanyat, gotovo;
+    readonly WebBrowser wb = new WebBrowser(); readonly Dvizhok d; readonly string ui, startStranica, startTema, zhurnal; bool zanyat, gotovo, zakryvayu;
 
     public Okno(Dvizhok dv, string stranica, string tem, string zh)
     {
@@ -307,7 +307,7 @@ class Okno : Form
         wb.Navigating += delegate(object s, WebBrowserNavigatingEventArgs e) { if (gotovo) e.Cancel = true; };
         wb.NewWindow += delegate(object s, System.ComponentModel.CancelEventArgs e) { e.Cancel = true; };
         Controls.Add(wb); wb.Navigate(Path.Combine(ui, "index.html"));
-        FormClosing += delegate(object s, FormClosingEventArgs e) { if (zanyat && e.CloseReason == CloseReason.UserClosing && MessageBox.Show(this, "Сборка ещё ставится. Точно закрыть?", "Погодите!", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) e.Cancel = true; };
+        FormClosing += delegate(object s, FormClosingEventArgs e) { if (zanyat && gotovo && !zakryvayu && e.CloseReason == CloseReason.UserClosing) { e.Cancel = true; Js("okoshko", "Погодите!", "Лаунчер ещё работает. Точно закрыть?", "zakryt-da"); } };
         FormClosed += delegate { try { Directory.Delete(ui, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } };
         d.Log = delegate(string v, string t) { Js("log", v, t); }; d.Polosa = delegate(int p, string t) { Js("polosa", p, t); };
     }
@@ -361,8 +361,9 @@ class Okno : Form
 
     public void Nazhal(string chto)
     {
+        if (chto == "zakryt-da") { zakryvayu = true; Close(); return; }
         if (zanyat) return;
-        if (chto == "vernut" && MessageBox.Show(this, "Вернуть оригинальный exe игры? Моды в онлайне перестанут работать, пока вы не нажмёте «Играть» снова.", "Точно?", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        if (chto == "vernut") { Js("okoshko", "Точно?", "Вернуть оригинальный exe игры? Моды в онлайне перестанут работать, пока вы не нажмёте «Играть» снова.", "vernut-da"); return; }
         Js("chisto");
         switch (chto)
         {
@@ -370,7 +371,7 @@ class Okno : Form
             case "proverit": V_fone("Проверяю...", delegate { bool ok = d.Zapustit("-CheckOnly") == 0; d.Polosa(ok ? 100 : 0, ok ? "Всё в порядке" : "Нажмите «Поставить заново»"); }); break;
             case "postavit": V_fone("Ставлю...", delegate { if (!d.Hozyain) d.Obnovit(); bool ok = d.Postavit(); d.Polosa(ok ? 100 : 0, ok ? "Готово" : "Не получилось"); }); break;
             case "opisaniya": V_fone("Секундочку...", delegate { d.VyklyuchitOpisaniya(); }); break;
-            case "vernut": V_fone("Возвращаю...", delegate { d.Zapustit("-Restore"); }); break;
+            case "vernut-da": V_fone("Возвращаю...", delegate { d.Zapustit("-Restore"); }); break;
             case "yarlyk": V_fone("Секундочку...", delegate { Dvizhok.Yarlyk(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Dvizhok.Exe); d.Log("ok", "Ярлык на рабочем столе."); }); break;
             case "vylozhit": if (d.Hozyain) V_fone("Выкладываю...", delegate { int rc = d.Skript(Path.Combine(d.Papka, "vylozhit.ps1"), "", delegate(string s) { string t = s.Trim(); if (t.Length > 0) d.Log(t.StartsWith("[OK]") ? "ok" : t.StartsWith("[!!]") ? "bad" : t.StartsWith("[i]") ? "note" : "", t); }); d.Log(rc == 0 ? "ok" : "bad", rc == 0 ? "Готово! Друг получит сборку, когда нажмёт «Играть»." : "Не выложено."); }); break;
             case "ustanovit": V_fone("Ставлю...", delegate { string cel = Dvizhok.Ustanovit(); BeginInvoke(new Action(delegate { zanyat = false; Program.Otpustit(); Process.Start(cel); Close(); })); }); break;

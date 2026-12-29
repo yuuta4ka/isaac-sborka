@@ -49,7 +49,13 @@ table.poch { width: 100%; border-spacing: 0 4px; } table.poch td { vertical-alig
 #foto-s { font-family: "Courier New"; font-size: 11px; text-align: center; min-height: 15px; } #m-opis { margin: 6px 0; font-size: 14px; }
 .snezhok { position: absolute; color: #FFF; font-family: Arial; z-index: 5; pointer-events: none; } .sled { position: absolute; font-family: Arial; z-index: 9; pointer-events: none; }
 
+/* окошко с сообщением, внутри лаунчера */
+#ten { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; background: rgba(0,0,0,0.45); -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; }
+#ok-o { width: 380px; } #ok-o .telo { padding: 12px !important; } #ok-r { display: flex; -ms-flex-align: center; align-items: center; } #ok-t { -ms-flex: 1 1 0px; flex: 1 1 0px; margin-left: 14px; font-size: 15px; } #ok-k { text-align: center; margin-top: 12px; } #ok-k input { min-width: 90px !important; margin: 0 5px; font-size: 14px !important; }
+.win95 #ok-t { font-size: 13px; } .win95 #ok-k input { font-size: 12px !important; }
+
 /* ---------- Тема 1: Колхоз ---------- */
+
 body.kolhoz { background: #05052A url(fon.gif); color: #FFF; font-family: "Comic Sans MS", cursive; scrollbar-base-color: #800080; scrollbar-arrow-color: #FFFF00; scrollbar-track-color: #200040; }
 .kolhoz a { color: #00FFFF; } .kolhoz a:hover { color: #FFFF00; background: #FF00FF; }
 .kolhoz #b-menu img.t-k { display: inline-block !important; } .kolhoz .okno { border: 4px ridge #FF00FF; background: #1A0A4A; } .kolhoz .zag { background: #800080; color: #FFFF00; font-weight: bold; text-align: center; padding: 2px; border-bottom: 2px solid #FF00FF; } .kolhoz .telo { padding: 6px; }
@@ -185,7 +191,17 @@ function zagruzka(url, imya) {
   };
   im.src = url;
 }
-function golos() { alert('Спасибо! Ваш голос очень важен для нас!!!'); return false; }
+// Окошко внутри лаунчера. da - что нажать, если ответили «Да»; без него одна кнопка OK.
+var otvet = null;
+function okoshko(zag, t, da) {
+  pole('ok-z', zag); pole('ok-t', t); otvet = da || null; var k = $('ok-k'); k.innerHTML = '';
+  function kn(nadpis, f) { var b = document.createElement('input'); b.type = 'button'; b.className = 'knopa2'; b.setAttribute('data-v', '1'); b.value = nadpis; b.onclick = f; k.appendChild(b); return b; }
+  if (da) kn('Да', soglasen); (kn(da ? 'Нет' : 'OK', zakryt)).focus(); $('ten').style.display = 'flex';
+}
+function zakryt() { $('ten').style.display = 'none'; otvet = null; return false; }
+function soglasen() { var d = otvet; zakryt(); if (d) window.external.Nazhal(d); return false; }
+document.onkeydown = function (v) { v = v || window.event; if ($('ten').style.display == 'flex' && v.keyCode == 27) zakryt(); };
+function golos() { okoshko('Опрос', 'Спасибо! Ваш голос очень важен для нас!!!'); return false; }
 // Снег зимой, хвостик за мышкой всегда
 var sn = [], zv = [], mx = 0, my = 0, zi = 0, zima = false;
 function sneg0() { var da = zima && document.body.className.indexOf('win95') < 0; for (var i = 0; i < sn.length; i++) sn[i].e.style.display = da ? '' : 'none'; vidno('ng', zima); vidno('elka', zima); }
@@ -247,6 +263,7 @@ function start(zim) {
   <div data-b="niz"></div>
 </div>
 
+<div id="ten"><div id="ok-o" class="okno"><div class="zag"><span class="zk"><i onclick="zakryt()" style="cursor:pointer">x</i></span><span id="ok-z"></span></div><div class="telo"><div id="ok-r"><img class="pix" src="pk-lico.png" width="64" height="64"><div id="ok-t"></div></div><div id="ok-k"></div></div></div></div>
 </div>
 
 <div style="display:none">
