@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Лаунчер Сборки Айзека</title>
+<style>
+/* ---------- Общее: сцена 820x790 растягивается вместе с окном ---------- */
+html, body { margin: 0; height: 100%; overflow: hidden; -ms-user-select: none; cursor: default; }
+* { box-sizing: border-box; }
+#scena { position: absolute; left: 0; top: 0; width: 820px; height: 790px; -ms-transform-origin: 0 0; transform-origin: 0 0; font-size: 13px; line-height: 1.35; }
+.maket { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 0 8px 4px 8px; -ms-flex-direction: column; flex-direction: column; }
+.kolhoz #m-kolhoz, .win95 #m-win95, .kosmos #m-kosmos { display: -ms-flexbox; display: flex; }
+.maket > *, .bok > *, .centr > * { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.ryad { display: flex; -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; }
+.bok { -ms-flex: 0 0 150px; flex: 0 0 150px; width: 150px; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.centr { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; margin: 0 8px; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.sl-centr { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
+#b-centr { -ms-flex: 1 1 0px; flex: 1 1 0px; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
+#b-centr > .okno { display: none; margin-bottom: 8px; min-height: 0; -ms-flex-direction: column; flex-direction: column; }
+.s-glavnaya .gl, .s-mody #p-mody, .s-instr #p-instr, .s-pochinka #p-pochinka, .s-admin #p-admin, .s-ustanovka #p-ustanovka { display: flex !important; }
+.str, #b-hod { -ms-flex: 3 1 0px; flex: 3 1 0px; } #b-news { -ms-flex: 2 1 0px; flex: 2 1 0px; } #b-igrat { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.str > .telo, #b-hod > .telo, #b-news > .telo { -ms-flex: 1 1 0px; flex: 1 1 0px; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.zag { -ms-flex: 0 0 auto; flex: 0 0 auto; } .zk { display: none; }
+.telo > * { -ms-flex: 0 0 auto; flex: 0 0 auto; } .rast { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.bok .okno { margin-bottom: 10px; } .c { text-align: center; } img { border: 0; } a { cursor: pointer; }
+.pix { -ms-interpolation-mode: nearest-neighbor; }
+.t-k, .t-9, .t-s { display: none !important; } .kolhoz .t-k, .win95 .t-9, .kosmos .t-s { display: block !important; }
+input[type=button] { cursor: pointer; } input[type=radio] { margin: 1px 4px 1px 0; vertical-align: middle; }
+label { display: block; }
+#b-knopki img { display: block; margin: 0 auto 3px auto; }
+.fire { height: 40px; background: url(ogon.gif) repeat-x center; margin-top: -2px; }
+.log { font-family: "Courier New", monospace; font-size: 12px; word-wrap: break-word; background: #000; color: #0F0; padding: 4px; min-height: 40px; }
+.ok { color: #40FF40; } .bad { color: #FF6060; font-weight: bold; } .note { color: #FFFF60; } .kod { color: #60FFFF; font-weight: bold; }
+.polosa { height: 18px; margin-bottom: 2px; overflow: hidden; } #pol { height: 100%; width: 0; }
+#igr-t { display: flex; -ms-flex-align: center; align-items: center; } #igr-c { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; text-align: center; }
+.nn { margin-bottom: 5px; } .nn b { margin-right: 4px; } .nn img { vertical-align: middle; margin-right: 4px; }
+table.poch { width: 100%; border-spacing: 0 4px; } table.poch td { vertical-align: middle; } table.poch input { width: 178px; }
+/* инструкция */
+#t-instr h3 { margin: 12px 0 3px 0; font-size: 15px; } #t-instr p { margin: 0 0 6px 0; } #t-instr .pt { margin: 0 0 4px 18px; text-indent: -14px; } #t-instr { word-wrap: break-word; padding: 6px 10px; }
+/* каталог модов */
+#mody-r { display: flex; min-height: 0; -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; }
+#m-spisok { -ms-flex: 0 0 176px; flex: 0 0 176px; overflow-y: scroll; overflow-x: hidden; margin-right: 6px; }
+#m-spisok a { display: block; padding: 1px 3px; font-size: 12px; text-decoration: none; word-wrap: break-word; } #m-spisok b { display: block; padding: 4px 2px 1px 2px; }
+#m-kart { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; overflow-y: auto; overflow-x: hidden; padding: 6px; }
+#m-kart h3 { margin: 0; font-size: 17px; text-align: center; word-wrap: break-word; }
+#foto { position: relative; width: 260px; height: 200px; margin: 6px auto 2px auto; overflow: hidden; background: #C0C0C0; border: 3px inset #E0E0E0; cursor: pointer; }
+#foto-a { position: absolute; left: 6px; top: 4px; font: 11px "Times New Roman"; color: #000; } #shtora { position: absolute; overflow: hidden; height: 0; } #shtora img { display: block; }
+#foto-s { font-family: "Courier New"; font-size: 11px; text-align: center; min-height: 15px; } #m-opis { margin: 6px 0; font-size: 14px; }
+.snezhok { position: absolute; color: #FFF; font-family: Arial; z-index: 5; pointer-events: none; } .sled { position: absolute; font-family: Arial; z-index: 9; pointer-events: none; }
+
+/* ---------- Тема 1: Колхоз ---------- */
+body.kolhoz { background: #05052A url(fon.gif); color: #FFF; font-family: "Comic Sans MS", cursive; scrollbar-base-color: #800080; scrollbar-arrow-color: #FFFF00; scrollbar-track-color: #200040; }
+.kolhoz a { color: #00FFFF; } .kolhoz a:hover { color: #FFFF00; background: #FF00FF; }
+.kolhoz #b-menu img.t-k { display: inline-block !important; } .kolhoz .okno { border: 4px ridge #FF00FF; background: #1A0A4A; } .kolhoz .zag { background: #800080; color: #FFFF00; font-weight: bold; text-align: center; padding: 2px; border-bottom: 2px solid #FF00FF; } .kolhoz .telo { padding: 6px; }
+.kolhoz #b-igrat .zag, .kolhoz #b-hod .zag { display: none; } .kolhoz .bok .telo { padding: 4px; }
+.kolhoz #b-menu .telo { padding: 0; } .kolhoz #b-menu a { display: block; padding: 3px 4px; text-decoration: none; border-bottom: 1px dashed #6040A0; font-weight: bold; } .kolhoz #b-menu img { width: 18px; height: 18px; vertical-align: middle; margin-right: 4px; }
+.kolhoz #b-beg { background: #000080; color: #FFFF00; padding: 2px 0; margin-bottom: 6px; font-weight: bold; }
+.kolhoz .knopa { font-family: "Comic Sans MS"; font-size: 30px; font-weight: bold; color: #FFFF00; background: #C00000; border: 6px outset #FF6060; width: 100%; height: 74px; } .kolhoz .knopa:disabled { color: #C09090; }
+.kolhoz .knopa2 { font-family: "Comic Sans MS"; font-size: 13px; font-weight: bold; color: #000080; background: #C0C0C0; border: 3px outset #FFF; padding: 2px 6px; }
+.kolhoz .polosa { border: 3px inset #C0C0C0; background: #000040; } .kolhoz #pol { background: url(raduga.gif); } .kolhoz #polt { color: #80FFFF; } .kolhoz .log { border: 3px inset #808080; }
+.kolhoz h2 { font-size: 20px; color: #FFFF00; margin: 0 0 6px 0; text-align: center; } .kolhoz .nn b { color: #FF80FF; }
+.kolhoz .bum { background: #FFFFE0; color: #000060; border: 3px inset #C0C0C0; } .kolhoz .bum h3 { color: #C00080; } .kolhoz .bum a { color: #0000C0; } .kolhoz .bum a:hover, .kolhoz .bum a.vyb { color: #FFFF00; background: #800080; }
+.kolhoz #b-niz { color: #A0A0FF; font-size: 10px; text-align: center; } .kolhoz .cifry { background: #000; border: 3px inset #C0C0C0; display: inline-block; padding: 2px 4px 0 4px; }
+
+/* ---------- Тема 2: Windows 95 ---------- */
+body.win95 { background: #008080; color: #000; font-family: "Microsoft Sans Serif", Tahoma, sans-serif; scrollbar-base-color: #C0C0C0; scrollbar-arrow-color: #000; scrollbar-track-color: #DFDFDF; }
+.win95 #scena { font-size: 12px; } .win95 .maket { padding: 8px 8px 38px 8px; }
+.win95 .okno { background: #C0C0C0; border: 2px solid; border-color: #FFF #000 #000 #FFF; box-shadow: inset -1px -1px #808080, inset 1px 1px #DFDFDF; padding: 2px; }
+.win95 .zag { background: #000080; color: #FFF; font-weight: bold; padding: 2px 2px 2px 5px; height: 19px; line-height: 15px; overflow: hidden; } .win95 .bok .zag { font-size: 11px; }
+.win95 .zk { display: block; float: right; } .win95 .zk i { display: inline-block; width: 15px; height: 14px; margin-left: 1px; background: #C0C0C0; color: #000; border: 1px solid; border-color: #FFF #000 #000 #FFF; font: bold 10px/11px Tahoma; text-align: center; }
+.win95 .telo { padding: 8px; } .win95 .bok .telo { padding: 6px; } .win95 a { color: #0000FF; }
+.win95 .bok-l { -ms-flex-preferred-size: 108px; flex-basis: 108px; width: 108px; } .win95 .bok-p { -ms-flex-preferred-size: 172px; flex-basis: 172px; width: 172px; }
+.win95 #b-menu { background: none; border: 0; box-shadow: none; padding: 0; } .win95 #b-menu .zag { display: none; } .win95 #b-menu .telo { padding: 0; }
+.win95 #b-menu a { display: block; text-align: center; color: #FFF; text-decoration: none; margin-bottom: 9px; } .win95 #b-menu img { display: block; margin: 0 auto 2px auto; height: 34px; } .win95 #b-menu a:hover span { background: #000080; outline: 1px dotted #FFF; }
+.win95 .knopa, .win95 .knopa2, .win95 #pusk { font-family: "Microsoft Sans Serif", Tahoma; font-size: 12px; color: #000; background: #C0C0C0; border: 2px solid; border-color: #FFF #000 #000 #FFF; box-shadow: inset -1px -1px #808080; padding: 3px 8px; } .win95 .knopa { font-size: 20px; font-weight: bold; width: 210px; height: 46px; outline: 1px solid #000; }
+.win95 .knopa:active, .win95 .knopa2:active { border-color: #000 #FFF #FFF #000; box-shadow: inset 1px 1px #808080; } .win95 input:disabled { color: #808080; text-shadow: 1px 1px #FFF; }
+.win95 #igr-t { -ms-flex-align: stretch; align-items: stretch; } .win95 #igr-c { text-align: left; padding: 4px 4px 0 16px; display: flex; -ms-flex-direction: column; flex-direction: column; } .win95 #igr-c h2 { font-size: 20px; margin: 0 0 10px 0; } .win95 #igr-c p { margin: 0 0 10px 0; font-size: 13px; } .win95 #stat { margin-top: 10px; }
+.win95 .master { border: 2px inset #FFF; width: 228px; height: 304px; }
+.win95 h2 { font-size: 16px; margin: 0 0 6px 0; } .win95 .polosa { border: 2px solid; border-color: #808080 #FFF #FFF #808080; background: #C0C0C0; padding: 1px; } .win95 #pol { background: repeating-linear-gradient(90deg, #000080 0px, #000080 9px, #C0C0C0 9px, #C0C0C0 11px); }
+.win95 .log, .win95 .bum { border: 2px solid; border-color: #808080 #FFF #FFF #808080; } .win95 .log { color: #C0C0C0; } .win95 .bum { background: #FFF; color: #000; } .win95 .bum a { color: #000; } .win95 .bum a.vyb, .win95 .bum a:hover { background: #000080; color: #FFF; } .win95 #m-kart a { color: #00F; } .win95 #m-kart a:hover { color: #FFF; }
+.win95 #b-news .telo > div { background: #FFF; border: 2px solid; border-color: #808080 #FFF #FFF #808080; padding: 5px; font-family: "Courier New"; } .win95 .nn img { display: none; }
+#zadachi { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #C0C0C0; border-top: 2px solid #FFF; padding: 2px 3px; display: flex; } #zadachi > * { -ms-flex: 0 0 auto; flex: 0 0 auto; margin-right: 4px; height: 24px; } #pusk { font-weight: bold !important; padding: 0 6px !important; } #pusk img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+#zadachi .vd { border: 1px solid; border-color: #808080 #FFF #FFF #808080; padding: 3px 6px; margin-right: 0; } #zadachi .sl-beg { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; border: 1px solid; border-color: #808080 #FFF #FFF #808080; background: #000; color: #00FF00; padding: 3px 0; overflow: hidden; font-family: "Courier New"; font-weight: bold; }
+.win95 #b-niz { display: none; } .win95 .cifry { background: #000; border: 2px inset #FFF; display: inline-block; padding: 2px 4px 0 4px; }
+.razb { position: absolute; } .win95 #b-knopki { margin-top: 4px; }
+
+/* ---------- Тема 3: Космос 90-х ---------- */
+body.kosmos { background: #001040 url(kosmos.gif); color: #FFF; font-family: "Comic Sans MS", cursive; scrollbar-base-color: #A0A0A0; scrollbar-arrow-color: #0000EE; scrollbar-track-color: #001040; }
+.kosmos a { color: #60A0FF; } .kosmos .maket { padding-top: 6px; } .kosmos .bok { -ms-flex-preferred-size: 142px; flex-basis: 142px; width: 142px; }
+.kosmos .okno, .fask { border: 5px solid; border-color: #D0D0D0 #606060 #606060 #D0D0D0; background: #001040 url(kosmos.gif); box-shadow: inset 0 0 0 2px #000, inset 0 0 0 3px #909090; padding: 4px; }
+.kosmos .zag { color: #FFE040; font-style: italic; font-family: "Times New Roman"; font-size: 16px; text-align: center; letter-spacing: 1px; } .kosmos .telo { padding: 4px 6px; } .kosmos .bok .telo { font-size: 12px; }
+.kosmos #b-hod .zag { display: none; }
+.kosmos #b-menu { border: 0; background: none; box-shadow: none; padding: 0; } .kosmos #b-menu .zag, .kosmos #b-menu img { display: none; } .kosmos #b-menu .telo { padding: 0; text-align: center; }
+.kosmos #b-menu a, .kosmos .knopa2 { display: inline-block; min-width: 124px; margin: 2px; padding: 3px 8px; background: #C0C0C0; border: 2px solid #0000EE; box-shadow: inset 2px 2px #FFF, inset -2px -2px #808080; color: #0000EE; font-family: "Comic Sans MS"; font-weight: bold; font-size: 14px; text-decoration: underline; text-align: center; } .kosmos #b-menu a:hover, .kosmos .knopa2:hover { color: #EE0000; } .kosmos .knopa2 { font-size: 12px; min-width: 0; }
+.kosmos #b-menu a font { color: #C00000; }
+.kosmos #b-igrat { border: 0; background: none; box-shadow: none; padding: 0; } .kosmos #b-igrat .zag { display: none; } .kosmos #b-igrat .telo { padding: 0; }
+.kosmos .knopa { width: 100%; height: 58px; background: #B0B0B0; border: 6px solid; border-color: #E0E0E0 #585858 #585858 #E0E0E0; color: #0000EE; font: italic 30px "Times New Roman"; text-decoration: underline; letter-spacing: 2px; } .kosmos .knopa:hover { color: #EE0000; } .kosmos .knopa:active { border-color: #585858 #E0E0E0 #E0E0E0 #585858; }
+.kosmos #igr-k { position: relative; } .kosmos .bil { position: absolute; top: 12px; width: 70px; height: 34px; pointer-events: none; }
+.kosmos .polosa { border: 2px solid #0000EE; background: #000; } .kosmos #pol { background: url(raduga.gif); } .kosmos #polt { color: #60FFFF; } .kosmos .log { border: 2px inset #808080; }
+.kosmos h2 { font: italic 22px "Times New Roman"; color: #FFE040; text-align: center; margin: 0 0 6px 0; } .kosmos .nn b { color: #60FFFF; }
+.kosmos .bum { background: #000828; color: #E0E8FF; border: 2px inset #909090; } .kosmos .bum h3 { color: #FFE040; } .kosmos .bum a.vyb, .kosmos .bum a:hover { background: #C0C0C0; color: #0000EE; }
+.kosmos #b-beg { color: #60FFFF; font-size: 12px; font-weight: bold; } .kosmos #b-niz { color: #8090C0; font-size: 10px; text-align: center; } .kosmos .cifry { display: inline-block; }
+.kosmos #b-schet { border: 0; background: none; box-shadow: none; padding: 0; } .kosmos #b-schet .zag, .kosmos #b-schet .sht { display: none; }
+.kosmos #b-knopki img { display: inline-block; margin: 0 2px; }
+@keyframes vverh { 0% { transform: translate(-6px, 0px); } 50% { transform: translate(6px, 14px); } 100% { transform: translate(-6px, 0px); } }
+.korabl { height: 96px; text-align: center; padding-top: 6px; } .korabl img { animation: vverh 5s ease-in-out infinite; } .korabl.dva img { animation-duration: 7s; }
+</style>
+<script>
+// Окно рисует движок Internet Explorer. Кнопки зовут программу через window.external.
+var zanyat = false, W = 820, H = 790, z = 1;
+window.onerror = function (m, u, l) { try { window.external.Oshibka(m + ' строка ' + l); } catch (e) { } return true; };
+function $(id) { return document.getElementById(id); }
+function go(chto) { if (!zanyat) window.external.Nazhal(chto); return false; }
+function klass(prefiks, imya) { var a = document.body.className.split(' '), r = [], i; for (i = 0; i < a.length; i++) if (a[i] && (prefiks ? a[i].indexOf(prefiks) != 0 : a[i].indexOf('s-') == 0)) r.push(a[i]); r.push(prefiks + imya); document.body.className = r.join(' '); }
+// Сцена всегда закрывает всё окно: масштаб по тесной стороне, а лишнее место забирают растяжимые блоки.
+function razmer() {
+  var w = document.documentElement.clientWidth, h = document.documentElement.clientHeight; if (!w || !h) return;
+  z = Math.min(w / W, h / H); var s = $('scena').style; s.width = (w / z) + 'px'; s.height = (h / z) + 'px'; s.msTransform = s.transform = 'scale(' + z + ')';
+}
+window.onresize = razmer;
+function tema(t) {
+  if (!$('m-' + t)) t = 'kolhoz';
+  var s = $('m-' + t).getElementsByTagName('div'), i, b;
+  klass('', t);
+  for (i = 0; i < s.length; i++) { b = s[i].getAttribute('data-b'); if (b && $('b-' + b).parentNode != s[i]) s[i].appendChild($('b-' + b)); }
+  $('tm-' + t).checked = true; for (i = 0; i < zv.length; i++) zv[i].innerText = t == 'win95' ? '\u25E4' : '\u2605'; sneg0(); razmer();
+}
+function vybor(t) { tema(t); window.external.Tema(t); }
+function stranica(id) { klass('s-', id); if (id == 'mody' && tekMod < 0 && vseMody.length) mod(0); return false; }
+function pole(id, t) { $(id).innerText = t; }
+function vidno(id, da) { $(id).style.display = da ? '' : 'none'; }
+function schet(n) { var h = $('cifry'); h.innerHTML = ''; for (var i = 0; i < n.length; i++) { var m = document.createElement('img'); m.src = 'd' + n.charAt(i) + '.png'; m.width = 17; m.height = 26; h.appendChild(m); } }
+function log(vid, t) { var a = ['log', 'log2', 'log3']; for (var i = 0; i < a.length; i++) { var d = document.createElement('div'); d.className = vid; d.innerText = t; var l = $(a[i]); l.appendChild(d); l.scrollTop = l.scrollHeight; } }
+function chisto() { $('log').innerHTML = ''; $('log2').innerHTML = ''; $('log3').innerHTML = ''; }
+function polosa(p, t) { $('pol').style.width = p + '%'; pole('polt', t); }
+function rabota(da, t) { zanyat = da; var b = document.getElementsByTagName('input'); for (var i = 0; i < b.length; i++) if (b[i].type == 'button' && !b[i].getAttribute('data-v')) b[i].disabled = da; $('igrat').value = t; }
+function El(tag, klas, t) { var e = document.createElement(tag); if (klas) e.className = klas; if (t != null) e.innerText = t; return e; }
+function novosti(t) {
+  var s = t.split('\n'), h = $('news'), n = 0; h.innerHTML = '';
+  for (var i = 0; i < s.length; i++) { var k = s[i].indexOf('|'); if (k < 0) continue; var d = El('div', 'nn'); d.appendChild(El('b', '', s[i].substr(0, k))); if (n++ < 2) { var im = El('img'); im.src = 'new.gif'; d.appendChild(im); } d.appendChild(document.createTextNode(s[i].substr(k + 1))); h.appendChild(d); }
+}
+// Инструкция: строки файла собираются в абзацы, чтобы текст влезал в рамку любой ширины.
+var bylaInstr = '';
+function instr(t) {
+  if (t == bylaInstr) return; bylaInstr = t; var s = t.replace(/\r/g, '').split('\n'), h = $('t-instr'), p = null; h.innerHTML = '';
+  for (var i = 0; i < s.length; i++) {
+    var l = s[i].replace(/\s+$/, ''), c = l.replace(/^\s+/, ''); if (!c) { p = null; continue; }
+    if (l.charAt(0) != ' ') { if (/^[^a-zа-яё]*$/.test(l.replace(/\(.*\)/g, '').replace(/v[\d.]+/, '')) || i == 0) { h.appendChild(El('h3', '', l)); p = null; } else { h.appendChild(El('p', '', l)); p = null; } continue; }
+    if (/^(-|\d+\.) /.test(c)) { p = El('div', 'pt', c.replace(/^- /, '\u2022 ')); h.appendChild(p); }
+    else if (!p || /^[А-ЯЁ][а-яё]+: {1,}/.test(c)) { p = El('p', '', c.replace(/ {2,}/g, ' ')); h.appendChild(p); }
+    else p.innerText = p.innerText + ' ' + c;
+  }
+}
+// Каталог модов
+var vseMody = [], tekMod = -1, tajmer = null, foto = null, bylMody = '';
+function mody(t) {
+  if (t == bylMody) return; bylMody = t; var s = t.replace(/\r/g, '').split('\n'), g = {}, por = [], i, h = $('m-spisok'); vseMody = []; h.innerHTML = '';
+  for (i = 0; i < s.length; i++) { var a = s[i].split('|'); if (a.length < 5) continue; if (!g[a[1]]) { g[a[1]] = []; por.push(a[1]); } g[a[1]].push(a); }
+  por.sort(function (x, y) { return (x == 'Свои моды' ? -1 : 0) - (y == 'Свои моды' ? -1 : 0); });
+  for (i = 0; i < por.length; i++) { h.appendChild(El('b', '', '~ ' + por[i] + ' ~')); for (var j = 0; j < g[por[i]].length; j++) { var n = vseMody.length, e = El('a', '', g[por[i]][j][2]); e.onclick = (function (k) { return function () { return mod(k); }; })(n); g[por[i]][j].e = e; vseMody.push(g[por[i]][j]); h.appendChild(e); } }
+  tekMod = -1; if (document.body.className.indexOf('s-mody') >= 0 && vseMody.length) mod(0);
+}
+function mod(n) {
+  if (!vseMody.length) return false; n = (n + vseMody.length) % vseMody.length; if (tekMod >= 0 && vseMody[tekMod]) vseMody[tekMod].e.className = ''; tekMod = n; var m = vseMody[n]; m.e.className = 'vyb';
+  var sp = $('m-spisok'); if (m.e.offsetTop < sp.scrollTop || m.e.offsetTop > sp.scrollTop + sp.clientHeight - 24) sp.scrollTop = m.e.offsetTop - 60;
+  pole('m-imya', m[2]); pole('m-razdel', m[1] + ', мод ' + (n + 1) + ' из ' + vseMody.length); pole('m-opis', m[4]); $('m-kart').scrollTop = 0; $('m-steam').style.display = /^\d+$/.test(m[0]) ? '' : 'none';
+  zagruzka(m[3], m[2]); return false;
+}
+function vMasterskuyu() { if (tekMod >= 0) window.external.Mod(vseMody[tekMod][0]); return false; }
+// Картинка едет сверху вниз, как на модеме 56k. Щелчок по ней показывает её сразу.
+function zagruzka(url, imya) {
+  clearInterval(tajmer); var s = $('shtora'); s.innerHTML = ''; s.style.height = '0'; pole('foto-a', '[x] ' + imya); pole('foto-s', 'Соединяюсь со Steam...'); foto = null;
+  if (url.indexOf('ui:') == 0) url = url.substr(3); else if (url.indexOf('https://images.steamusercontent.com/') != 0) { pole('foto-s', 'Картинки нет'); return; }
+  var im = new Image(); foto = im;
+  im.onerror = function () { if (foto == im) pole('foto-s', 'Картинка не загрузилась :('); };
+  im.onload = function () {
+    if (foto != im) return; var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = $('foto'), k = Math.min(f.clientWidth / w, f.clientHeight / h); if (k > 1) k = Math.min(k, Math.max(1, Math.floor(k)));
+    w = Math.round(w * k); h = Math.round(h * k); im.width = w; im.height = h; if (k >= 1) im.className = 'pix'; s.style.left = Math.round((f.clientWidth - w) / 2) + 'px'; s.style.top = Math.round((f.clientHeight - h) / 2) + 'px'; s.style.width = w + 'px'; s.appendChild(im);
+    var y = 0, zhdat = 0; im.srazu = function () { y = h; };
+    tajmer = setInterval(function () {
+      if (zhdat > 0 && y < h) { zhdat--; return; } y = Math.min(h, y + 2 + Math.floor(Math.random() * 5)); if (Math.random() < 0.06) zhdat = 5; s.style.height = y + 'px';
+      if (y >= h) { clearInterval(tajmer); pole('foto-s', 'Готово'); } else pole('foto-s', 'Загружено ' + Math.floor(y * 100 / h) + '%  (' + (2.8 + Math.random() * 2.4).toFixed(1) + ' КБ/с)');
+    }, 80);
+  };
+  im.src = url;
+}
+function golos() { alert('Спасибо! Ваш голос очень важен для нас!!!'); return false; }
+// Снег зимой, хвостик за мышкой всегда
+var sn = [], zv = [], mx = 0, my = 0, zi = 0, zima = false;
+function sneg0() { var da = zima && document.body.className.indexOf('win95') < 0; for (var i = 0; i < sn.length; i++) sn[i].e.style.display = da ? '' : 'none'; vidno('ng', zima); vidno('elka', zima); }
+function sneg() {
+  if (document.body.className.indexOf('win95') >= 0) return; var w = document.documentElement.clientWidth - 16 * z, h = document.documentElement.clientHeight - 20 * z;
+  for (var i = 0; i < sn.length; i++) { var s = sn[i]; s.y += s.v / 600; s.f += 0.05; if (s.y > 1) { s.y = 0; s.x = Math.random(); } s.e.style.fontSize = Math.round(16 * z) + 'px'; s.e.style.top = Math.round(s.y * h) + 'px'; s.e.style.left = Math.round(Math.min(w, Math.max(0, s.x * w + Math.sin(s.f) * 12 * z))) + 'px'; }
+}
+function start(zim) {
+  var i, e; zima = zim; if (zima) { for (i = 0; i < 18; i++) { e = El('div', 'snezhok', '*'); document.body.appendChild(e); sn.push({ e: e, x: Math.random(), y: Math.random(), v: 0.6 + Math.random() * 1.4, f: Math.random() * 6 }); } setInterval(sneg, 50); }
+  var c = ['#FFFF00', '#FF80FF', '#80FFFF', '#80FF80', '#FFFFFF', '#FFA040'];
+  for (i = 0; i < 6; i++) { e = El('div', 'sled', '\u2605'); e.style.color = c[i]; e.style.display = 'none'; document.body.appendChild(e); zv.push(e); }
+  document.onmousemove = function (v) { v = v || window.event; var x = v.clientX, y = v.clientY; if (Math.abs(x - mx) + Math.abs(y - my) < 18) return; mx = x; my = y; var q = zv[zi++ % 6]; if (x > document.documentElement.clientWidth - 40 || y > document.documentElement.clientHeight - 40) { q.style.display = 'none'; return; } q.style.fontSize = Math.round(14 * z) + 'px'; q.style.left = (x + 12) + 'px'; q.style.top = (y + 12) + 'px'; q.style.display = 'block'; clearTimeout(q.t); q.t = setTimeout(function () { q.style.display = 'none'; }, 500); };
+  setInterval(function () { var b = $('migalka'); b.style.visibility = b.style.visibility == 'hidden' ? 'visible' : 'hidden'; }, 500);
+  function chas() { var d = new Date(); pole('chasy', d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2)); } chas(); setInterval(chas, 5000); sneg0(); razmer();
+}
+</script>
+</head>
+<body class="kolhoz s-glavnaya" onload="razmer(); window.external.Gotovo()">
+<div id="scena">
+
+<div class="maket" id="m-kolhoz">
+  <div id="elka" style="display:none; height:26px; margin:0 -8px; background:url(girlyanda.gif) repeat-x"></div>
+  <div class="c" style="height:92px"><img src="logo.png" width="560" height="92"></div>
+  <div style="height:5px; background:url(raduga.gif)"></div>
+  <div data-b="beg"></div>
+  <div class="ryad">
+    <div class="bok bok-l"><div data-b="menu"></div><div data-b="schet"></div><div data-b="opros"></div><div data-b="tema"></div></div>
+    <div class="centr"><div class="sl-centr" data-b="centr"></div></div>
+    <div class="bok bok-p"><div data-b="sborka"></div><div data-b="vnimanie"></div><div data-b="knopki"></div></div>
+  </div>
+  <div style="height:5px; background:url(raduga.gif)"></div>
+  <div data-b="niz"></div>
+</div>
+
+<div class="maket" id="m-win95">
+  <img class="razb" src="cd.png" style="left:6px; bottom:150px"><img class="razb" src="disketa.png" style="left:34px; bottom:112px"><img class="razb" src="cd.png" style="left:26px; bottom:60px"><img class="razb" src="disketa.png" style="left:2px; bottom:40px">
+  <div class="ryad">
+    <div class="bok bok-l"><div data-b="menu"></div><div data-b="knopki"></div></div>
+    <div class="centr"><div class="sl-centr" data-b="centr"></div></div>
+    <div class="bok bok-p"><div data-b="sborka"></div><div data-b="vnimanie"></div><div data-b="opros"></div><div data-b="tema"></div><div data-b="schet"></div></div>
+  </div>
+  <div id="zadachi"><button id="pusk" onclick="return stranica('glavnaya')"><img src="i-pk.png">Пуск</button><div class="sl-beg" data-b="beg"></div><div class="vd" id="chasy">0:00</div></div>
+</div>
+
+<div class="maket" id="m-kosmos">
+  <div class="ryad">
+    <div class="bok bok-l"><div class="korabl"><img class="pix" src="raketa.gif" width="132" height="68"></div><div data-b="opros"></div><div data-b="tema"></div><div class="c"><img src="zvezda.gif" width="74" height="74"></div></div>
+    <div class="centr">
+      <div style="display:flex; justify-content:center; -ms-flex-pack:center"><img src="banner.gif" width="468" height="60"><a href="#" onclick="window.external.Mod('github'); return false" style="font:bold 10px Arial; color:#FFF; text-decoration:none; margin-left:8px; text-align:center"><img src="pochta.gif" width="44" height="40"><br>GITHUB</a></div>
+      <div style="height:3px; margin:6px 0; background:url(raduga.gif)"></div>
+      <div class="fask c"><img src="deviz.png" width="400" height="22"><br><img src="logo-kosmos.png" width="480" height="58"><div data-b="beg"></div></div>
+      <div style="display:flex; -ms-flex-align:center; align-items:center; margin:6px 0"><div style="width:76px; position:relative"><img src="ajzek.gif" width="68" height="68"><img src="blesk.gif" style="position:absolute; right:0; top:0"></div><div data-b="menu" style="-ms-flex:1 1 0px; flex:1 1 0px"></div><div style="width:76px; position:relative; text-align:right"><img src="ajzek.gif" width="68" height="68"><img src="blesk.gif" style="position:absolute; left:0; top:26px"></div></div>
+      <div class="sl-centr" data-b="centr"></div>
+      <div class="c" data-b="schet"></div>
+      <div class="c" data-b="knopki" style="margin-top:4px"></div>
+    </div>
+    <div class="bok bok-p"><div class="korabl dva"><img class="pix" src="tarelka.gif" width="120" height="64"></div><div data-b="sborka"></div><div data-b="vnimanie"></div><div class="c"><img src="zvezda.gif" width="74" height="74"></div></div>
+  </div>
+  <div data-b="niz"></div>
+</div>
+
+</div>
+
+<div style="display:none">
+<div id="b-beg"><marquee scrollamount="3">*** Добро пожаловать в лаунчер Сборки Айзека!!! *** &nbsp;&nbsp; <span id="ng" style="display:none">~~~ С НОВЫМ ГОДОМ!!! ~~~ &nbsp;&nbsp;</span> Играйте вдвоём и не рассинхронивайтесь! &nbsp;&nbsp; Не забудьте нажать паузу ОБА :) &nbsp;&nbsp; Один предмет тебе, один другу!</marquee></div>
+
+<div id="b-menu" class="okno"><div class="zag">~ МЕНЮ ~</div><div class="telo">
+  <a href="#" onclick="return stranica('glavnaya')"><img class="t-k" src="serdce.gif"><img class="t-9" src="i-pk.png"><span>Главная</span></a>
+  <a href="#" onclick="return stranica('mody')"><img class="t-k" src="moneta.gif"><img class="t-9" src="cd.png"><span>Моды</span></a>
+  <a href="#" onclick="return stranica('instr')"><img class="t-k" src="klyuch.png"><img class="t-9" src="listok.png"><span>Инструкция</span></a>
+  <a href="#" onclick="return stranica('pochinka')"><img class="t-k" src="bomba.png"><img class="t-9" src="bomba.png"><span>Починка</span></a>
+  <a href="#" id="m-admin" style="display:none" onclick="return stranica('admin')"><img class="t-k" src="serdce.gif"><img class="t-9" src="klyuch.png"><span><font>Админка</font></span></a>
+</div></div>
+
+<div id="b-schet" class="okno"><div class="zag">Счётчик</div><div class="telo c"><span class="sht">Вы зашли сюда<br></span><span class="cifry" id="cifry"></span><span class="sht"><br>раз(а)</span></div></div>
+
+<div id="b-opros" class="okno"><div class="zag">Опрос</div><div class="telo"><b>Как вам лаунчер?</b>
+  <label><input type="radio" name="o" checked>Супер</label><label><input type="radio" name="o">Мега супер</label><label><input type="radio" name="o">Лучше не видел</label>
+  <div class="c" style="margin-top:4px"><input type="button" data-v="1" class="knopa2" value="Голосовать" onclick="golos()"></div></div></div>
+
+<div id="b-tema" class="okno"><div class="zag">Оформление</div><div class="telo">
+  <label><input type="radio" name="tm" id="tm-kolhoz" onclick="vybor('kolhoz')">Колхоз</label><label><input type="radio" name="tm" id="tm-win95" onclick="vybor('win95')">Windows 95</label><label><input type="radio" name="tm" id="tm-kosmos" onclick="vybor('kosmos')">Космос 90-х</label></div></div>
+
+<div id="b-sborka" class="okno"><div class="zag">Сборка</div><div class="telo c">Версия: <b><span id="v-moya">?</span></b><br>На GitHub: <b><span id="v-novaya">смотрю...</span></b><br>Моды: <b><span id="mody-ok">не проверял</span></b></div></div>
+
+<div id="b-vnimanie" class="okno" style="display:none"><div class="zag"><span id="migalka">ВНИМАНИЕ!</span></div><div class="telo" id="sovety"></div></div>
+
+<div id="b-knopki"><img src="k-isaac.gif" width="88" height="31"><img src="k-ie.png" width="88" height="31"><img src="k-800.png" width="88" height="31"><img src="k-bloknot.png" width="88" height="31"><img src="k-modem.png" width="88" height="31"></div>
+<div id="b-niz">&copy; 2002-2027 Сборка Айзека. Все права защищены мамой. Лаунчер, версия <span id="v-laun">?</span></div>
+
+<div id="b-centr">
+  <div id="b-igrat" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Мастер игры в Айзека</div><div class="telo" id="igr-t">
+    <img class="t-k" src="ajzek.gif" width="102" height="102" style="margin-right:8px"><img class="t-9 master" src="master.gif">
+    <div id="igr-c">
+      <div class="t-9"><h2>Добро пожаловать в мастер игры в Айзека!</h2><p>Он проверит сборку, поставит обновления и запустит игру.</p><p>Перед началом закройте Айзека и позовите друга. Не забудьте, что паузу нажимают ОБА.</p><p>Чтобы продолжить, нажмите кнопку.</p></div>
+      <div id="igr-k"><input type="button" id="igrat" class="knopa" value="ИГРАТЬ!!!" onclick="go('igrat')"><img class="t-s bil" style="left:14px" src="bilet.png"><img class="t-s bil" style="right:14px" src="bilet.png"></div>
+      <div class="t-k fire"></div>
+      <div id="stat">Загружаюсь...</div>
+    </div></div></div>
+  <div id="b-hod" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Сеанс MS-DOS</div><div class="telo">
+    <div class="polosa"><div id="pol"></div></div><div id="polt" class="c">Нажмите кнопку, и всё сделается само</div><div class="log rast" id="log"></div></div></div>
+  <div id="b-news" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Новости сборки</div><div class="telo"><div id="news" class="rast">Новостей пока нет</div></div></div>
+
+  <div id="p-mody" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Каталог модов</div><div class="telo"><div id="mody-r">
+    <div id="m-spisok" class="bum">Сборка ещё не скачана.</div>
+    <div id="m-kart" class="bum"><h3 id="m-imya">Выберите мод слева</h3><div id="m-razdel" class="c" style="font-size:11px"></div>
+      <div id="foto" onclick="if (foto && foto.srazu) foto.srazu()"><span id="foto-a"></span><div id="shtora"></div></div><div id="foto-s"></div>
+      <div id="m-opis"></div>
+      <div class="c"><a href="#" id="m-steam" style="display:none" onclick="return vMasterskuyu()">Открыть в Мастерской Steam</a></div>
+      <div class="c" style="margin-top:8px"><a href="#" onclick="return mod(tekMod - 1)">&lt;&lt; Назад</a> | <a href="#" onclick="return mod(Math.floor(Math.random() * 999))">Наугад</a> | <a href="#" onclick="return mod(tekMod + 1)">Вперёд &gt;&gt;</a></div>
+    </div></div></div></div>
+
+  <div id="p-instr" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Инструкция</div><div class="telo"><div class="bum rast" id="t-instr">Сборка ещё не скачана.</div></div></div>
+
+  <div id="p-pochinka" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Починка</div><div class="telo">
+    <div style="height:16px; background:url(strojka.gif)"></div>
+    <table class="poch">
+      <tr><td width="188"><input type="button" class="knopa2" value="Проверить сборку" onclick="go('proverit')"></td><td>Ничего не меняет, только смотрит.</td></tr>
+      <tr><td><input type="button" class="knopa2" value="Поставить заново" onclick="go('postavit')"></td><td>Если моды сломались или обновились.</td></tr>
+      <tr><td><input type="button" class="knopa2" value="Убрать англ. описания" onclick="go('opisaniya')"></td><td>Описания игры перекрывают русские. Выключает их в настройках игры.</td></tr>
+      <tr><td><input type="button" class="knopa2" value="Вернуть игру как была" onclick="go('vernut')"></td><td>Ставит обратно оригинальный exe игры.</td></tr>
+      <tr><td><input type="button" class="knopa2" value="Сделать ярлык" onclick="go('yarlyk')"></td><td>На рабочем столе.</td></tr>
+    </table>
+    <div class="log rast" id="log2"></div></div></div>
+
+  <div id="p-admin" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Админка (видна только хозяину)</div><div class="telo">
+    <div>Кнопка проверяет сборку на этом компьютере, подписывает её вашим ключом и выкладывает на GitHub. Лаунчер друга заберёт её сам, когда друг нажмёт «Играть».</div>
+    <div class="c" style="margin:10px 0"><input type="button" class="knopa2" style="font-size:18px" value="ВЫЛОЖИТЬ СБОРКУ ДРУГУ" onclick="go('vylozhit')"></div>
+    <div style="margin-bottom:6px">Последняя выложенная версия: <b><span id="vyl">пока нет</span></b></div>
+    <div class="log rast" id="log3"></div></div></div>
+
+  <div id="p-ustanovka" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span>Установка</div><div class="telo c">
+    <h2>Добро пожаловать, путник!</h2>
+    <div><img class="pix" src="pk.gif" width="168" height="172"></div>
+    <div style="margin:4px 0 10px 0">Лаунчер поселится в вашей папке программ и сделает ярлык на рабочем столе.</div>
+    <div><input type="button" class="knopa" value="УСТАНОВИТЬ!!!" onclick="go('ustanovit')"></div><div class="t-k fire"></div>
+    <div style="text-align:left; background:#400000; color:#FFF; border:2px dashed #FF6060; padding:6px; margin:12px 0"><b>Прочтите:</b> лаунчер скачивает сборку друга с GitHub, ставит моды и меняет файл игры isaac-ng.exe (оригинал сохраняется). Чужую сборку он не поставит: каждая версия подписана ключом друга.</div>
+    <div><a href="#" onclick="return stranica('glavnaya')">Не устанавливать, просто открыть</a></div></div></div>
+</div>
+</div>
+</body>
+</html>
