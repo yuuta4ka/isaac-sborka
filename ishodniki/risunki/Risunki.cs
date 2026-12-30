@@ -11,6 +11,9 @@ using System.IO;
 static partial class Risunki
 {
     static string dir;
+    // Картинки с надписями рисуются дважды: Risunki.exe <папка> и Risunki.exe <папка> en. К английским именам добавляется -en (список в sobrat.ps1).
+    static bool english;
+    static string L(string ru, string en) { return english ? en : ru; }
     static readonly Color Skin = C(0xF2C6B0), Shade = C(0xD79A86), Tear = C(0x6EC6FF), TearLight = C(0xD8F2FF);
 
     static Color C(int rgb) { return Color.FromArgb(255, (rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255); }
@@ -24,7 +27,7 @@ static partial class Risunki
         using (Graphics g = Graphics.FromImage(b)) { g.InterpolationMode = InterpolationMode.NearestNeighbor; g.PixelOffsetMode = PixelOffsetMode.Half; g.DrawImage(s, 0, 0, b.Width, b.Height); }
         return b;
     }
-    static void Save(Bitmap b, string name) { b.Save(Path.Combine(dir, name + ".png"), ImageFormat.Png); b.Dispose(); }
+    static void Save(Bitmap b, string name) { b.Save(Path.Combine(dir, (english ? System.Text.RegularExpressions.Regex.Replace(name, @"(_\d\d)?$", "-en$1", System.Text.RegularExpressions.RegexOptions.RightToLeft) : name) + ".png"), ImageFormat.Png); b.Dispose(); }
     static void Frame(Bitmap b, string name, int i) { Save(b, name + "_" + i.ToString("00")); }
     static Color Hue(double h)
     {
@@ -122,7 +125,7 @@ static partial class Risunki
             g.SmoothingMode = SmoothingMode.AntiAlias;
             using (GraphicsPath p = new GraphicsPath())
             {
-                using (StringFormat sf = new StringFormat(StringFormatFlags.NoWrap)) p.AddString("СБОРКА АЙЗЕКА", new FontFamily("Impact"), 0, 72, new PointF(0, 0), sf);
+                using (StringFormat sf = new StringFormat(StringFormatFlags.NoWrap)) p.AddString(L("СБОРКА АЙЗЕКА", "ISAAC LAUNCHER"), new FontFamily("Impact"), 0, 72, new PointF(0, 0), sf);
                 RectangleF r = p.GetBounds();
                 // Волна, как в WordArt: точки контура сдвигаются по синусу.
                 PointF[] pts = p.PathPoints; byte[] ty = p.PathTypes;
@@ -145,7 +148,7 @@ static partial class Risunki
 
     static void Main(string[] args)
     {
-        dir = args[0]; Directory.CreateDirectory(dir);
+        dir = args[0]; Directory.CreateDirectory(dir); english = args.Length > 1 && args[1] == "en";
 
         for (int i = 0; i < 8; i++) using (Bitmap h = Head(i)) Frame(Big(h, 3), "ajzek", i);
         Fire(); Logo(); Dop();
@@ -202,10 +205,10 @@ static partial class Risunki
         Save(Big(Sprite(new[] { ".......F..", "......KY..", ".....K....", "..KKKK....", ".KGGGGK...", "KGggGGGK..", "KGgGGGGK..", "KGGGGGGK..", ".KGGGGK...", "..KKKK...." }, 10, 10), 2), "bomba");
         Save(Big(Sprite(new[] { "..KKKK....", ".KYYYYK...", ".KYKKYK...", ".KYYYYK...", "..KYYK....", "..KYOK....", "..KYYYK...", "..KYOK....", "..KYYYK...", "..KKKK...." }, 10, 10), 2), "klyuch");
 
-        Save(Knopka("Лучше всего в", "IE 6.0", C(0x0A3A9A), C(0x4A9AF0), Color.White, C(0xFFE040)), "k-ie");
-        Save(Knopka("Разрешение", "800 x 600", C(0x202020), C(0x707070), C(0x80FF80), Color.White), "k-800");
-        Save(Knopka("Сделано в", "БЛОКНОТЕ", C(0xFFFFFF), C(0xC0E0FF), Color.Black, C(0x0000C0)), "k-bloknot");
-        Save(Knopka("Модем 56k", "ТЯНЕТ!", C(0x006000), C(0x00B000), Color.White, C(0xFFFF60)), "k-modem");
+        Save(Knopka(L("Лучше всего в", "Best viewed in"), "IE 6.0", C(0x0A3A9A), C(0x4A9AF0), Color.White, C(0xFFE040)), "k-ie");
+        Save(Knopka(L("Разрешение", "Resolution"), "800 x 600", C(0x202020), C(0x707070), C(0x80FF80), Color.White), "k-800");
+        Save(Knopka(L("Сделано в", "Made with"), L("БЛОКНОТЕ", "NOTEPAD"), C(0xFFFFFF), C(0xC0E0FF), Color.Black, C(0x0000C0)), "k-bloknot");
+        Save(Knopka(L("Модем 56k", "56k modem"), L("ТЯНЕТ!", "READY!"), C(0x006000), C(0x00B000), Color.White, C(0xFFFF60)), "k-modem");
         for (int f = 0; f < 2; f++) Frame(Knopka("The Binding of", "ISAAC", f == 0 ? C(0x3A0000) : C(0x900000), f == 0 ? C(0x900000) : C(0x3A0000), C(0xF2C6B0), f == 0 ? Color.White : C(0xFFE040)), "k-isaac", f);
     }
 }

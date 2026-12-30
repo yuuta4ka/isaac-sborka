@@ -1,0 +1,59 @@
+/* Тема «Windows 95». Общая разметка и размеры: obshee.css */
+body.win95 { background: #008080; color: #000; font-family: "Microsoft Sans Serif", Tahoma, sans-serif; scrollbar-base-color: #C0C0C0; scrollbar-arrow-color: #000; scrollbar-track-color: #DFDFDF; }
+.win95 #scena { font-size: 12px; }
+.win95 .maket { padding: 8px 8px 38px 8px; }
+.win95 .okno { background: #C0C0C0; border: 2px solid; border-color: #FFF #000 #000 #FFF; box-shadow: inset -1px -1px #808080, inset 1px 1px #DFDFDF; padding: 2px; }
+.win95 .zag { background: #000080; color: #FFF; font-weight: bold; padding: 2px 2px 2px 5px; height: 19px; line-height: 15px; overflow: hidden; }
+.win95 .bok .zag { font-size: 11px; }
+.win95 .zk { display: block; float: right; }
+.win95 .zk i { display: inline-block; width: 15px; height: 14px; margin-left: 1px; background: #C0C0C0; color: #000; border: 1px solid; border-color: #FFF #000 #000 #FFF; font: bold 10px/11px Tahoma; text-align: center; }
+.win95 .telo { padding: 8px; }
+.win95 .bok .telo { padding: 6px; }
+.win95 a { color: #0000FF; }
+.win95 .bok-l { -ms-flex-preferred-size: 108px; flex-basis: 108px; width: 108px; }
+.win95 .bok-p { -ms-flex-preferred-size: 172px; flex-basis: 172px; width: 172px; }
+.win95 #b-menu { background: none; border: 0; box-shadow: none; padding: 0; }
+.win95 #b-menu .zag { display: none; }
+.win95 #b-menu .telo { padding: 0; }
+.win95 #b-menu a { display: block; text-align: center; color: #FFF; text-decoration: none; margin-bottom: 9px; }
+.win95 #b-menu img { display: block; margin: 0 auto 2px auto; height: 34px; }
+.win95 #b-menu a:hover span { background: #000080; outline: 1px dotted #FFF; }
+.win95 .knopa, .win95 .knopa2, .win95 #pusk { font-family: "Microsoft Sans Serif", Tahoma; font-size: 12px; color: #000; background: #C0C0C0; border: 2px solid; border-color: #FFF #000 #000 #FFF; box-shadow: inset -1px -1px #808080; padding: 3px 8px; }
+.win95 .knopa { font-size: 20px; font-weight: bold; width: 210px; height: 46px; outline: 1px solid #000; }
+.win95 .knopa:active, .win95 .knopa2:active { border-color: #000 #FFF #FFF #000; box-shadow: inset 1px 1px #808080; }
+.win95 input:disabled { color: #808080; text-shadow: 1px 1px #FFF; }
+.win95 #igr-t { -ms-flex-align: stretch; align-items: stretch; }
+.win95 #igr-c { text-align: left; padding: 4px 4px 0 16px; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.win95 #igr-c h2 { font-size: 20px; margin: 0 0 10px 0; }
+.win95 #igr-c p { margin: 0 0 10px 0; font-size: 13px; }
+.win95 #stat { margin-top: 10px; }
+.win95 .master { border: 2px inset #FFF; width: 228px; height: 304px; }
+.win95 h2 { font-size: 16px; margin: 0 0 6px 0; }
+.win95 .polosa { border: 2px solid; border-color: #808080 #FFF #FFF #808080; background: #C0C0C0; padding: 1px; }
+.win95 #pol { background: repeating-linear-gradient(90deg, #000080 0px, #000080 9px, #C0C0C0 9px, #C0C0C0 11px); }
+.win95 .log, .win95 .bum { border: 2px solid; border-color: #808080 #FFF #FFF #808080; }
+.win95 .log { color: #C0C0C0; }
+.win95 .bum { background: #FFF; color: #000; }
+.win95 .bum a { color: #000; }
+.win95 .bum a.vyb, .win95 .bum a:hover { background: #000080; color: #FFF; }
+.win95 #m-kart a { color: #00F; }
+.win95 #m-kart a:hover { color: #FFF; }
+.win95 #b-news .telo > div { background: #FFF; border: 2px solid; border-color: #808080 #FFF #FFF #808080; padding: 5px; font-family: "Courier New"; }
+.win95 .nn img { display: none; }
+#zadachi { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #C0C0C0; border-top: 2px solid #FFF; padding: 2px 3px; display: flex; }
+#zadachi > * { -ms-flex: 0 0 auto; flex: 0 0 auto; margin-right: 4px; height: 24px; }
+#pusk { font-weight: bold !important; padding: 0 6px !important; }
+#pusk img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+#zadachi .vd { border: 1px solid; border-color: #808080 #FFF #FFF #808080; padding: 3px 6px; margin-right: 0; }
+#zadachi .sl-beg { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; border: 1px solid; border-color: #808080 #FFF #FFF #808080; background: #000; color: #00FF00; padding: 3px 0; overflow: hidden; font-family: "Courier New"; font-weight: bold; }
+.win95 #b-niz { display: none; }
+.win95 .cifry { background: #000; border: 2px inset #FFF; display: inline-block; padding: 2px 4px 0 4px; }
+.razb { position: absolute; }
+.win95 #b-knopki { margin-top: 4px; }
+.win95 .podpis { display: inline-block; margin-right: 8px; }
+.win95 #b-nomer .telo { padding: 4px 8px; }
+.win95 #nomer { display: inline-block; font-size: 17px; }
+.win95 .sovpalo { color: #006000; }
+.win95 .raznye { color: #A00000; }
+.win95 input[type=text] { font: 12px "Microsoft Sans Serif", Tahoma; border: 2px solid; border-color: #808080 #FFF #FFF #808080; }
+.win95 .master { height: 236px; width: 177px; }

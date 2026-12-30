@@ -1,0 +1,13 @@
+# Настройки для Amvera (https://amvera.ru). Тариф: самый дешёвый, серверу нужно около 50 МБ памяти.
+meta:
+  environment: node
+  toolchain:
+    name: npm
+    version: 22
+build:
+  skip: yes
+run:
+  nodeArguments: --max-old-space-size=48
+  scriptName: server.js
+  persistenceMount: /data
+  containerPort: 80

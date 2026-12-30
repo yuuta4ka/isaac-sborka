@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html style="background:#10131C">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Isaac Launcher</title>
+<!-- Как всё устроено: сначала раскладки тем (maket) с пустыми местами data-b, ниже сами блоки (id="b-...").
+     Блоки одни на все темы, скрипт переставляет их в раскладку выбранной темы. Слова: slova.js, стили: по файлу на тему. -->
+<link rel="stylesheet" href="obshee.css">
+<link rel="stylesheet" href="tema-pokoj.css">
+<link rel="stylesheet" href="tema-kolhoz.css">
+<link rel="stylesheet" href="tema-win95.css">
+<link rel="stylesheet" href="tema-kosmos.css">
+<script src="slova.js"></script>
+<script src="pejzazh.js"></script>
+<script src="okno.js"></script>
+</head>
+<body class="pokoj s-home">
+<div id="scena">
+
+<!-- ================= Раскладки тем ================= -->
+
+<div class="maket" id="m-pokoj">
+  <div id="pk-vid"><div id="pk-risunok"></div><div id="pk-sneg"></div><div id="pk-tuman"></div></div>
+  <div id="pk-verh">
+    <div data-b="menu"></div>
+    <input type="button" id="pk-igrat" data-t="play" onclick="page('home'); go('play')">
+    <a href="#" id="pk-shest" onclick="return settings()"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h7 M14 6h3 M3 14h3 M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg></a>
+    <div id="pk-nastr"><div data-b="tema"></div><div id="pk-niz"><span data-t="footerCalm"></span> <span id="v-launcher2"></span></div></div>
+  </div>
+  <div id="pk-zag"><div id="pk-ng" data-t="newYear"></div><b data-t="appName"></b><span id="v-build2"></span></div>
+  <div data-b="vnimanie"></div>
+  <div id="pk-glav" class="sl-centr" data-b="centr"></div>
+</div>
+
+<div class="maket" id="m-kolhoz">
+  <div id="elka" style="display:none; height:26px; margin:0 -8px; background:url(girlyanda.gif) repeat-x"></div>
+  <div class="c" style="height:92px"><img data-en src="logo.png" width="560" height="92"></div>
+  <div style="height:5px; background:url(raduga.gif)"></div>
+  <div data-b="beg"></div>
+  <div class="ryad">
+    <div class="bok bok-l"><div data-b="menu"></div><div data-b="schet"></div><div data-b="opros"></div><div data-b="tema"></div></div>
+    <div class="centr"><div class="sl-centr" data-b="centr"></div></div>
+    <div class="bok bok-p"><div data-b="sborka"></div><div data-b="vnimanie"></div><div data-b="knopki"></div></div>
+  </div>
+  <div style="height:5px; background:url(raduga.gif)"></div>
+  <div data-b="niz"></div>
+</div>
+
+<div class="maket" id="m-win95">
+  <img class="razb" src="cd.png" style="left:6px; bottom:120px"><img class="razb" src="disketa.png" style="left:34px; bottom:92px"><img class="razb" src="cd.png" style="left:26px; bottom:50px"><img class="razb" src="disketa.png" style="left:2px; bottom:38px">
+  <div class="ryad">
+    <div class="bok bok-l"><div data-b="menu"></div><div data-b="knopki"></div></div>
+    <div class="centr"><div class="sl-centr" data-b="centr"></div></div>
+    <div class="bok bok-p"><div data-b="sborka"></div><div data-b="vnimanie"></div><div data-b="opros"></div><div data-b="tema"></div><div data-b="schet"></div></div>
+  </div>
+  <div id="zadachi"><button id="pusk" onclick="return page('home')"><img src="i-pk.png"><span data-t="start"></span></button><div class="sl-beg" data-b="beg"></div><div class="vd" id="chasy">0:00</div></div>
+</div>
+
+<div class="maket" id="m-kosmos">
+  <div class="ryad">
+    <div class="bok bok-l"><div class="korabl"><img class="pix" src="raketa.gif" width="132" height="68"></div><div data-b="opros"></div><div data-b="tema"></div><div class="c"><img src="zvezda.gif" width="74" height="74"></div></div>
+    <div class="centr">
+      <div style="display:flex; justify-content:center; -ms-flex-pack:center"><img data-en src="banner.gif" width="468" height="60"><a href="#" onclick="return go('open', 'github')" style="font:bold 10px Arial; color:#FFF; text-decoration:none; margin-left:8px; text-align:center"><img src="pochta.gif" width="44" height="40"><br>GITHUB</a></div>
+      <div style="height:3px; margin:6px 0; background:url(raduga.gif)"></div>
+      <div class="fask c"><img data-en src="deviz.png" width="400" height="22"><br><img data-en src="logo-kosmos.png" width="480" height="58"><div data-b="beg"></div></div>
+      <div style="display:flex; -ms-flex-align:center; align-items:center; margin:6px 0"><div style="width:76px; position:relative"><img src="ajzek.gif" width="68" height="68"><img src="blesk.gif" style="position:absolute; right:0; top:0"></div><div data-b="menu" style="-ms-flex:1 1 0px; flex:1 1 0px"></div><div style="width:76px; position:relative; text-align:right"><img src="ajzek.gif" width="68" height="68"><img src="blesk.gif" style="position:absolute; left:0; top:26px"></div></div>
+      <div class="sl-centr" data-b="centr"></div>
+      <div class="c" data-b="schet"></div>
+      <div class="c" data-b="knopki" style="margin-top:4px"></div>
+    </div>
+    <div class="bok bok-p"><div class="korabl dva"><img class="pix" src="tarelka.gif" width="120" height="64"></div><div data-b="sborka"></div><div data-b="vnimanie"></div><div class="c"><img src="zvezda.gif" width="74" height="74"></div></div>
+  </div>
+  <div data-b="niz"></div>
+</div>
+
+<div id="tost"></div>
+<div id="ten"><div id="ok-o" class="okno"><div class="zag"><span class="zk"><i onclick="closeAsk()" style="cursor:pointer">x</i></span><span id="ok-z"></span></div><div class="telo"><div id="ok-r"><img class="pix staroe" src="pk-lico.png" width="64" height="64"><div id="ok-t"></div></div><div id="ok-k"></div></div></div></div>
+</div>
+
+<!-- ================= Блоки ================= -->
+<div style="display:none">
+
+<div id="b-beg"><marquee scrollamount="3"><span data-t="marquee1"></span> &nbsp;&nbsp; <span id="ng" style="display:none"><span data-t="newYearLoud"></span> &nbsp;&nbsp;</span> <span data-t="marquee2"></span></marquee></div>
+
+<div id="b-menu" class="okno"><div class="zag" data-t="menuTitle"></div><div class="telo">
+  <a href="#" id="a-home" onclick="return page('home')"><img class="t-k" src="serdce.gif"><img class="t-9" src="i-pk.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M2.500 8.500 L9 2.500 15.500 8.500 V15.500 H11 V11 H7 V15.500 H2.500Z"/></svg><span data-t="menuHome"></span></a>
+  <a href="#" id="a-mods" onclick="return page('mods')"><img class="t-k" src="moneta.gif"><img class="t-9" src="cd.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M2.500 2.500h5v5h-5z M10.500 2.500h5v5h-5z M2.500 10.500h5v5h-5z M10.500 10.500h5v5h-5z"/></svg><span data-t="menuMods"></span></a>
+  <a href="#" id="a-friends" onclick="return page('friends')"><img class="t-k" src="pochta.gif"><img class="t-9" src="pk-lico.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M6.500 9 a3 3 0 1 1 0.010 0z M1.500 15.500 q0 -4.500 5 -4.500 t5 4.500z M12 8.500 a2.300 2.300 0 1 0 -0.800 -4.400 M13.500 15.500 h3 q0 -4 -3.800 -4.400"/></svg><span data-t="menuFriends"></span></a>
+  <a href="#" id="a-manual" onclick="return page('manual')"><img class="t-k" src="klyuch.png"><img class="t-9" src="listok.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M3.500 2.500h11v13h-11z M6 6h6 M6 9h6 M6 12h4"/></svg><span data-t="menuManual"></span></a>
+  <a href="#" id="a-repair" onclick="return page('repair')"><img class="t-k" src="bomba.png"><img class="t-9" src="bomba.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M11 7 L4 14 a1.500 1.500 0 0 1 -2 -2 L9 5 a4 4 0 0 1 5 -3 l-2 2.500 1.500 1.500 2.500 -2 a4 4 0 0 1 -5 3z"/></svg><span data-t="menuRepair"></span></a>
+  <a href="#" id="a-admin" style="display:none" onclick="return page('admin')"><img class="t-k" src="serdce.gif"><img class="t-9" src="klyuch.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M9 14.500 V3 M4.500 7.500 L9 3 l4.500 4.500 M3 15.500h12"/></svg><span><font data-t="menuAdmin"></font></span></a>
+</div></div>
+
+<div id="b-schet" class="okno"><div class="zag" data-t="counter"></div><div class="telo c"><span class="sht"><span data-t="counterA"></span><br></span><span class="cifry" id="cifry"></span><span class="sht"><br><span data-t="counterB"></span></span></div></div>
+
+<div id="b-opros" class="okno"><div class="zag" data-t="poll"></div><div class="telo"><b data-t="pollQ"></b>
+  <label><input type="radio" name="o" checked><span data-t="poll1"></span></label><label><input type="radio" name="o"><span data-t="poll2"></span></label><label><input type="radio" name="o"><span data-t="poll3"></span></label>
+  <div class="c" style="margin-top:4px"><input type="button" data-free="1" class="knopa2" data-t="vote" onclick="ask(t('voted'))"></div></div></div>
+
+<div id="b-tema" class="okno"><div class="zag" data-t="look"></div><div class="telo">
+  <label><input type="radio" name="tm" id="tm-pokoj" onclick="chooseTheme('pokoj')"><span data-t="themeCalm"></span></label><label><input type="radio" name="tm" id="tm-kolhoz" onclick="chooseTheme('kolhoz')"><span data-t="themeKolhoz"></span></label><label><input type="radio" name="tm" id="tm-win95" onclick="chooseTheme('win95')"><span data-t="theme95"></span></label><label><input type="radio" name="tm" id="tm-kosmos" onclick="chooseTheme('kosmos')"><span data-t="themeSpace"></span></label>
+  <div id="yazyki"><label><input type="radio" name="ya" id="ya-ru" onclick="go('lang', 'ru')">Русский</label><label><input type="radio" name="ya" id="ya-en" onclick="go('lang', 'en')">English</label></div></div></div>
+
+<div id="b-sborka" class="okno"><div class="zag" data-t="build"></div><div class="telo c"><span data-t="version"></span>: <b id="v-build"></b><br><span data-t="published"></span>: <b id="v-published"></b><br><span data-t="number"></span>: <b id="v-number"></b></div></div>
+
+<div id="b-vnimanie" class="okno" style="display:none"><div class="zag"><span id="migalka"><span class="staroe" data-t="attention"></span><span class="t-p" data-t="attentionCalm"></span></span></div><div class="telo" id="sovety"></div></div>
+
+<div id="b-knopki"><img src="k-isaac.gif" width="88" height="31"><img data-en src="k-ie.png" width="88" height="31"><img data-en src="k-800.png" width="88" height="31"><img data-en src="k-bloknot.png" width="88" height="31"><img data-en src="k-modem.png" width="88" height="31"></div>
+<div id="b-niz"><span data-t="footer"></span> <span id="v-launcher"></span></div>
+
+<div id="b-centr">
+  <!-- Главная -->
+  <div id="b-igrat" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="wizardTitle"></span></div><div class="telo" id="igr-t">
+    <img class="t-k" src="ajzek.gif" width="102" height="102" style="margin-right:8px"><img class="t-9 master" src="master.gif">
+    <div id="igr-c">
+      <div class="t-9"><h2 data-t="wizardH"></h2><p data-t="wizard1"></p><p data-t="wizard2"></p><p data-t="wizard3"></p></div>
+      <div id="igr-k"><input type="button" id="igrat" class="knopa" value="..." onclick="go('play')"><img data-en class="t-s bil" style="left:14px" src="bilet.png"><img data-en class="t-s bil" style="right:14px" src="bilet.png"></div>
+      <div class="t-k fire"></div>
+      <div id="stat"></div>
+    </div></div></div>
+  <div id="b-nomer" class="okno gl"><div class="telo">
+    <div id="n-levo"><div class="podpis" data-t="numberTitle"></div><div id="nomer"></div><div id="nomer-t"></div><div id="v-friend"></div></div>
+    <div id="n-pravo"><input type="button" data-free="1" class="knopa2" data-t="copyBuild" onclick="go('copy-build')"><input type="button" class="knopa2" data-t="pasteBuild" onclick="go('paste-build')"></div></div></div>
+  <div id="b-hod" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span class="staroe" data-t="dos"></span><span class="t-p" data-t="work"></span></div><div class="telo">
+    <div class="polosa"><div id="pol"></div></div><div id="polt" class="c" data-t="idle"></div><div class="log rast" id="log"></div></div></div>
+  <div id="b-news" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="news"></span></div><div class="telo"><div id="news" class="rast"></div></div></div>
+
+  <!-- Моды -->
+  <div id="p-mods" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="modsTitle"></span></div><div class="telo">
+    <div id="m-verh"><b id="m-skolko"></b><span id="m-pusto"></span><input type="button" class="knopa2" data-t="modsAll" onclick="go('mods-all')"><input type="button" class="knopa2" data-t="modsNone" onclick="go('mods-none')"></div>
+    <div id="mody-r">
+      <div id="m-spisok" class="bum"></div>
+      <div id="m-kart" class="bum"><h3 id="m-imya" data-t="pickMod"></h3><div id="m-razdel" class="c"></div>
+        <div id="foto"><span id="foto-a"></span><div id="shtora"></div></div><div id="foto-s"></div>
+        <div id="m-opis"></div><div id="m-ocenka"></div>
+        <div class="c"><a href="#" id="m-steam" style="display:none" onclick="return go('open', S.mods[rows[current].index].id)" data-t="inWorkshop"></a></div>
+        <div class="c"><a href="#" id="m-ubrat" style="display:none" onclick="return removeMod()" data-t="remove"></a></div>
+        <div class="c staroe" style="margin-top:8px"><a href="#" onclick="return openMod(current - 1)" data-t="back"></a> | <a href="#" onclick="return openMod(Math.floor(Math.random() * 999))" data-t="random"></a> | <a href="#" onclick="return openMod(current + 1)" data-t="next"></a></div>
+      </div></div>
+    <div id="m-niz"><input type="text" id="m-ssylka" data-p="addPlace" data-enter="addMod"><input type="button" class="knopa2" data-t="add" onclick="addMod()"></div></div></div>
+
+  <!-- Друзья -->
+  <div id="p-friends" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="friendsTitle"></span></div><div class="telo"><div class="rast" id="d-telo">
+    <div id="d-delis"><h3 data-t="shareTitle"></h3><p data-t="shareText"></p>
+    <div class="stroka"><input type="button" data-free="1" class="knopa2" data-t="copyBuild" onclick="go('copy-build')"><input type="button" class="knopa2" data-t="pasteBuild" onclick="go('paste-build')"></div></div>
+    <div id="d-vse" style="display:none"><h3 data-t="friendsTitle"></h3><div id="d-beda"></div>
+      <div id="d-vkl"><p data-t="friendsIntro"></p><div class="stroka"><input type="text" id="d-imya" maxlength="20" data-p="namePlace" data-enter="friendsOn"><input type="button" class="knopa2" data-t="turnOn" onclick="friendsOn()"></div><p class="melko" data-t="friendsPrivacy"></p></div>
+      <div id="d-est">
+        <div class="stroka"><span class="podpis" data-t="myCode"></span><b id="d-kod"></b><input type="button" data-free="1" class="knopa2" data-t="copy" onclick="go('copy-my-code')"></div>
+        <div class="stroka"><input type="text" id="d-drug" maxlength="20" data-p="friendPlace" data-enter="addFriend"><input type="button" class="knopa2" data-t="add" onclick="addFriend()"></div>
+        <div id="d-net" class="melko" data-t="noFriends"></div><div id="d-spisok"></div>
+        <div class="stroka" id="d-stroka-imya"><span class="podpis" data-t="namePlace"></span><input type="text" id="d-imya2" maxlength="20" data-enter="saveNick"><input type="button" class="knopa2" data-t="save" onclick="saveNick()"></div>
+      </div></div></div></div></div>
+
+  <!-- Инструкция -->
+  <div id="p-manual" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="manualTitle"></span></div><div class="telo"><div class="bum rast" id="t-instr"></div></div></div>
+
+  <!-- Починка -->
+  <div id="p-repair" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="repairTitle"></span></div><div class="telo">
+    <div class="staroe" style="height:16px; background:url(strojka.gif)"></div>
+    <table class="poch">
+      <tr><td width="200"><input type="button" class="knopa2" data-t="rCheck" onclick="go('check')"></td><td data-t="rCheckT"></td></tr>
+      <tr><td><input type="button" class="knopa2" data-t="rInstall" onclick="go('install')"></td><td data-t="rInstallT"></td></tr>
+      <tr><td><input type="button" class="knopa2" data-t="rDescr" onclick="go('descriptions')"></td><td data-t="rDescrT"></td></tr>
+      <tr><td><input type="button" class="knopa2" data-t="rPlain" onclick="go('play-plain')"></td><td data-t="rPlainT"></td></tr>
+      <tr><td><input type="button" class="knopa2" data-t="rUndo" onclick="go('undo')"></td><td data-t="rUndoT"></td></tr>
+      <tr><td><input type="button" class="knopa2" data-t="rShortcut" onclick="go('shortcut')"></td><td data-t="rShortcutT"></td></tr>
+      <tr><td><input type="button" data-free="1" class="knopa2" data-t="rLog" onclick="go('copy-report')"></td><td data-t="rLogT"></td></tr>
+    </table>
+    <div class="log rast" id="log2"></div></div></div>
+
+  <!-- Админка -->
+  <div id="p-admin" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="adminTitle"></span></div><div class="telo">
+    <div data-t="adminText"></div>
+    <div class="c" style="margin:10px 0"><input type="button" class="knopa2" style="font-size:18px" data-t="adminButton" onclick="go('publish')"></div>
+    <div style="margin-bottom:6px"><span data-t="adminLast"></span> <b id="v-last"></b></div>
+    <div class="log rast" id="log3"></div></div></div>
+
+  <!-- Установка лаунчера: первая страница, пока он не поселился в папке программ -->
+  <div id="p-setup" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="setupTitle"></span></div><div class="telo c">
+    <h2 data-t="setupH"></h2>
+    <div class="staroe"><img class="pix" src="pk.gif" width="168" height="172"></div>
+    <div id="u-tekst" style="margin:4px 0 14px 0" data-t="setupText"></div>
+    <div id="u-knopka"><input type="button" class="knopa" data-t="setupButton" onclick="go('setup')"></div><div class="t-k fire"></div>
+    <div id="s-prochtite"><b data-t="setupRead"></b> <span data-t="setupWarn"></span></div>
+    <div id="u-mimo"><a href="#" onclick="return page('home')" data-t="setupSkip"></a></div></div></div>
+</div>
+</div>
+</body>
+</html>

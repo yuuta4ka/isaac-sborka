@@ -1,0 +1,8 @@
+{
+  "name": "isaac-launcher-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Список друзей для лаунчера Isaac",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" }
+}

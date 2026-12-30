@@ -1,0 +1,136 @@
+/* Общее для всех тем: размеры, раскладка, страницы. Цвета и рамки лежат в tema-*.css.
+   Сцена 820x790 растягивается вместе с окном (resize в okno.js). */
+html, body { margin: 0; height: 100%; overflow: hidden; -ms-user-select: none; cursor: default; }
+* { box-sizing: border-box; }
+#scena { position: absolute; left: 0; top: 0; width: 820px; height: 790px; -ms-transform-origin: 0 0; transform-origin: 0 0; font-size: 13px; line-height: 1.35; }
+.maket { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 0 8px 4px 8px; -ms-flex-direction: column; flex-direction: column; }
+.pokoj #m-pokoj, .kolhoz #m-kolhoz, .win95 #m-win95, .kosmos #m-kosmos { display: -ms-flexbox; display: flex; }
+.maket > *, .bok > *, .centr > * { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.ryad { display: flex; -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; }
+.bok { -ms-flex: 0 0 150px; flex: 0 0 150px; width: 150px; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.centr { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; margin: 0 8px; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.sl-centr { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
+#b-centr { -ms-flex: 1 1 0px; flex: 1 1 0px; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
+#b-centr > .okno { display: none; margin-bottom: 8px; min-height: 0; -ms-flex-direction: column; flex-direction: column; }
+.s-home .gl, .s-mods #p-mods, .s-friends #p-friends, .s-manual #p-manual, .s-repair #p-repair, .s-admin #p-admin, .s-setup #p-setup { display: flex !important; }
+.str, #b-hod { -ms-flex: 3 1 0px; flex: 3 1 0px; }
+#b-news { -ms-flex: 2 1 0px; flex: 2 1 0px; }
+#b-igrat { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.str > .telo, #b-hod > .telo, #b-news > .telo { -ms-flex: 1 1 0px; flex: 1 1 0px; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.zag { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.zk { display: none; }
+.telo > * { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.rast { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.bok .okno { margin-bottom: 10px; }
+.c { text-align: center; }
+img { border: 0; }
+a { cursor: pointer; }
+.pix { -ms-interpolation-mode: nearest-neighbor; }
+/* Что видно только в одной теме: t-k Колхоз, t-9 Windows 95, t-s Космос, t-p спокойная; staroe - во всех старых */
+.t-k, .t-9, .t-s, .t-p { display: none !important; }
+.pokoj .staroe { display: none !important; }
+.kolhoz .t-k, .win95 .t-9, .kosmos .t-s { display: block !important; }
+.pokoj span.t-p { display: inline !important; }
+.pokoj svg.t-p { display: inline-block !important; }
+input[type=button] { cursor: pointer; }
+input[type=radio] { margin: 1px 4px 1px 0; vertical-align: middle; }
+label { display: block; }
+#b-knopki img { display: block; margin: 0 auto 3px auto; }
+.fire { height: 40px; background: url(ogon.gif) repeat-x center; margin-top: -2px; }
+.log { font-family: "Courier New", monospace; font-size: 12px; word-wrap: break-word; background: #000; color: #0F0; padding: 4px; min-height: 40px; }
+.ok { color: #40FF40; }
+.bad { color: #FF6060; font-weight: bold; }
+.note { color: #FFFF60; }
+.kod { color: #60FFFF; font-weight: bold; }
+.polosa { height: 18px; margin-bottom: 2px; overflow: hidden; }
+#pol { height: 100%; width: 0; }
+#igr-t { display: flex; -ms-flex-align: center; align-items: center; }
+#igr-c { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; text-align: center; }
+.nn { margin-bottom: 5px; }
+.nn b { margin-right: 4px; }
+.nn img { vertical-align: middle; margin-right: 4px; }
+table.poch { width: 100%; border-spacing: 0 4px; }
+table.poch td { vertical-align: middle; }
+table.poch input { width: 192px; }
+/* инструкция */
+#t-instr h3 { margin: 12px 0 3px 0; font-size: 15px; }
+#t-instr p { margin: 0 0 6px 0; }
+#t-instr .pt { margin: 0 0 4px 18px; text-indent: -14px; }
+#t-instr { word-wrap: break-word; padding: 6px 10px; }
+/* каталог модов */
+#mody-r { display: flex; min-height: 0; -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; }
+#m-spisok { -ms-flex: 0 0 204px; flex: 0 0 204px; overflow-y: scroll; overflow-x: hidden; margin-right: 6px; }
+#m-spisok a { display: block; padding: 1px 3px 1px 21px; text-indent: -18px; font-size: 12px; text-decoration: none; word-wrap: break-word; }
+#m-spisok b { display: block; padding: 4px 2px 1px 2px; }
+#m-kart { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; overflow-y: auto; overflow-x: hidden; padding: 6px; }
+#m-kart h3 { margin: 0; font-size: 17px; text-align: center; word-wrap: break-word; }
+#foto { position: relative; width: 260px; height: 200px; margin: 6px auto 2px auto; overflow: hidden; background: #C0C0C0; border: 3px inset #E0E0E0; cursor: pointer; }
+#foto-a { position: absolute; left: 6px; top: 4px; font: 11px "Times New Roman"; color: #000; }
+#shtora { position: absolute; overflow: hidden; height: 0; }
+#shtora img { display: block; }
+#foto-s { font-family: "Courier New"; font-size: 11px; text-align: center; min-height: 15px; }
+#m-opis { margin: 6px 0; font-size: 14px; }
+.snezhok { position: absolute; color: #FFF; font-family: Arial; z-index: 5; pointer-events: none; }
+.sled { position: absolute; font-family: Arial; z-index: 9; pointer-events: none; }
+
+/* короткое сообщение внизу окна, само пропадает */
+#tost { display: none; position: absolute; left: 50%; bottom: 26px; width: 440px; margin-left: -220px; padding: 11px 16px; z-index: 19; background: #2E374C; color: #FFF; border-radius: 9px; font: 14px "Segoe UI", Tahoma, sans-serif; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.45); }
+/* окошко с сообщением, внутри лаунчера */
+#ten { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; background: rgba(0,0,0,0.45); -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; }
+#ok-o { width: 380px; }
+#ok-o .telo { padding: 12px !important; }
+#ok-r { display: flex; -ms-flex-align: center; align-items: center; }
+#ok-t { -ms-flex: 1 1 0px; flex: 1 1 0px; margin-left: 14px; font-size: 15px; }
+#ok-k { text-align: center; margin-top: 12px; }
+#ok-k input { min-width: 90px !important; margin: 0 5px; font-size: 14px !important; }
+.win95 #ok-t { font-size: 13px; }
+.win95 #ok-k input { font-size: 12px !important; }
+
+/* галочки в списке модов */
+.galka { display: inline-block; text-indent: 0; overflow: hidden; width: 13px; height: 13px; margin-right: 5px; border: 1px solid #808080; background: #FFF; color: #006000; font: bold 11px/11px "Segoe UI Symbol", Arial; text-align: center; vertical-align: -2px; cursor: pointer; }
+.galka.vsegda { background: #D8D8D8; color: #808080; cursor: default; }
+#m-spisok .net { opacity: 0.55; }
+#m-spisok .propusk { color: #C04040; text-decoration: line-through; }
+#m-razdel { font-size: 11px; }
+#m-verh, #m-niz, .stroka { display: flex; -ms-flex-align: center; align-items: center; margin-bottom: 6px; }
+#m-verh > *, #m-niz > *, .stroka > * { -ms-flex: 0 0 auto; flex: 0 0 auto; margin-right: 6px; }
+#m-pusto { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; }
+.mini { display: none; }
+#m-niz { margin: 6px 0 2px 0; }
+#m-niz input[type=text] { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
+input[type=text] { font: 13px "Segoe UI", Tahoma, sans-serif; padding: 3px 6px; -ms-user-select: text; }
+.melko { font-size: 11px; }
+#m-ocenka { font-size: 12px; margin-bottom: 6px; }
+.risk-green, .risk-yellow, .risk-red { padding: 4px 8px; border-left: 4px solid; color: #202020; }
+.risk-green { background: #E3F3E6; border-color: #3C9A55; }
+.risk-yellow { background: #FBF3D9; border-color: #D9A520; }
+.risk-red { background: #FBE4E1; border-color: #C8473A; }
+
+/* номер сборки на главной */
+#b-nomer { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+#b-nomer > .telo { display: flex; -ms-flex-align: center; align-items: center; }
+#n-levo { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-width: 0; }
+#n-pravo input { display: block; width: 172px; margin: 2px 0; }
+#nomer { font: bold 20px Consolas, "Courier New", monospace; }
+#nomer-t { font-size: 11px; }
+#v-friend { font-size: 12px; font-weight: bold; }
+
+/* друзья */
+#d-telo h3 { margin: 4px 0; font-size: 15px; }
+#d-telo p { margin: 0 0 6px 0; }
+#d-kod { font: bold 16px Consolas, "Courier New", monospace; }
+.stroka input[type=text] { width: 190px; }
+.drug { display: flex; -ms-flex-align: center; align-items: center; padding: 6px 0; border-top: 1px solid; border-color: inherit; }
+.drug .levo { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
+.drug input { margin-left: 6px; }
+.kto span { margin-left: 6px; font-size: 11px; }
+.chto { font-size: 12px; }
+.ogonek { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 5px; background: #909090; }
+.ogonek.da { background: #30B050; }
+#d-beda { color: #D04030; font-weight: bold; }
+#d-stroka-imya { margin-top: 10px; }
+
+#s-prochtite { text-align: left; background: #400000; color: #FFF; border: 2px dashed #FF6060; padding: 6px; margin: 12px 0; }
+#yazyki { margin-top: 4px; padding-top: 4px; border-top: 1px dotted; }
+#sovety { white-space: pre-line; }
+.en #b-menu a { letter-spacing: 0; }

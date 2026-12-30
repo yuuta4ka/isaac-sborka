@@ -1,0 +1,51 @@
+/* Тема «Космос 90-х». Общая разметка и размеры: obshee.css */
+body.kosmos { background: #001040 url(kosmos.gif); color: #FFF; font-family: "Comic Sans MS", cursive; scrollbar-base-color: #A0A0A0; scrollbar-arrow-color: #0000EE; scrollbar-track-color: #001040; }
+.kosmos a { color: #60A0FF; }
+.kosmos .maket { padding-top: 6px; }
+.kosmos .bok { -ms-flex-preferred-size: 142px; flex-basis: 142px; width: 142px; }
+.kosmos .okno, .fask { border: 5px solid; border-color: #D0D0D0 #606060 #606060 #D0D0D0; background: #001040 url(kosmos.gif); box-shadow: inset 0 0 0 2px #000, inset 0 0 0 3px #909090; padding: 4px; }
+.kosmos .zag { color: #FFE040; font-style: italic; font-family: "Times New Roman"; font-size: 16px; text-align: center; letter-spacing: 1px; }
+.kosmos .telo { padding: 4px 6px; }
+.kosmos .bok .telo { font-size: 12px; }
+.kosmos #b-hod .zag { display: none; }
+.kosmos #b-menu { border: 0; background: none; box-shadow: none; padding: 0; }
+.kosmos #b-menu .zag, .kosmos #b-menu img { display: none; }
+.kosmos #b-menu .telo { padding: 0; text-align: center; }
+.kosmos #b-menu a, .kosmos .knopa2 { display: inline-block; min-width: 124px; margin: 2px; padding: 3px 8px; background: #C0C0C0; border: 2px solid #0000EE; box-shadow: inset 2px 2px #FFF, inset -2px -2px #808080; color: #0000EE; font-family: "Comic Sans MS"; font-weight: bold; font-size: 14px; text-decoration: underline; text-align: center; }
+.kosmos #b-menu a:hover, .kosmos .knopa2:hover { color: #EE0000; }
+.kosmos .knopa2 { font-size: 12px; min-width: 0; }
+.kosmos #b-menu a font { color: #C00000; }
+.kosmos #b-igrat { border: 0; background: none; box-shadow: none; padding: 0; }
+.kosmos #b-igrat .zag { display: none; }
+.kosmos #b-igrat .telo { padding: 0; }
+.kosmos .knopa { width: 100%; height: 58px; background: #B0B0B0; border: 6px solid; border-color: #E0E0E0 #585858 #585858 #E0E0E0; color: #0000EE; font: italic 30px "Times New Roman"; text-decoration: underline; letter-spacing: 2px; }
+.kosmos .knopa:hover { color: #EE0000; }
+.kosmos .knopa:active { border-color: #585858 #E0E0E0 #E0E0E0 #585858; }
+.kosmos #igr-k { position: relative; }
+.kosmos .bil { position: absolute; top: 12px; width: 70px; height: 34px; pointer-events: none; }
+.kosmos .polosa { border: 2px solid #0000EE; background: #000; }
+.kosmos #pol { background: url(raduga.gif); }
+.kosmos #polt { color: #60FFFF; }
+.kosmos .log { border: 2px inset #808080; }
+.kosmos h2 { font: italic 22px "Times New Roman"; color: #FFE040; text-align: center; margin: 0 0 6px 0; }
+.kosmos .nn b { color: #60FFFF; }
+.kosmos .bum { background: #000828; color: #E0E8FF; border: 2px inset #909090; }
+.kosmos .bum h3 { color: #FFE040; }
+.kosmos .bum a.vyb, .kosmos .bum a:hover { background: #C0C0C0; color: #0000EE; }
+.kosmos #b-beg { color: #60FFFF; font-size: 12px; font-weight: bold; }
+.kosmos #b-niz { color: #8090C0; font-size: 10px; text-align: center; }
+.kosmos .cifry { display: inline-block; }
+.kosmos #b-schet { border: 0; background: none; box-shadow: none; padding: 0; }
+.kosmos #b-schet .zag, .kosmos #b-schet .sht { display: none; }
+.kosmos #b-knopki img { display: inline-block; margin: 0 2px; }
+@keyframes vverh { 0% { transform: translate(-6px, 0px); } 50% { transform: translate(6px, 14px); } 100% { transform: translate(-6px, 0px); } }
+.korabl { height: 96px; text-align: center; padding-top: 6px; }
+.korabl img { animation: vverh 5s ease-in-out infinite; }
+.korabl.dva img { animation-duration: 7s; }
+.kosmos .podpis { display: inline-block; margin-right: 8px; color: #60FFFF; }
+.kosmos #nomer { display: inline-block; color: #FFE040; }
+.kosmos #b-nomer .telo { padding: 2px 6px; }
+.kosmos #b-menu a { min-width: 104px; }
+.kosmos #d-telo h3, .kosmos #d-kod { color: #FFE040; }
+.kosmos .sovpalo { color: #80FF80; }
+.kosmos .raznye { color: #FFC080; }

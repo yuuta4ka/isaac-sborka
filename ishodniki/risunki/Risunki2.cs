@@ -179,7 +179,7 @@ static partial class Risunki
         Save(Sprajt(86, 42, delegate(Graphics g)
         {
             Re(g, C(0xFF9840), 0, 0, 86, 42); using (Pen p = new Pen(C(0xA04800), 1)) { g.DrawRectangle(p, 5, 4, 75, 33); p.DashStyle = DashStyle.Dash; g.DrawLine(p, 17, 5, 17, 36); g.DrawLine(p, 68, 5, 68, 36); }
-            Text(g, "БИЛЕТ", "Impact", 15, FontStyle.Regular, C(0x502000), new RectangleF(16, 4, 54, 18)); Text(g, "НА ДВОИХ", "Tahoma", 9, FontStyle.Bold, C(0x502000), new RectangleF(15, 21, 56, 14));
+            Text(g, L("БИЛЕТ", "TICKET"), "Impact", 15, FontStyle.Regular, C(0x502000), new RectangleF(16, 4, 54, 18)); Text(g, L("НА ДВОИХ", "FOR TWO"), "Tahoma", 9, FontStyle.Bold, C(0x502000), new RectangleF(15, 21, 56, 14));
             g.CompositingMode = CompositingMode.SourceCopy; using (Brush t = new SolidBrush(Color.Transparent)) foreach (int x in new[] { -5, 81 }) for (int y = 3; y < 42; y += 9) g.FillEllipse(t, x + (x < 0 ? 2 : 1), y, 6, 6);
         }), "bilet");
         for (int f = 0; f < 2; f++) // баннер 468x60
@@ -188,12 +188,12 @@ static partial class Risunki
                 Re(g, C(0x6020A0), 0, 0, 468, 60); Re(g, f == 0 ? C(0xFF6A00) : C(0xE00060), 2, 2, 464, 34); Re(g, Color.Black, 2, 36, 464, 22);
                 for (int i = 0; i < 464; i += 4) for (int j = 0; j < 34; j += 4) if ((i + j) % 8 == 0) Re(g, f == 0 ? C(0xFF8A20) : C(0xFF2080), 2 + i, 2 + j, 2, 2);
                 Re(g, C(0x40B0FF), 8, 2, 62, 56); using (Bitmap h = Head(f * 4)) { g.InterpolationMode = InterpolationMode.NearestNeighbor; g.DrawImage(h, 11, 3, 56, 56); }
-                Text(g, "КАЖДОМУ ПО ПРЕДМЕТУ!", "Impact", 31, FontStyle.Regular, Color.Black, new RectangleF(74, 3, 394, 36)); Text(g, "КАЖДОМУ ПО ПРЕДМЕТУ!", "Impact", 31, FontStyle.Regular, Color.White, new RectangleF(72, 1, 394, 36));
-                Text(g, "В КАЖДОЙ ЗОЛОТОЙ С ВЫБОРОМ!", "Arial", 16, FontStyle.Bold, C(0xFFFF00), new RectangleF(72, 37, 394, 22));
+                Text(g, L("КАЖДОМУ ПО ПРЕДМЕТУ!", "ONE ITEM EACH!"), "Impact", 31, FontStyle.Regular, Color.Black, new RectangleF(74, 3, 394, 36)); Text(g, L("КАЖДОМУ ПО ПРЕДМЕТУ!", "ONE ITEM EACH!"), "Impact", 31, FontStyle.Regular, Color.White, new RectangleF(72, 1, 394, 36));
+                Text(g, L("В КАЖДОЙ ЗОЛОТОЙ С ВЫБОРОМ!", "IN EVERY ROOM WITH A CHOICE!"), "Arial", 16, FontStyle.Bold, C(0xFFFF00), new RectangleF(72, 37, 394, 22));
             }), "banner", f);
         double[] sh = { 1, 0.75, 0.35, 0.08, 0.35, 0.75 };
         for (int f = 0; f < 6; f++) { Bitmap b = New(44, 40); using (Graphics g = Graphics.FromImage(b)) { g.SmoothingMode = SmoothingMode.AntiAlias; float w = (float)(38 * sh[f]); using (LinearGradientBrush br = new LinearGradientBrush(new Rectangle(0, 0, 44, 40), C(0xC0F0FF), C(0x0060A0), 45f)) g.FillEllipse(br, 22 - w / 2, 1, w, 38); if (w > 8) { g.TranslateTransform(22, 20); g.ScaleTransform((float)sh[f], 1); using (Font fo = new Font("Arial", 27, FontStyle.Bold, GraphicsUnit.Pixel)) using (StringFormat sf = new StringFormat()) { sf.Alignment = StringAlignment.Center; sf.LineAlignment = StringAlignment.Center; g.DrawString("@", fo, Brushes.White, 0, 0, sf); } } } Frame(b, "pochta", f); }
-        Raduga2("СБОРКА АЙЗЕКА!", "Comic Sans MS", 50, FontStyle.Bold, 480, 58, "logo-kosmos", true); Raduga2("ВДВОЁМ.  ДАЛЬШЕ.  БЕЗ РАССИНХРОНА.", "Times New Roman", 20, FontStyle.Italic, 400, 22, "deviz", false);
+        Raduga2(L("СБОРКА АЙЗЕКА!", "ISAAC LAUNCHER!"), "Comic Sans MS", 50, FontStyle.Bold, 480, 58, "logo-kosmos", true); Raduga2(L("ВДВОЁМ.  ДАЛЬШЕ.  БЕЗ РАССИНХРОНА.", "TOGETHER.  FURTHER.  NO DESYNC."), "Times New Roman", 20, FontStyle.Italic, 400, 22, "deviz", false);
         int[] seg = { 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F };
         for (int d = 0; d < 10; d++) Save(Sprajt(17, 26, delegate(Graphics g)
         {
@@ -207,7 +207,7 @@ static partial class Risunki
             Random r = new Random(3); g.Clear(C(0x5A4418)); for (int i = 0; i < 260; i++) Re(g, r.Next(2) == 0 ? C(0x6A5222) : C(0x4A3610), r.Next(120), r.Next(90), 3, 1); Re(g, C(0xC89A20), 0, 0, 120, 16); for (int x = 0; x < 120; x += 12) Re(g, C(0x906A10), x, 0, 1, 16); Re(g, Color.Black, 0, 16, 120, 1);
             foreach (int x in new[] { 22, 74 }) { El(g, C(0x382808), x - 2, 60, 28, 10); Re(g, Color.Black, x, 44, 24, 21); Re(g, C(0xA0A0A8), x + 1, 45, 22, 19); Re(g, C(0xD0D0D8), x + 1, 45, 22, 5); Re(g, C(0x70707A), x + 4, 53, 16, 8); }
             using (Bitmap h = Heart(true)) g.DrawImage(h, 23, 20, 22, 20); El(g, Color.Black, 76, 20, 20, 20); El(g, C(0xFFD21C), 77, 21, 18, 18); Re(g, C(0xB87800), 85, 25, 2, 10);
-            Text(g, "ТЕБЕ", "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(10, 70, 48, 16)); Text(g, "ДРУГУ", "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(62, 70, 48, 16));
+            Text(g, L("ТЕБЕ", "YOU"), "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(10, 70, 48, 16)); Text(g, L("ДРУГУ", "FRIEND"), "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(62, 70, 48, 16));
         }), 2, "mod-predmet");
         SaveBig(Sprajt(160, 104, delegate(Graphics g) { g.Clear(Teal); Pk(g, 0, 62, 1); Pk(g, 77, 62, 3); Text(g, "1.0.0  =  1.0.0", "Courier New", 14, FontStyle.Bold, C(0xFFFF00), new RectangleF(0, 84, 160, 18)); }), 2, "mod-proverka");
     }

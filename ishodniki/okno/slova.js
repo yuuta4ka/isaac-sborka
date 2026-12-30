@@ -1,0 +1,50 @@
+// Все слова окна на двух языках. В разметке: data-t="ключ" - текст, data-p="ключ" - подсказка в поле ввода.
+// Новое слово добавлять в оба списка: проверка testy/okno-slova.js ругается, если где-то не хватает.
+var SLOVA = {
+  ru: {
+    appName: 'Сборка Айзека', menuHome: 'Главная', menuMods: 'Моды', menuFriends: 'Друзья', menuManual: 'Инструкция', menuRepair: 'Починка', menuAdmin: 'Админка', menuTitle: '~ МЕНЮ ~',
+    play: 'Играть', playLoud: 'ИГРАТЬ!!!', idle: 'Нажмите кнопку, и всё сделается само',
+    build: 'Сборка', version: 'Версия', published: 'На GitHub', number: 'Номер', none: 'нет', noNumber: 'Появится после «Играть»', noNumberShort: 'пока нет',
+    numberTitle: 'Номер сборки', numberHint: 'У друга такой же? Можно играть вместе.', numberSame: 'Такой же, как у друга. Можно играть вместе.', numberExpected: 'У друга {0}. Нажмите «Играть», и станет таким же.',
+    news: 'Новости сборки', noNews: 'Новостей пока нет', work: 'Ход работы', attention: 'ВНИМАНИЕ!', attentionCalm: 'Совет',
+    counter: 'Счётчик', counterA: 'Вы зашли сюда', counterB: 'раз(а)', poll: 'Опрос', pollQ: 'Как вам лаунчер?', poll1: 'Супер', poll2: 'Мега супер', poll3: 'Лучше не видел', vote: 'Голосовать', voted: 'Спасибо! Ваш голос очень важен для нас!!!',
+    look: 'Оформление', themeCalm: 'Спокойное', themeKolhoz: 'Колхоз', theme95: 'Windows 95', themeSpace: 'Космос 90-х',
+    marquee1: '*** Добро пожаловать в лаунчер Сборки Айзека!!! ***', marquee2: 'Играйте вдвоём и не рассинхронивайтесь!     Не забудьте нажать паузу ОБА :)     Один предмет тебе, один другу!', newYearLoud: '~~~ С НОВЫМ ГОДОМ!!! ~~~', newYear: 'С Новым годом!',
+    footer: '© 2002-2027 Сборка Айзека. Все права защищены мамой. Лаунчер, версия', footerCalm: 'Лаунчер',
+    wizardTitle: 'Мастер игры в Айзека', wizardH: 'Добро пожаловать в мастер игры в Айзека!', wizard1: 'Он проверит сборку, поставит обновления и запустит игру.', wizard2: 'Перед началом закройте Айзека и позовите друга. Не забудьте, что паузу нажимают ОБА.', wizard3: 'Чтобы продолжить, нажмите кнопку.', dos: 'Сеанс MS-DOS', start: 'Пуск',
+    modsTitle: 'Моды', modsOn: 'Включено {0} из {1}', modsAll: 'Вся сборка', modsNone: 'Выключить все', addPlace: 'Ссылка на мод или коллекцию Steam', add: 'Добавить',
+    modLocked: 'Нужен сборке, выключить нельзя.', modSkipped: 'Не поставлен: Steam его не отдал или мод обновился.', riskGreen: 'Подходит для онлайна', riskYellow: 'Скорее подходит для онлайна', riskRed: 'Может сломать онлайн', riskUnknown: 'Нажмите «Играть»: лаунчер проверит, подходит ли мод для онлайна.', remove: 'Убрать из сборки', inWorkshop: 'Открыть в Мастерской Steam', modOf: 'мод {0} из {1}', back: '<< Назад', random: 'Наугад', next: 'Вперёд >>', noBuildYet: 'Нажмите «Играть», и сборка скачается.', pickMod: 'Выберите мод слева',
+    picWait: 'Соединяюсь со Steam...', picNone: 'Картинки нет', picFail: 'Картинка не загрузилась :(', picDone: 'Готово', picPart: 'Загружено {0}%  ({1} КБ/с)',
+    shareTitle: 'Поделиться сборкой', shareText: 'Отправьте другу одну строку, и у него будут такие же моды.', copyBuild: 'Поделиться', pasteBuild: 'Взять у друга',
+    friendsTitle: 'Друзья', friendsIntro: 'Здесь видно, кто в сети и одинаковые ли у вас моды.', friendsPrivacy: 'Сервер увидит только имя и список модов.', namePlace: 'Ваше имя', turnOn: 'Включить', save: 'Сохранить', myCode: 'Ваш код', copy: 'Скопировать', friendPlace: 'Код друга', noFriends: 'Отправьте другу свой код или введите его код.',
+    online: 'в сети', offline: 'не в сети', same: 'моды одинаковые', differs: 'моды разные', noBuild: 'сборки ещё нет', take: 'Взять эти моды', removeFriend: 'Убрать',
+    manualTitle: 'Инструкция', repairTitle: 'Починка',
+    rCheck: 'Проверить сборку', rCheckT: 'Ничего не меняет.', rInstall: 'Поставить заново', rInstallT: 'Если моды сломались или обновились.', rDescr: 'Убрать описания игры', rDescrT: 'Если описания игры закрывают русские.', rPlain: 'Запустить без сборки', rPlainT: 'Без проверок и обновлений.', rUndo: 'Вернуть игру как была', rUndoT: 'Прежний файл игры и ваши моды.', rShortcut: 'Сделать ярлык', rShortcutT: 'На рабочем столе.', rLog: 'Скопировать журнал', rLogT: 'Чтобы отправить автору, если что-то сломалось.',
+    adminTitle: 'Админка (видна только хозяину)', adminText: 'Кнопка проверяет сборку, подписывает её вашим ключом и выкладывает на GitHub. Лаунчеры друзей заберут её сами, когда они нажмут «Играть».', adminButton: 'Выложить сборку', adminLast: 'Последняя выложенная версия:', notYet: 'пока нет',
+    setupTitle: 'Установка', setupH: 'Добро пожаловать!', setupText: 'Моды для игры вдвоём по сети, без рассинхрона.', setupButton: 'Установить', setupRead: 'Что он сделает:', setupWarn: 'скачает моды через ваш Steam и изменит файл игры isaac-ng.exe, чтобы моды работали по сети. Оригинал сохранится, вернуть всё можно одной кнопкой. Это неофициальное изменение: играйте с друзьями, а не в публичных лобби.', setupSkip: 'Открыть без установки',
+    yes: 'Да', no: 'Нет', ok: 'OK', question: 'Точно?', message: 'Сообщение'
+  },
+  en: {
+    appName: 'Isaac Launcher', menuHome: 'Home', menuMods: 'Mods', menuFriends: 'Friends', menuManual: 'Manual', menuRepair: 'Repair', menuAdmin: 'Admin', menuTitle: '~ MENU ~',
+    play: 'Play', playLoud: 'PLAY!!!', idle: 'Press the button and everything is done for you',
+    build: 'Build', version: 'Version', published: 'On GitHub', number: 'Number', none: 'none', noNumber: 'Appears after you press Play', noNumberShort: 'not yet',
+    numberTitle: 'Build number', numberHint: 'Same as your friend\'s? You can play together.', numberSame: 'Same as your friend\'s. You can play together.', numberExpected: 'Your friend has {0}. Press Play to match it.',
+    news: 'News', noNews: 'No news yet', work: 'Progress', attention: 'ATTENTION!', attentionCalm: 'Tip',
+    counter: 'Counter', counterA: 'You have been here', counterB: 'time(s)', poll: 'Poll', pollQ: 'How do you like it?', poll1: 'Super', poll2: 'Mega super', poll3: 'Best ever', vote: 'Vote', voted: 'Thank you! Your vote is very important to us!!!',
+    look: 'Look', themeCalm: 'Calm', themeKolhoz: '2000s web page', theme95: 'Windows 95', themeSpace: '90s space',
+    marquee1: '*** Welcome to the Isaac Launcher!!! ***', marquee2: 'Play together and do not desync!     Remember: BOTH of you press pause :)     One item for you, one for your friend!', newYearLoud: '~~~ HAPPY NEW YEAR!!! ~~~', newYear: 'Happy New Year!',
+    footer: '© 2002-2027 Isaac Launcher. All rights reserved by Mom. Launcher version', footerCalm: 'Launcher',
+    wizardTitle: 'Isaac Setup Wizard', wizardH: 'Welcome to the Isaac Wizard!', wizard1: 'It checks the build, installs updates and starts the game.', wizard2: 'Before you begin, close Isaac and call your friend. Remember that BOTH of you press pause.', wizard3: 'Press the button to continue.', dos: 'MS-DOS Prompt', start: 'Start',
+    modsTitle: 'Mods', modsOn: '{0} of {1} on', modsAll: 'Whole build', modsNone: 'Turn all off', addPlace: 'Link to a Steam mod or collection', add: 'Add',
+    modLocked: 'The build needs it, so it stays on.', modSkipped: 'Not installed: Steam did not provide it or the mod was updated.', riskGreen: 'Fine for online play', riskYellow: 'Probably fine for online play', riskRed: 'May break online play', riskUnknown: 'Press Play: the launcher checks whether this mod suits online play.', remove: 'Remove from the build', inWorkshop: 'Open in the Steam Workshop', modOf: 'mod {0} of {1}', back: '<< Back', random: 'Random', next: 'Next >>', noBuildYet: 'Press Play to download the build.', pickMod: 'Pick a mod on the left',
+    picWait: 'Connecting to Steam...', picNone: 'No picture', picFail: 'The picture did not load :(', picDone: 'Done', picPart: '{0}% loaded  ({1} KB/s)',
+    shareTitle: 'Share the build', shareText: 'Send your friend one line and they get the same mods.', copyBuild: 'Share', pasteBuild: 'Take a friend\'s',
+    friendsTitle: 'Friends', friendsIntro: 'See who is online and whether your mods match.', friendsPrivacy: 'The server sees only your name and your mod list.', namePlace: 'Your name', turnOn: 'Turn on', save: 'Save', myCode: 'Your code', copy: 'Copy', friendPlace: 'Friend\'s code', noFriends: 'Send your code to a friend or enter theirs.',
+    online: 'online', offline: 'offline', same: 'same mods', differs: 'different mods', noBuild: 'no build yet', take: 'Take these mods', removeFriend: 'Remove',
+    manualTitle: 'Manual', repairTitle: 'Repair',
+    rCheck: 'Check the build', rCheckT: 'Changes nothing.', rInstall: 'Install again', rInstallT: 'If mods are broken or were updated.', rDescr: 'Hide game descriptions', rDescrT: 'If the game\'s own descriptions cover the mod\'s.', rPlain: 'Start without the build', rPlainT: 'No checks and no updates.', rUndo: 'Undo everything', rUndoT: 'The old game file and your own mods.', rShortcut: 'Make a shortcut', rShortcutT: 'On the desktop.', rLog: 'Copy the log', rLogT: 'To send to the author if something is broken.',
+    adminTitle: 'Admin (only the owner sees this)', adminText: 'The button checks the build, signs it with your key and publishes it on GitHub. Your friends\' launchers pick it up when they press Play.', adminButton: 'Publish the build', adminLast: 'Last published version:', notYet: 'not yet',
+    setupTitle: 'Setup', setupH: 'Welcome!', setupText: 'Mods for playing online together, without desync.', setupButton: 'Install', setupRead: 'What it does:', setupWarn: 'it downloads mods through your Steam and changes the game file isaac-ng.exe so that mods work online. The original is kept and one button undoes everything. This is an unofficial change: play with friends, not in public lobbies.', setupSkip: 'Open without installing',
+    yes: 'Yes', no: 'No', ok: 'OK', question: 'Are you sure?', message: 'Message'
+  }
+};
