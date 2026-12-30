@@ -85,11 +85,12 @@ function homeGoals(g) {
   var h = $('g-celi'), i; h.innerHTML = '';
   if (!g.ok || !g.taken.length) {
     h.appendChild(make('div', 'g-pusto', g.ok ? t('goalsPickText') : g.problem));
-    if (g.ok) h.appendChild(freeButton(t('goalsPick'), function () { page('goals'); }));
+    if (!g.ok) return;   // сохранения нет: списков целей программа не присылает
+    h.appendChild(freeButton(t('goalsPick'), function () { page('goals'); }));
   }
   for (i = 0; i < g.taken.length; i++) h.appendChild(homeGoal(g.taken[i], ''));
   // В спокойной теме лист высокий: свободное место до трёх строк занимают предложения на сегодня
-  if (!g.ok || g.taken.length > 2 || !g.offers.length) return;
+  if (g.taken.length > 2 || !g.offers.length) return;
   h.appendChild(make('div', 'g-seg', t('goalsToday')));
   for (i = 0; i < 3 - g.taken.length && i < g.offers.length; i++) h.appendChild(homeGoal(g.offers[i], ' g-pred'));
 }
