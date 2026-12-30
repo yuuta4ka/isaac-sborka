@@ -1,5 +1,5 @@
 /* Тема «Космос 90-х». Общая разметка и размеры: obshee.css */
-body.kosmos { background: #001040 url(kosmos.gif); color: #FFF; font-family: "Comic Sans MS", cursive; scrollbar-base-color: #A0A0A0; scrollbar-arrow-color: #0000EE; scrollbar-track-color: #001040; }
+body.kosmos { background: #001040 url(kosmos.gif); color: #FFF; font-family: "Comic Sans MS", cursive; scrollbar-base-color: #A0A0A0; scrollbar-arrow-color: #A0C0FF; scrollbar-track-color: #001040; }
 .kosmos a { color: #60A0FF; }
 .kosmos .maket { padding-top: 6px; }
 .kosmos .bok { -ms-flex-preferred-size: 142px; flex-basis: 142px; width: 142px; }
@@ -8,6 +8,10 @@ body.kosmos { background: #001040 url(kosmos.gif); color: #FFF; font-family: "Co
 .kosmos .telo { padding: 4px 6px; }
 .kosmos .bok .telo { font-size: 12px; }
 .kosmos #b-hod .zag { display: none; }
+/* Места мало: ход работы появляется вместо новостей, когда есть что показать */
+.kosmos #b-hod { display: none !important; }
+.kosmos.est-hod.s-home #b-hod { display: flex !important; }
+.kosmos.est-hod.s-home #b-news { display: none !important; }
 .kosmos #b-menu { border: 0; background: none; box-shadow: none; padding: 0; }
 .kosmos #b-menu .zag, .kosmos #b-menu img { display: none; }
 .kosmos #b-menu .telo { padding: 0; text-align: center; }
@@ -49,3 +53,19 @@ body.kosmos { background: #001040 url(kosmos.gif); color: #FFF; font-family: "Co
 .kosmos #d-telo h3, .kosmos #d-kod { color: #FFE040; }
 .kosmos .sovpalo { color: #80FF80; }
 .kosmos .raznye { color: #FFC080; }
+.kosmos #tost { background: #C0C0C0; color: #0000EE; border: 2px solid #0000EE; border-radius: 0; box-shadow: inset 2px 2px #FFF, inset -2px -2px #808080; font: bold 14px "Comic Sans MS", cursive; }
+.kosmos #p-setup img { width: 84px; height: 86px; }   /* места по высоте меньше, чем в других темах */
+.kosmos #s-prochtite { margin: 8px 0; }
+/* цели */
+.kosmos .nazhata { color: #C00000; }
+.kosmos .cel-k { border: 2px inset #909090; }
+.kosmos .cel-z b, .kosmos .cel-zag h3 { color: #FFE040; }
+.kosmos .cel-z span, .kosmos .cel-n span { color: #60FFFF; }
+.kosmos .cel-l { border: 1px solid #0000EE; background: #000; }
+.kosmos .cel-l div { background: url(raduga.gif); }
+.kosmos .cel-g { color: #80FF80; }
+.kosmos #b-celi .zag { display: none; }
+.kosmos #b-celi .telo { padding: 2px 6px; }
+.kosmos .g-z span { color: #FFE040; }
+.kosmos .g-z i { color: #60FFFF; }
+.kosmos #b-podarki .podarok { width: 34px; height: 34px; }

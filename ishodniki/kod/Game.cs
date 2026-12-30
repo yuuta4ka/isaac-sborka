@@ -40,6 +40,22 @@ static class Game
         throw new Refusal(Say.T("Steam так и не открылся. Войдите в него сами и нажмите ещё раз.", "Steam did not open. Sign in yourself and try again."));
     }
 
+    // --- Папка игры ---
+    // null - не нашли. Библиотек Steam может быть несколько, на разных дисках.
+    public static string Folder
+    {
+        get
+        {
+            string steam = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null) as string;
+            if (steam == null) return null;
+            List<string> libraries = new List<string> { steam };
+            foreach (Match m in Regex.Matches(Files.ReadOrNull(Path.Combine(steam, @"steamapps\libraryfolders.vdf")) ?? "", "\"path\"\\s+\"([^\"]+)\"")) libraries.Add(m.Groups[1].Value.Replace(@"\\", @"\"));
+            foreach (string library in libraries)
+                if (File.Exists(Path.Combine(library, @"steamapps\appmanifest_250900.acf"))) return Path.Combine(library, @"steamapps\common\The Binding of Isaac Rebirth");
+            return null;
+        }
+    }
+
     // --- options.ini ---
     static string OptionsFile { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @"My Games\Binding of Isaac Repentance+\options.ini"); } }
 
@@ -49,12 +65,15 @@ static class Game
         return m.Success ? m.Groups[1].Value : "";
     }
 
+    // Самый важный совет первый: страница показывает их по одному
     public static List<string> Tips()
     {
         List<string> tips = new List<string>();
         int delay;
-        if (Option("EosCrossplay") == "2") tips.Add(Say.T("Выключите Crossplay в игре (Настройки, Онлайн), иначе друг может не войти к вам.", "Turn Crossplay off in the game (Options, Online), or your friend may not be able to join."));
-        if (int.TryParse(Option("OnlineInputDelay"), out delay) && delay < 3) tips.Add(Say.T("Поставьте там же Input Delay 3 (сейчас " + delay + "), иначе игра может тормозить у обоих.", "Set Input Delay to 3 in the same menu (now " + delay + "), or the game may slow down for both of you."));
+        bool crossplay = Option("EosCrossplay") == "2", slow = int.TryParse(Option("OnlineInputDelay"), out delay) && delay < 3;
+        if (crossplay && slow) tips.Add(Say.T("Выключите в игре Crossplay и поставьте Input Delay 3 (Настройки, Онлайн). Иначе друг может не войти, а игра тормозить у обоих.", "In the game, turn Crossplay off and set Input Delay to 3 (Options, Online). Otherwise your friend may not be able to join, and the game may slow down for both of you."));
+        else if (crossplay) tips.Add(Say.T("Выключите Crossplay в игре (Настройки, Онлайн), иначе друг может не войти к вам.", "Turn Crossplay off in the game (Options, Online), or your friend may not be able to join."));
+        else if (slow) tips.Add(Say.T("Поставьте в игре Input Delay 3, сейчас " + delay + " (Настройки, Онлайн). Иначе игра может тормозить у обоих.", "Set Input Delay to 3 in the game, now it is " + delay + " (Options, Online). Otherwise the game may slow down for both of you."));
         if (Option("ItemDescriptionsEnabled") == "1") tips.Add(Say.T("Описания игры закрывают описания из мода. Уберите их на странице «Починка».", "The game's own descriptions cover the ones from the mod. Hide them on the Repair page."));
         return tips;
     }

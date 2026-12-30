@@ -1,207 +1,320 @@
-/* Тема «Спокойное»: тёмная. Главная страница: ночной пейзаж (pejzazh.js), поверх него кнопка, внизу две карточки.
-   На остальных страницах пейзажа нет, только шапка и содержимое.
-   Зимнее (снег, огоньки, поздравление) видно при классе zima у body: 15 декабря - 14 января.
-   Цвета: фон #10131C, карточка #181D2A, линия #2A3245, текст #E6E9F0, тихий текст #93A0B8, главная кнопка #F0B429, включено #57B58A. */
-body.pokoj { background: #10131C; color: #E6E9F0; font-family: "Segoe UI", Tahoma, sans-serif; scrollbar-face-color: #39435A; scrollbar-track-color: #181D2A; scrollbar-arrow-color: #93A0B8; scrollbar-shadow-color: #181D2A; scrollbar-highlight-color: #181D2A; scrollbar-3dlight-color: #181D2A; scrollbar-darkshadow-color: #181D2A; }
-#m-pokoj { padding: 0; }
-.pokoj #scena { font-size: 14px; line-height: 1.45; }
-.pokoj a { color: #9CC3F5; text-decoration: none; }
-.pokoj a:hover { color: #C6DDFB; }
+/* Тема «Спокойное»: тёмная стена и листы бумаги, как в меню самой игры.
+   Листы бумаги, кнопку (knopka.png), стену (stena.png) и рукописный шрифт (igra*.ttf) достаёт из игры CalmPictures.cs.
+   Класс kartinki у body значит, что они есть. Без него листы простые, шрифт обычный.
+   Главная: посередине лист меню, слева цели, справа номер и новости, внизу подарки. На остальных страницах меню слева, справа большой лист.
+   Место и размер листов считает listy.js: они растут вместе с окном. uzko - окно узкое и высокое, меню сверху; shiroko - очень широкое, цели в два столбца.
+   Цвета: стена #2E2526, бумага #C7B29A, чернила #33241C, тихий текст #5E4836, красный #A3171A, зелёный #2F6B3A, заголовок на стене #D9C4A4. */
+@font-face { font-family: Igra; src: url(igra.ttf); }
+@font-face { font-family: IgraZ; src: url(igra-zhirnyj.ttf); }
+body.pokoj { background: #2E2526; color: #33241C; font-family: "Segoe UI", Tahoma, sans-serif; }
+#m-pokoj { padding: 0; background: #2E2526 50% 0; }
+.pokoj.kartinki #m-pokoj { background-image: url(stena.png); }
+#pk-ten { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.5) 100%); }
+.pokoj #scena { font-size: 16px; line-height: 1.35; }
+.pokoj.kartinki #scena { font-family: Igra, "Segoe UI", Tahoma, sans-serif; font-size: 18px; line-height: 1.2; }
+.pokoj a { color: #A3171A; }
+.pokoj a:hover { color: #33241C; }
+/* Родная полоса прокрутки закрывала кнопки. Вместо неё на полях листа своя, тонкая (listy.js) */
+.pokoj .rast, .pokoj #m-spisok, .pokoj #m-kart, .pokoj #c-spisok, .pokoj #c-razdely { -ms-overflow-style: none; }
+.pokoj .begunok { position: absolute; width: 18px; z-index: 2; cursor: pointer; }
+.pokoj .begunok i { position: absolute; left: 7px; width: 6px; background: #A98F70; }
+.pokoj .begunok:hover i { left: 6px; width: 8px; background: #8A7258; }
+.pokoj .begunok.tyanut i { left: 6px; width: 8px; background: #A3171A; }
 
-.pokoj .rast, .pokoj #m-spisok, .pokoj #m-kart { -ms-overflow-style: -ms-autohiding-scrollbar; }   /* полоса видна, только пока крутишь */
+/* Жирным шрифтом игры: меню, заголовки, кнопки */
+.pokoj #b-menu a, .pokoj #pk-igrat, .pokoj #pk-shest, .pokoj #pk-zag, .pokoj .knopa, .pokoj .knopa2, .pokoj .zag, .pokoj #n-levo .podpis, .pokoj h2, .pokoj h3, .pokoj #nomer, .pokoj #d-kod, .pokoj #m-verh b, .pokoj #m-spisok b, .pokoj .cel-z b, .pokoj .kto b { font-family: "Segoe UI", Tahoma, sans-serif; font-weight: 600; }
+.pokoj.kartinki #b-menu a, .pokoj.kartinki #pk-igrat, .pokoj.kartinki #pk-shest, .pokoj.kartinki #pk-zag, .pokoj.kartinki .knopa, .pokoj.kartinki .knopa2, .pokoj.kartinki .zag, .pokoj.kartinki #n-levo .podpis, .pokoj.kartinki h2, .pokoj.kartinki h3, .pokoj.kartinki #nomer, .pokoj.kartinki #d-kod, .pokoj.kartinki #m-verh b, .pokoj.kartinki #m-spisok b, .pokoj.kartinki .cel-z b, .pokoj.kartinki .kto b { font-family: IgraZ, "Segoe UI", Tahoma, sans-serif; font-weight: normal !important; }
 
-/* Шапка: вкладки, маленькая «Играть» и настройки вида */
-#pk-verh { position: relative; z-index: 6; height: 58px; padding: 0 20px 0 14px; display: flex; -ms-flex-align: center; align-items: center; background: #141824; border-bottom: 1px solid #232A3B; }
-.pokoj.s-home #pk-verh { background: none; border-color: transparent; }
-#pk-verh > div:first-child { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
-.pokoj #b-menu, .pokoj #b-tema { background: none; border: 0; }
-.pokoj #b-menu .zag { display: none; }
-.pokoj #b-menu .telo { padding: 0; }
-.pokoj #b-menu a { display: inline-block; height: 58px; line-height: 56px; margin: 0 12px; color: #B4BED2; font-size: 15px; border-bottom: 2px solid transparent; }
-.pokoj #b-menu a:hover { color: #FFF; }
-.pokoj #b-menu a.tut { color: #FFF; border-bottom-color: #F0B429; }
-.pokoj #b-menu svg { display: none !important; }
-#pk-igrat { height: 34px; padding: 0 20px; margin-right: 14px; border: 0; border-radius: 8px; background: #F0B429; color: #1B1505; font: 600 14px "Segoe UI", Tahoma, sans-serif; }
-#pk-igrat:hover { background: #FFC94D; }
-#pk-igrat:disabled { background: #39435A; color: #93A0B8; }
-.pokoj.s-home #pk-igrat, .pokoj.s-setup #pk-igrat { display: none; }
-#pk-shest { width: 36px; height: 36px; padding: 8px; border-radius: 8px; }
-#pk-shest svg { display: block; fill: none; stroke: #B4BED2; stroke-width: 1.7; stroke-linecap: round; }
-#pk-shest:hover, .nastr #pk-shest { background: rgba(255,255,255,0.1); }
-#pk-shest:hover svg, .nastr #pk-shest svg { stroke: #FFF; }
-#pk-nastr { display: none; position: absolute; right: 18px; top: 54px; width: 210px; padding: 8px; background: #1E2433; border: 1px solid #323C52; border-radius: 10px; box-shadow: 0 10px 34px rgba(0,0,0,0.5); }
-.nastr #pk-nastr { display: block; }
-.pokoj #b-tema .zag { display: none; }
-.pokoj #b-tema .telo { padding: 0; }
-.pokoj #b-tema label { padding: 6px 10px; border-radius: 6px; color: #C9D1E0; cursor: pointer; }
-.pokoj #b-tema label:hover { background: #283044; color: #FFF; }
-.pokoj #b-tema label.vybr { background: #323C52; color: #FFF; }
-.pokoj #b-tema input { position: absolute; width: 0; height: 0; opacity: 0; }
-.pokoj #yazyki { margin: 8px 0 0 0; padding: 8px 0 0 0; border-top: 1px solid #323C52; display: flex; }
-.pokoj #yazyki label { -ms-flex: 1 1 0px; flex: 1 1 0px; text-align: center; }
-#pk-niz { margin-top: 8px; padding: 6px 10px 2px 10px; border-top: 1px solid #323C52; color: #7D8AA3; font-size: 12px; }
-
-/* Главная: пейзаж */
-#pk-vid { display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 212px; overflow: hidden; }
-.pokoj.s-home #pk-vid { display: block; }
-#pk-risunok, #pk-sneg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-#pk-tuman { position: absolute; left: 0; right: 0; bottom: -1px; height: 130px; background: linear-gradient(rgba(16,19,28,0), #10131C); }
-#pk-sneg .snezhok { background: #FFF; border-radius: 4px; }
-#pk-zag { display: none; position: absolute; left: 40px; bottom: 336px; z-index: 2; text-shadow: 0 2px 12px rgba(8,12,28,0.7); }
-.pokoj.s-home #pk-zag { display: block; }
-#pk-zag b { font-family: "Segoe UI Light", "Segoe UI", Tahoma, sans-serif; font-size: 46px; font-weight: 300; line-height: 1.15; color: #FFF; }
-#v-build2 { margin-left: 14px; font-size: 16px; color: #C3CDE2; }
-#pk-ng { color: #FFD67A; font-size: 16px; }
-
-/* Главная: кнопка поверх пейзажа, под ней карточки */
-#pk-glav { position: relative; padding: 18px 20px 20px 20px; }
-.pokoj.s-home #pk-glav { position: static; }
-.pokoj.s-home #b-centr { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; z-index: 2; display: block; }
-.pokoj.s-home #b-centr > .okno { position: absolute; margin: 0; }
-.pokoj.s-home #b-igrat { left: 40px; right: 40px; top: 10px; }
-.pokoj.s-home #b-nomer { left: 20px; width: 340px; bottom: 20px; height: 196px; }
-.pokoj.s-home #b-news, .pokoj.s-home #b-hod { left: 376px; right: 20px; bottom: 20px; height: 196px; }
-.pokoj #b-igrat { background: none; border: 0; }
-.pokoj #b-igrat .zag { display: none; }
-.pokoj #b-igrat .telo { padding: 0; }
-.pokoj #igr-c { display: flex; -ms-flex-align: center; align-items: center; text-align: left; }
-.pokoj #igr-k { -ms-flex: 0 0 auto; flex: 0 0 auto; margin-right: 22px; }
-.pokoj #stat { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; font-size: 16px; color: #FFF; text-shadow: 0 1px 8px rgba(8,12,28,0.9); }
-.pokoj .knopa { min-width: 232px; height: 66px; padding: 0 30px; border: 0; border-radius: 12px; background: #F0B429; color: #1B1505; font: 600 25px "Segoe UI", Tahoma, sans-serif; box-shadow: 0 8px 26px rgba(8,10,20,0.45); }
-.pokoj .knopa:hover { background: #FFC94D; }
-.pokoj .knopa:active { background: #D99F1B; }
-.pokoj .knopa:disabled { background: #39435A; color: #B4BED2; }
-
-/* Карточки и мелкие кнопки */
-.pokoj .okno { background: #181D2A; border: 1px solid #2A3245; border-radius: 12px; }
-.pokoj #b-centr > .str { background: none; border: 0; margin: 0; }
+/* Лист бумаги лежит под содержимым отдельным слоем .bumaga (его ставит sheets в listy.js): так его можно чуть повернуть, а буквы остаются ровными */
+.pokoj .okno { position: relative; z-index: 1; background: none; border: 0; }
+.pokoj .okno:before, .pokoj .list:before { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: -1; background: #C7B29A; border: 3px solid #000; }
+.pokoj.kartinki .okno:before, .pokoj.kartinki .list:before { display: none; }
+.pokoj .bumaga { display: block; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: -1; background: no-repeat; background-size: 100% 100%; }
+.pokoj #b-menu:before, .pokoj #b-tema:before, .pokoj #b-igrat:before { display: none; }
+.pokoj.kartinki #pk-menu:after, .pokoj.kartinki.s-home #b-celi:after, .pokoj.kartinki.s-home #b-nomer:after, .pokoj.kartinki.s-home #b-news:after, .pokoj.kartinki .str:after { content: ""; position: absolute; left: 50%; top: -3px; width: 32px; height: 30px; margin-left: -16px; background: url(knopka.png) no-repeat center; }
+.pokoj #b-celi > .bumaga { -ms-transform: rotate(1deg); transform: rotate(1deg); }
+.pokoj #b-nomer > .bumaga { -ms-transform: rotate(1.2deg); transform: rotate(1.2deg); }
+.pokoj #b-news > .bumaga, .pokoj #pk-menu > .bumaga { -ms-transform: rotate(-0.8deg); transform: rotate(-0.8deg); }
+.pokoj .zag { padding: 26px 26px 0 28px; font-size: 20px; }
+.pokoj .telo { padding: 6px 26px 34px 28px; }
 .pokoj .str > .zag { display: none; }
-.pokoj .str > .telo { padding: 0; }
-.pokoj .zag { padding: 14px 18px 0 18px; font-size: 14px; color: #93A0B8; }
-.pokoj .telo { padding: 8px 18px 14px 18px; }
-.pokoj .podpis, .pokoj .melko, .pokoj #m-razdel { color: #93A0B8; font-size: 13px; }
-.pokoj .knopa2 { padding: 0 14px; height: 32px; border: 1px solid #36405A; border-radius: 7px; background: #232A3B; color: #E6E9F0; font: 13px "Segoe UI", Tahoma, sans-serif; }
-.pokoj .knopa2:hover { background: #2E374C; border-color: #4A577A; }
-.pokoj .knopa2:disabled { color: #68748C; background: #1B202E; border-color: #2A3245; }
-.pokoj #b-nomer .telo { display: block; padding: 14px 18px; }
-.pokoj #nomer { font: 600 34px/1.25 Consolas, "Courier New", monospace; letter-spacing: 1px; color: #FFF; }
-.pokoj #nomer-t { font-size: 13px; line-height: 19px; color: #93A0B8; }
-.pokoj #nomer-t:empty { display: none; }
-.pokoj #v-friend { font-size: 14px; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pokoj #n-pravo { position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; }
-.pokoj #n-pravo input { -ms-flex: 1 1 0px; flex: 1 1 0px; width: auto; margin: 0 8px 0 0; }
-.pokoj #n-pravo input:last-child { margin-right: 0; }
-.pokoj .sovpalo { color: #6FCB9F; }
-.pokoj .raznye { color: #F2B866; }
-.pokoj .nn { margin-bottom: 10px; }
-.pokoj .nn b { display: block; color: #7D8AA3; font-size: 12px; font-weight: normal; }
-.pokoj .nn .new { display: none; }
+.pokoj .str > .telo { padding: 38px 38px 34px 36px; }
 
-/* Ход работы встаёт на место новостей */
+/* Меню. На главной размер букв и строк ставит placeMenu */
+#pk-menu { position: absolute; left: 12px; top: 40px; width: 194px; padding: 36px 14px 32px 34px; z-index: 3; }
+.pokoj #b-menu, .pokoj #b-tema { position: static; }
+.pokoj #b-menu .zag, .pokoj #b-tema .zag, .pokoj #b-igrat .zag { display: none; }
+.pokoj #b-menu .telo, .pokoj #b-tema .telo, .pokoj #b-igrat .telo { display: block; padding: 0; }
+.pokoj #b-menu a, #pk-shest { display: block; padding: 0; color: #33241C; font-size: 19px; line-height: 38px; text-decoration: none; }
+.pokoj #b-menu a:hover, .pokoj #pk-shest:hover, .pokoj #b-menu a.tut, .nastr #pk-shest { color: #A3171A; }
+#pk-igrat { display: block; margin: 0 0 8px 0; padding: 0; border: 0; background: none; color: #A3171A; font-size: 31px; line-height: 40px; }
+#pk-igrat:hover { color: #D3201F; }
+#pk-igrat:disabled { color: #8A7258; }
+.pokoj.s-home #pk-igrat, .pokoj.s-setup #pk-menu { display: none; }
+.pokoj.s-home #b-menu a, .pokoj.s-home #pk-shest { font-size: 1em; }
+.pokoj.s-home #a-home { display: none; }
+/* Узкое окно: меню строкой сверху, на главной в два столбца */
+.pokoj.uzko #pk-menu > div[data-b], .pokoj.uzko #b-menu, .pokoj.uzko #b-menu .telo { display: inline; }
+.pokoj.uzko #b-menu a, .pokoj.uzko #pk-shest, .pokoj.uzko #pk-igrat { display: inline-block; margin: 0 20px 0 0; }
+.pokoj.uzko.s-home #b-menu a, .pokoj.uzko.s-home #pk-shest { width: 48%; margin: 0; }
+.pokoj.uzko.s-home #a-home, .pokoj.uzko.s-home #pk-igrat, .pokoj.uzko #b-menu .zag { display: none; }
+.pokoj.uzko #pk-menu { left: 12px; right: 12px; top: 12px; width: auto; padding: 34px 20px 30px 38px; }
+/* Настройки вида: листок рядом с меню */
+#pk-nastr { display: none; position: absolute; left: 100%; bottom: -10px; width: 246px; margin-left: -26px; padding: 26px 24px 36px 28px; z-index: 6; font-size: 18px; }
+.pokoj.uzko #pk-nastr { left: auto; right: 10px; bottom: auto; top: 100%; margin: -34px 0 0 0; }
+.nastr #pk-nastr { display: block; }
+.pokoj #b-tema label { padding: 4px 0; cursor: pointer; }
+.pokoj #b-tema label:hover, .pokoj #b-tema label.vybr { color: #A3171A; }
+.pokoj #b-tema label.vybr { text-decoration: underline; }
+.pokoj #b-tema input { position: absolute; width: 0; height: 0; opacity: 0; }
+.pokoj #yazyki { margin: 8px 0 0 0; padding: 8px 0 0 0; border-top: 2px solid #A98F70; display: flex; }
+.pokoj #yazyki label { margin-right: 18px; }
+#pk-niz { margin-top: 8px; padding-top: 8px; border-top: 2px solid #A98F70; color: #5E4836; font-size: 15px; }
+
+/* Место для страниц */
+#pk-glav { position: absolute; left: 210px; right: 12px; top: 20px; bottom: 12px; }
+.pokoj.uzko #pk-glav { left: 12px; }
+.pokoj #b-centr > .okno { margin: 0; }
+.pokoj.s-home #pk-glav { left: 0; right: 0; top: 0; bottom: 0; }
+
+/* Главная */
+#pk-zag { display: none; position: absolute; left: 0; right: 0; top: 12px; z-index: 2; text-align: center; color: #D9C4A4; }
+.pokoj.s-home #pk-zag, .pokoj.s-setup #pk-zag { display: block; }
+#pk-zag b { display: block; font-size: 50px; line-height: 60px; font-weight: inherit; }
+#pk-ng { min-height: 24px; font-size: 19px; line-height: 24px; color: #E8B04A; }
+.pokoj.s-home #b-centr > .okno { position: absolute; }
+.pokoj.s-home #b-igrat { z-index: 4; }
+.pokoj #igr-t, .pokoj #igr-c { display: block; text-align: left; }
+.pokoj #igr-k { position: relative; }
+.pokoj #igr-k:before { content: ""; position: absolute; left: -28px; top: 50%; margin-top: -9px; border: 10px solid transparent; border-left: 14px solid #A3171A; }
+.pokoj .knopa { margin: 0; padding: 0; border: 0; background: none; color: #A3171A; font-size: 1em; line-height: 1.35; }
+.pokoj .knopa:hover { color: #D3201F; }
+.pokoj .knopa:disabled { color: #8A7258; font-size: 0.63em; line-height: 2.14; }
+.pokoj.rabota #igr-k:before { display: none; }
+.pokoj #stat { display: none; }   /* эта строка в спокойной теме стоит под названием, #pk-ng */
+.pokoj #b-celi .telo { -ms-flex: 1 1 0px; flex: 1 1 0px; min-height: 0; padding: 8px 32px 0 28px; margin-bottom: 30px; overflow: hidden; }   /* справа у листа надрыв */
+.pokoj #b-news .telo { padding-right: 40px; }
+.pokoj #b-nomer .telo { display: block; padding: 28px 32px 30px 28px; }
+.pokoj #n-levo .podpis { color: #33241C; font-size: 20px; }
+.pokoj #nomer { font-size: 32px; line-height: 40px; letter-spacing: 1px; color: #33241C; }
+.pokoj #nomer-t { font-size: 16px; color: #5E4836; }
+.pokoj #nomer-t:empty { display: none; }
+.pokoj #v-friend { font-size: 16px; font-weight: normal; }
+.pokoj #n-pravo { margin-top: 8px; }
+.pokoj #n-pravo input { display: inline-block; width: auto; margin: 0 12px 4px 0; }
+.pokoj .sovpalo { color: #2F6B3A; }
+.pokoj .raznye { color: #A3171A; }
+.pokoj .nn { margin-bottom: 10px; font-size: 17px; }
+.pokoj .nn b { display: block; color: #5E4836; font-size: 15px; font-weight: normal; }
+.pokoj .nn .new { display: none; }
+.pokoj.kartinki .nn b { font-size: 16px; }
+/* Полка с подарками внизу главной: спрайты вдвое крупнее, как в игре */
+#pk-polka, #pk-zvezdy { display: none; position: absolute; left: 24px; right: 24px; }
+#pk-polka { bottom: 24px; -ms-flex-align: end; align-items: flex-end; -ms-flex-pack: center; justify-content: center; }
+#pk-polka > div { -ms-flex: 0 1 auto; flex: 0 1 auto; min-width: 0; display: flex; -ms-flex-pack: center; justify-content: center; }
+#pk-polka i { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+#pk-zvezdy { bottom: 4px; height: 22px; overflow: hidden; text-align: center; color: #E8B04A; font: 16px/22px "Segoe UI Symbol", sans-serif; }
+.pokoj.s-home #pk-polka { display: flex; }
+.pokoj.s-home #pk-zvezdy { display: block; }
+
+/* Ход работы встаёт на место новостей и целей не трогает */
 .pokoj #b-hod { display: none !important; }
 .pokoj.est-hod.s-home #b-hod { display: flex !important; }
 .pokoj.est-hod.s-home #b-news { display: none !important; }
 .pokoj #b-hod .zag { display: none; }
-.pokoj #b-hod .telo { padding: 16px 18px 12px 18px; }
-.pokoj .polosa { height: 6px; border-radius: 3px; background: #2A3245; margin-bottom: 8px; }
-.pokoj #pol { border-radius: 3px; background: #F0B429; }
-.pokoj #polt { text-align: left; color: #E6E9F0; font-size: 14px; margin-bottom: 6px; }
-.pokoj .log { background: none; color: #93A0B8; padding: 0; font: 13px/1.5 "Segoe UI", Tahoma, sans-serif; }
-.pokoj .log .ok { color: #6FCB9F; }
-.pokoj .log .bad { color: #F58D7E; font-weight: 600; }
-.pokoj .log .note { color: #F2C878; }
-.pokoj .log .kod { color: #FFF; font-weight: 600; }
+.pokoj #b-hod .telo { padding: 28px 34px 28px 26px; }
+.pokoj .polosa { height: 14px; border: 2px solid #33241C; margin-bottom: 8px; }
+.pokoj #pol { background: #A3171A; }
+.pokoj #polt { text-align: left; margin-bottom: 6px; }
+.pokoj .log { background: none; color: #5E4836; padding: 0; font: 13px/1.4 "Segoe UI", Tahoma, sans-serif; }
+.pokoj .log .ok { color: #2F6B3A; }
+.pokoj .log .bad { color: #A3171A; font-weight: 600; }
+.pokoj .log .note { color: #7A4E00; }
+.pokoj .log .kod { color: #33241C; font-weight: 600; }
 
-/* Совет: только на главной, узкой строкой под шапкой */
+/* Совет: листок под целями, его место считает placeHome в listy.js */
 .pokoj #b-vnimanie { display: none !important; }
-.pokoj.s-home.est-sovet #b-vnimanie { display: block !important; position: absolute; left: 40px; top: 72px; max-width: 420px; z-index: 2; background: rgba(24,29,42,0.86); border-color: #6B5626; }
-.pokoj #b-vnimanie .zag { display: none; }
-.pokoj #b-vnimanie .telo { padding: 9px 14px; font-size: 13px; color: #F2D9A0; }
+.pokoj.s-home.est-sovet #b-vnimanie { display: block !important; position: absolute; }
+.pokoj #b-vnimanie .zag { padding-top: 20px; color: #A3171A; }
+.pokoj #b-vnimanie .telo { padding: 2px 30px 38px 28px; font-size: 16px; }
 
-/* Моды: слева список с выключателями, справа карточка мода */
+/* Кнопки и поля: слово, подчёркнутое красным */
+.pokoj .podpis, .pokoj .melko, .pokoj #m-razdel { color: #5E4836; font-size: 15px; }
+.pokoj.kartinki .podpis, .pokoj.kartinki .melko, .pokoj.kartinki #m-razdel { font-size: 17px; }
+.pokoj .knopa2 { height: 26px; padding: 0 1px; border: 0; border-bottom: 2px solid #A3171A; background: none; color: #33241C; font-size: 15px; line-height: 22px; }
+.pokoj.kartinki .knopa2 { font-size: 17px; }
+.pokoj .knopa2:hover, .pokoj .knopa2:focus { color: #A3171A; }
+.pokoj input[type=button]:focus { outline: 0; }
+.pokoj .knopa2:disabled { color: #8A7258; border-color: #A98F70; cursor: default; }
+.pokoj .nazhata, .pokoj .nazhata:disabled { color: #A3171A; }
+.pokoj input[type=text] { height: 34px; padding: 0 10px; border: 2px solid #33241C; background: #D6C4AD; color: #33241C; font-size: 15px; }
+.pokoj input[type=text]:-ms-input-placeholder { color: #6B5442; }
+.pokoj input[type=text]:focus { border-color: #A3171A; outline: 0; }
+.pokoj .stroka { margin-bottom: 12px; }
+.pokoj .stroka > * { margin-right: 14px; }
+
+/* Моды: слева список с галочками, справа выбранный мод */
 .pokoj #m-verh { margin-bottom: 12px; }
-.pokoj #m-verh b { font-size: 17px; font-weight: 600; }
-#m-pusto { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; }
+.pokoj #m-verh b { font-size: 22px; }
+.pokoj #m-verh .knopa2 { margin-right: 16px; }
 .pokoj #m-verh > *:last-child, .pokoj #m-niz > *:last-child { margin-right: 0; }
-.pokoj #m-spisok { -ms-flex: 0 0 344px; flex: 0 0 344px; margin-right: 14px; padding: 4px 0 6px 0; background: #181D2A; border: 1px solid #2A3245; border-radius: 12px; }
-.pokoj #m-spisok b { padding: 12px 14px 4px 14px; color: #7D8AA3; font-size: 12px; font-weight: normal; }
-.pokoj #m-spisok a { display: flex; -ms-flex-align: center; align-items: center; min-height: 48px; padding: 4px 12px; text-indent: 0; font-size: 14px; line-height: 1.3; color: #E6E9F0; }
-.pokoj #m-spisok a:hover { background: #20273A; }
-.pokoj #m-spisok a.vyb { background: #283044; }
+.pokoj #m-spisok { -ms-flex: 0 0 auto; flex: 0 0 auto; width: 44%; min-width: 284px; margin-right: 22px; }
+.pokoj #m-spisok b { padding: 12px 0 4px 0; color: #A3171A; font-size: 18px; }
+.pokoj #m-spisok b:first-child { padding-top: 0; }
+.pokoj #m-spisok a { display: flex; -ms-flex-align: center; align-items: center; min-height: 48px; padding: 4px 8px 4px 6px; text-indent: 0; font-size: 15px; line-height: 1.2; color: #33241C; }
+.pokoj.kartinki #m-spisok a { font-size: 17px; }
+.pokoj #m-spisok a:hover { background: #D1BEA7; }
+.pokoj #m-spisok a.vyb { background: #B59D80; }
 .pokoj #m-spisok a > span { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
-.pokoj #m-spisok .net { opacity: 1; color: #7D8AA3; }
-.pokoj #m-spisok .propusk { color: #F58D7E; }
-.pokoj .mini { display: block; -ms-flex: 0 0 40px; flex: 0 0 40px; height: 40px; margin-right: 12px; border-radius: 6px; background: #0C0F17 no-repeat center; background-size: cover; }
-.pokoj .galka { position: relative; -ms-flex: 0 0 36px; flex: 0 0 36px; -ms-flex-order: 3; order: 3; width: 36px; height: 20px; margin: 0 0 0 10px; border: 0; border-radius: 10px; background: #39435A; font-size: 0; }
-.pokoj .galka:after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 7px; background: #B4BED2; }
-.pokoj .galka.da { background: #57B58A; }
-.pokoj .galka.da:after { left: 19px; background: #FFF; }
-.pokoj .galka.vsegda { background: #2C4B45; }
-.pokoj .galka.vsegda:after { background: #7FA296; }
-.pokoj #m-kart { padding: 14px; background: #181D2A; border: 1px solid #2A3245; border-radius: 12px; }
-.pokoj #m-kart h3 { margin-top: 12px; text-align: left; font-size: 20px; font-weight: 600; line-height: 1.25; }
-.pokoj #m-kart { display: flex; -ms-flex-direction: column; flex-direction: column; }
+.pokoj #m-spisok .net { opacity: 0.6; }
+.pokoj #m-spisok .propusk { color: #A3171A; }
+.pokoj .mini { display: block; -ms-flex: 0 0 40px; flex: 0 0 40px; height: 40px; margin-right: 10px; border: 2px solid #33241C; background: #8A7258 no-repeat center; background-size: cover; }
+.pokoj .galka { -ms-flex: 0 0 22px; flex: 0 0 22px; -ms-flex-order: 3; order: 3; width: 22px; height: 22px; margin: 0 0 0 8px; border: 2px solid #33241C; background: none; color: #A3171A; font: 17px/18px "Segoe UI Symbol", sans-serif; }
+.pokoj .galka.vsegda { opacity: 0.45; }
+.pokoj #m-kart { display: flex; -ms-flex-direction: column; flex-direction: column; padding: 0; }
 .pokoj #m-kart > * { -ms-flex: 0 0 auto; flex: 0 0 auto; }
-.pokoj #foto { -ms-flex-order: -1; order: -1; width: 100%; height: 232px; margin: 0; border: 0; border-radius: 8px; background: #0C0F17; cursor: default; }
+.pokoj #m-kart h3 { margin-top: 12px; text-align: left; font-size: 24px; line-height: 1.15; }
+.pokoj #foto { -ms-flex-order: -1; order: -1; width: 100%; margin: 0; border: 0; background: no-repeat 0 0; background-size: contain; cursor: default; }
+.pokoj #shtora:after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: 2px solid #33241C; }
 .pokoj #foto-a, .pokoj #foto-s { display: none; }
+.pokoj.bez-foto #foto { display: none; }
+.pokoj.bez-foto #m-kart h3 { margin-top: 0; }
+.pokoj.bez-modov #m-spisok { padding: 0; }
 .pokoj #m-razdel, .pokoj #m-kart .c { text-align: left; }
-.pokoj #m-opis { margin: 8px 0 12px 0; }
-.pokoj #m-ocenka { color: #93A0B8; font-size: 13px; margin-bottom: 10px; }
+.pokoj #m-opis { margin: 8px 0 12px 0; font-size: inherit; }
+.pokoj #m-ocenka { color: #5E4836; font-size: inherit; margin-bottom: 10px; }
 .pokoj #m-ocenka:empty { display: none; }
-.pokoj .risk-green, .pokoj .risk-yellow, .pokoj .risk-red { border-radius: 6px; padding: 8px 12px; }
-.pokoj #m-ocenka.risk-green { background: #1B322B; border-color: #57B58A; color: #BFE8D3; }
-.pokoj #m-ocenka.risk-yellow { background: #362D1A; border-color: #F0B429; color: #F7DFA8; }
-.pokoj #m-ocenka.risk-red { background: #3A2023; border-color: #F07A6A; color: #FBC9C1; }
-.pokoj #m-niz { margin: 12px 0 0 0; }
-.pokoj input[type=text] { height: 34px; padding: 0 12px; border: 1px solid #36405A; border-radius: 7px; background: #0C0F17; color: #E6E9F0; font-size: 14px; }
-.pokoj input[type=text]:-ms-input-placeholder { color: #7D8AA3; }
-.pokoj input[type=text]:focus { border-color: #F0B429; outline: 0; }
-.pokoj #m-niz .knopa2, .pokoj .stroka .knopa2 { height: 34px; }
+.pokoj .risk-green, .pokoj .risk-yellow, .pokoj .risk-red { padding: 2px 0 2px 12px; background: none; }
+.pokoj #m-ocenka.risk-green { border-color: #2F6B3A; color: #2F6B3A; }
+.pokoj #m-ocenka.risk-yellow { border-color: #7A4E00; color: #7A4E00; }
+.pokoj #m-ocenka.risk-red { border-color: #A3171A; color: #A3171A; }
+.pokoj #m-niz { margin: 14px 0 0 0; }
+.pokoj #m-niz input[type=text] { margin-right: 16px; }
+.pokoj #m-sborka { margin-top: 8px; }
+.pokoj.uzko #mody-r { -ms-flex-direction: column; flex-direction: column; }
+.pokoj.uzko #m-spisok { -ms-flex: 1 1 0px; flex: 1 1 0px; width: 100%; margin: 0 0 14px 0; }
+.pokoj.uzko #m-kart { display: block; -ms-flex: 1 1 0px; flex: 1 1 0px; }
+.pokoj.uzko #m-kart h3 { margin-top: 0; }
+.pokoj.uzko #foto { float: left; margin: 8px 18px 8px 0; }
 
 /* Друзья */
-.pokoj #d-telo { padding: 6px 8px; }
 .pokoj #d-telo h3 { display: none; }
-.pokoj #d-telo p { margin: 0 0 12px 0; font-size: 15px; }
+.pokoj #d-telo p { margin: 0 0 14px 0; }
 .pokoj #d-telo .melko { margin: 4px 0 14px 0; }
-.pokoj .stroka { margin-bottom: 12px; }
-.pokoj .stroka > * { margin-right: 10px; }
-.pokoj #d-kod { font: 600 24px Consolas, "Courier New", monospace; letter-spacing: 1px; color: #FFF; }
-.pokoj .drug { margin-bottom: 8px; padding: 12px 16px; background: #181D2A; border: 1px solid #2A3245; border-radius: 10px; }
-.pokoj .kto b { font-size: 16px; font-weight: 600; }
-.pokoj .kto span, .pokoj .chto { font-size: 13px; }
-.pokoj .kto span { color: #93A0B8; }
-.pokoj .ogonek { background: #4A5468; }
-.pokoj .ogonek.da { background: #57B58A; }
-.pokoj #d-beda { color: #F58D7E; font-weight: normal; margin-bottom: 10px; }
-.pokoj #d-stroka-imya { margin-top: 18px; }
+.pokoj #d-kod { font-size: 27px; letter-spacing: 1px; }
+.pokoj .drug { padding: 12px 0; border-top: 2px solid #A98F70; }
+.pokoj .levo { padding-left: 18px; }
+.pokoj .ogonek { left: -18px; }
+.pokoj .drug input { margin-left: 16px; }
+.pokoj .kto b { font-size: 20px; }
+.pokoj .kto span, .pokoj .chto { font-size: inherit; }
+.pokoj .kto span { color: #5E4836; }
+.pokoj .ogonek { background: #8A7258; }
+.pokoj .ogonek.da { background: #2F6B3A; }
+.pokoj #d-beda { color: #A3171A; font-weight: normal; margin-bottom: 10px; }
+.pokoj #d-stroka-imya { margin-top: 18px; padding-top: 16px; border-top: 2px solid #A98F70; }
 
-/* Инструкция, починка, админка, установка */
-.pokoj #t-instr { padding: 0 16px 0 8px; font-size: 15px; line-height: 1.55; color: #CDD5E3; }
-.pokoj #t-instr h3 { margin: 22px 0 6px 0; font-size: 18px; font-weight: 600; color: #FFF; }
+/* Инструкция, починка, админка */
+.pokoj #t-instr { padding: 0; line-height: 1.35; }
+.pokoj.shiroko #t-instr { font-size: 20px; }
+.pokoj #t-instr h3 { margin: 22px 0 6px 0; font-size: 22px; color: #A3171A; }
 .pokoj #t-instr h3:first-child { margin-top: 0; }
-.pokoj table.poch { border-spacing: 0 10px; }
-.pokoj table.poch td { padding: 0 14px 0 0; color: #B4BED2; }
-.pokoj table.poch input { width: 220px; height: 38px; }
-/* Установка: тот же пейзаж, что на главной, вкладок ещё нет */
-.pokoj.s-setup #pk-vid { display: block; bottom: 150px; }
-.pokoj.s-setup #pk-verh { background: none; border-color: transparent; }
-.pokoj.s-setup #b-menu { display: none; }
-.pokoj.s-setup #pk-glav { position: static; }
-.pokoj #p-setup .telo > * { position: absolute; left: 40px; z-index: 2; text-align: left; margin: 0 !important; }
-.pokoj #p-setup h2 { bottom: 312px; font-family: "Segoe UI Light", "Segoe UI", sans-serif; font-size: 46px; font-weight: 300; line-height: 1.15; color: #FFF; }
-.pokoj #u-tekst { bottom: 278px; font-size: 16px; color: #DCE3F0; }
-.pokoj #u-knopka { bottom: 188px; }
-.pokoj #p-setup .telo > #s-prochtite { left: 20px; right: 20px; bottom: 20px; background: #181D2A; color: #B4BED2; border: 1px solid #2A3245; border-radius: 12px; padding: 16px 20px; }
-.pokoj #p-setup .telo > #u-mimo { left: 300px; bottom: 210px; text-shadow: 0 1px 8px rgba(8,12,28,0.9); }
+.pokoj #t-instr .pt { margin: 0 0 6px 24px; text-indent: -24px; }
+.pokoj #t-instr .pt i { width: 24px; }
+.pokoj #p-admin .c { text-align: left; }
+.pokoj #p-admin .knopa2 { height: 34px; font-size: 24px !important; line-height: 30px; }
+.pokoj table.poch { border-spacing: 0 14px; margin-top: -14px; }
+.pokoj table.poch td { padding: 0 16px 0 0; vertical-align: top; }
+.pokoj table.poch input { width: auto; text-align: left; }
+
+/* Установка: один лист посередине, меню ещё нет */
+.pokoj.uzko.s-setup #pk-glav { width: 570px !important; margin-left: -285px !important; }
+.pokoj.s-setup #pk-glav { left: 50%; right: auto; top: 110px; bottom: auto; width: 600px; margin-left: -300px; }
+.pokoj.s-setup #b-centr, .pokoj.s-setup #p-setup, .pokoj.s-setup #p-setup > .telo { display: block !important; }
+.pokoj #p-setup h2 { margin: 0 0 12px 0; font-size: 30px; line-height: 1.2; }
+.pokoj #u-tekst { font-size: 19px; }
+.pokoj #u-knopka .knopa { font-size: 40px; line-height: 1.2; }
+.pokoj #s-prochtite { margin: 18px 0 14px 0; padding: 14px 0 0 0; border: 0; border-top: 2px solid #A98F70; background: none; color: #5E4836; }
 
 /* Окошко с вопросом и короткое сообщение внизу */
-.pokoj #ok-o { width: 430px; background: #1E2433; border-color: #323C52; box-shadow: 0 16px 50px rgba(0,0,0,0.6); }
+.pokoj #ten { background: rgba(0,0,0,0.6); }
+.pokoj #ok-o { width: 460px; }
 .pokoj #ok-o .zag { display: none; }
-.pokoj #ok-o .telo { padding: 20px 22px 18px 22px !important; }
-.pokoj #ok-t { margin-left: 0; font-size: 15px; }
+.pokoj #ok-o .telo { padding: 34px 34px 30px 36px !important; }
+.pokoj #ok-t { margin-left: 0; font-size: 17px; }
+.pokoj.kartinki #ok-t { font-size: 19px; }
 .pokoj #ok-k { margin-top: 18px; text-align: right; }
+.pokoj #ok-k input { min-width: 0 !important; margin: 0 0 0 26px; font-size: 21px !important; height: 32px; }
+.pokoj #tost { background: #33241C; color: #EFE2CF; border: 2px solid #C7B29A; border-radius: 0; font: inherit; }
 
-/* Огоньки мигают медленно и по очереди */
-@keyframes ogonki { 0% { opacity: 1; } 50% { opacity: 0.35; } 100% { opacity: 1; } }
-.o1 { animation: ogonki 3.6s ease-in-out infinite; }
-.o2 { animation: ogonki 3.6s ease-in-out 1.8s infinite; }
+/* Цели */
+.pokoj #c-verh { margin-bottom: 10px; }
+.pokoj #c-verh .knopa2 { height: 32px; margin-right: 18px; border-color: transparent; font-size: 21px; }
+.pokoj #c-verh .nazhata { border-color: #A3171A; }
+.pokoj #c-skolko { color: #5E4836; }
+.pokoj #c-yachejki { margin-bottom: 14px; }
+.pokoj #c-yachejki .knopa2 { border-color: transparent; }
+.pokoj #c-yachejki .nazhata { border-color: #A3171A; }
+.pokoj #c-podskazka { padding: 0 0 10px 0; }
+.pokoj .cel { padding: 11px 0; border-top: 2px solid #A98F70; }
+.pokoj .cel-k { width: 60px; height: 60px; margin-right: 14px; background-color: transparent; background-size: 60px 60px; color: #8A7258; }
+.pokoj .cel-z b { font-size: 19px; }
+.pokoj .cel-z span, .pokoj .cel-n span, .pokoj .cel-h { color: #5E4836; }
+.pokoj .cel-z span, .pokoj .cel-h, .pokoj .cel-n, .pokoj .cel-p, .pokoj .cel-d { font-size: 15px; }
+.pokoj.kartinki .cel-z span, .pokoj.kartinki .cel-h, .pokoj.kartinki .cel-n, .pokoj.kartinki .cel-p, .pokoj.kartinki .cel-d { font-size: 17px; }
+.pokoj .cel-l { height: 10px; border: 2px solid #33241C; }
+.pokoj .cel-l div { background: #A3171A; }
+.pokoj .cel > input { -ms-flex-item-align: center; align-self: center; margin-left: 18px; }
+.pokoj .cel-g { color: #2F6B3A; }
+.pokoj .cel > .cel-g { -ms-flex-item-align: center; align-self: center; font-size: 20px; }
+.pokoj .cel-zag { margin: 18px 0 8px 0; }
+.pokoj .cel-zag h3 { font-size: 21px; margin-right: 18px; }
+.pokoj .cel-d { padding: 3px 0; }
+/* Подарки без плиток: полученный в цвете, остальные тенью на бумаге */
+.pokoj .podarok { background: none; border-radius: 0; color: #A3171A; overflow: visible; }
+.pokoj #c-podarki .podarok { width: 16.66%; height: 88px; margin: 0; }
+.pokoj.shiroko #c-podarki .podarok { width: 8.33%; }
+.pokoj #c-podarki .podarok.zv { width: 100% !important; height: 26px; }
+.pokoj i.ten-p { opacity: 0.4; }
+/* Очень широкое окно: цели в два столбца */
+.shiroko.pokoj #c-vzyato, .shiroko.pokoj #c-segodnya, .shiroko.pokoj #c-spisok { display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; -ms-flex-line-pack: start; align-content: flex-start; }
+.shiroko.pokoj #c-moi .cel, .shiroko.pokoj #c-spisok .cel { -ms-flex: 0 0 auto; flex: 0 0 auto; width: 48%; margin-right: 4%; }
+.shiroko.pokoj #c-moi .cel:nth-child(even), .shiroko.pokoj #c-spisok .cel:nth-child(even) { margin-right: 0; }
+.shiroko.pokoj #c-spisok .cel:nth-child(2) { padding-top: 0; border-top: 0; }
+.pokoj #c-razdely { -ms-flex: 0 0 214px; flex: 0 0 176px; margin-right: 24px; }
+.pokoj #c-razdely a { padding: 6px 2px 6px 0; font-size: 15px; color: #33241C; }
+.pokoj.kartinki #c-razdely a { font-size: 17px; }
+.pokoj #c-razdely a:hover, .pokoj #c-razdely a.vyb { color: #A3171A; }
+.pokoj #c-razdely a.vyb span { text-decoration: underline; }
+.pokoj #c-spisok .cel:first-child { padding-top: 0; border-top: 0; }
+
+/* Цели на главной */
+.pokoj.rabota.s-home #b-celi { display: flex !important; }
+.pokoj .g-cel { position: relative; min-height: 52px; margin-bottom: 14px; padding-left: 58px; }
+.pokoj .g-cel:hover { color: #A3171A !important; }
+.pokoj .g-k { display: block; position: absolute; left: 0; top: 0; width: 48px; height: 48px; background: no-repeat center; background-size: 48px 48px; }
+.pokoj .g-z { display: block; font-size: 16px; line-height: 1.15; margin-bottom: 4px; }
+.pokoj.kartinki .g-z { font-size: 18px; }
+.pokoj .g-z i { margin: 0; color: #5E4836; white-space: nowrap; }
+.pokoj .g-h { display: block; margin-bottom: 5px; color: #5E4836; font-size: 15px; line-height: 1.15; }
+.pokoj.kartinki .g-h { font-size: 16px; }
+.pokoj .g-seg { display: block; margin: 4px 0 10px 0; padding-top: 12px; border-top: 2px solid #A98F70; color: #5E4836; }
+.pokoj .g-pred { display: block; }
+/* Места мало: строки плотнее, значок мельче */
+.pokoj .tesno .g-cel { min-height: 40px; margin-bottom: 7px; padding-left: 48px; }
+.pokoj .tesno .g-k { width: 40px; height: 40px; background-size: 40px 40px; }
+.pokoj .tesno .g-seg { margin: 0 0 6px 0; padding-top: 6px; }
+.pokoj.bez-celej #b-celi .telo { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.pokoj .g-pusto { display: block; margin: 0 0 8px 0; }
+.pokoj #g-celi > input { margin-bottom: 14px; }
+
+/* Праздник */
+.pokoj .prazdnik #ok-k { text-align: center; }
+.pokoj .prazdnik #ok-k input { margin: 0; }
+.pokoj .prazdnik h2 { font-size: 30px; color: #A3171A; }
+.pokoj .prazdnik #ok-t, .pokoj .prazdnik .cel-n { font-size: 18px !important; }
+.pokoj .pr-list { height: 132px; background-color: transparent; }
+
+/* Новый год: снег за листами */
+#pk-sneg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; }
+#pk-sneg .snezhok { background: #FFF; }

@@ -20,38 +20,46 @@ public class Bridge
     public void Ready() { window.BeginInvoke(new Action(window.PageIsReady)); }
     public void Do(string command, string argument) { window.BeginInvoke(new Action(delegate { window.Do(command, argument ?? ""); })); }
     public void ScriptError(string text) { window.PageError(text); }
+    public string Sheet(int width, int height) { return window.Sheet(width, height); }
 }
 
 class MainWindow : Form
 {
     const string DefaultTheme = "pokoj";
-    static readonly TimeSpan FriendsPeriod = TimeSpan.FromSeconds(60);
+    static readonly TimeSpan FriendsPeriod = TimeSpan.FromSeconds(60), SavePeriod = TimeSpan.FromSeconds(5);
 
     public string StartPage, StartTheme, PageErrorsFile;
     public DateTime? Today;                      // только для проверок новогоднего вида
 
     readonly Launcher launcher;
     readonly WebBrowser browser = new WebBrowser();
-    readonly System.Windows.Forms.Timer minute = new System.Windows.Forms.Timer();
+    readonly System.Windows.Forms.Timer minute = new System.Windows.Forms.Timer(), saveWatch = new System.Windows.Forms.Timer();
     readonly string pageFolder;
-    string status = "", theme;
+    readonly Thread look;                        // достаёт из игры бумагу и шрифт, пока открывается страница
+    string status = "", theme, lastDay = DateTime.Now.ToShortDateString();
     Version thumbsFor;                           // для какой версии сборки странице уже отданы маленькие картинки
+    volatile bool checking = true;              // при запуске спрашиваем GitHub: закрыть окно в это время ничему не мешает
     bool busy, pageReady, closeConfirmed, syncing;
+    bool resting;    // окно не активно: снег и подарки замирают, чтобы не мешать игре
 
     public MainWindow(Launcher l)
     {
         launcher = l;
         Text = Say.T("Сборка Айзека", "Isaac Launcher");
         Icon = Icon.ExtractAssociatedIcon(Updater.Exe);
-        BackColor = Color.FromArgb(16, 19, 28);
+        BackColor = Color.FromArgb(46, 37, 38);
         float scale;
         using (Graphics g = CreateGraphics()) scale = g.DpiX / 96f;
         Rectangle screen = Screen.PrimaryScreen.WorkingArea;
         ClientSize = new Size(Math.Min((int)(900 * scale), screen.Width - 20), Math.Min((int)(800 * scale), screen.Height - 50));
         MinimumSize = new Size(560, 480);
         StartPosition = FormStartPosition.CenterScreen;
+        RestoreSize(screen);
 
         pageFolder = UnpackPage();
+        look = new Thread(LoadLook);
+        look.IsBackground = true;
+        look.Start();
         browser.Dock = DockStyle.Fill;
         browser.IsWebBrowserContextMenuEnabled = false;
         browser.AllowWebBrowserDrop = false;
@@ -67,8 +75,42 @@ class MainWindow : Form
         launcher.Toast = delegate(string text) { Js("toast", text); };
         minute.Interval = (int)FriendsPeriod.TotalMilliseconds;
         minute.Tick += delegate { SyncFriends(); };
+        saveWatch.Interval = (int)SavePeriod.TotalMilliseconds;
+        saveWatch.Tick += delegate { CheckSave(false); };
         FormClosing += AskBeforeClosing;
-        FormClosed += delegate { minute.Stop(); DeleteFolder(pageFolder); };
+        Activated += delegate { resting = false; Js("rest", resting); };
+        Deactivate += delegate { resting = true; Js("rest", resting); };
+        FormClosing += delegate(object s, FormClosingEventArgs e) { if (!e.Cancel) SaveSize(); };
+        FormClosed += delegate { minute.Stop(); saveWatch.Stop(); DeleteFolder(pageFolder); };
+    }
+
+    // Размер окна, каким его оставили в прошлый раз: "900x800" или "900x800 max"
+    void RestoreSize(Rectangle screen)
+    {
+        Match m = Regex.Match(launcher.Settings["window"], @"\A(\d{3,5})x(\d{3,5})( max)?\z");
+        if (!m.Success) return;
+        Size = new Size(Math.Min(int.Parse(m.Groups[1].Value), screen.Width), Math.Min(int.Parse(m.Groups[2].Value), screen.Height));
+        if (m.Groups[3].Success) WindowState = FormWindowState.Maximized;
+    }
+
+    void SaveSize()
+    {
+        Size s = WindowState == FormWindowState.Normal ? Size : RestoreBounds.Size;
+        launcher.Settings["window"] = s.Width + "x" + s.Height + (WindowState == FormWindowState.Maximized ? " max" : "");
+    }
+
+    // Лаунчер запустили второй раз: вместо второго окна показываем это
+    [DllImport("user32.dll")]
+    static extern bool ShowWindow(IntPtr window, int how);
+    protected override void WndProc(ref Message m)
+    {
+        if (m.Msg == Program.ShowYourself)
+        {
+            const int Restore = 9;
+            if (WindowState == FormWindowState.Minimized) ShowWindow(Handle, Restore);
+            Activate();
+        }
+        base.WndProc(ref m);
     }
 
     // --- Страница ---
@@ -89,7 +131,8 @@ class MainWindow : Form
     {
         int n;
         if (!int.TryParse(id, out n)) return false;
-        try { using (Process p = Process.GetProcessById(n)) return p.ProcessName.IndexOf("isaac", StringComparison.OrdinalIgnoreCase) >= 0; }
+        // Файл лаунчера могли переименовать, поэтому сверяем и со своим именем
+        try { using (Process p = Process.GetProcessById(n), me = Process.GetCurrentProcess()) return p.ProcessName == me.ProcessName || p.ProcessName.IndexOf("isaac", StringComparison.OrdinalIgnoreCase) >= 0; }
         catch (ArgumentException) { return false; }
         catch (InvalidOperationException) { return false; }
     }
@@ -111,6 +154,12 @@ class MainWindow : Form
             return;
         }
         if (pageReady && browser.Document != null) browser.Document.InvokeScript(function, arguments);
+    }
+
+    public string Sheet(int width, int height)
+    {
+        try { return CalmPictures.MakeSheet(pageFolder, width, height); }
+        catch (Exception e) { PageError("лист: " + e.Message); return ""; }
     }
 
     public void PageError(string text)
@@ -151,6 +200,8 @@ class MainWindow : Form
     public void PageIsReady()
     {
         pageReady = true;
+        look.Join(1500);    // обычно он уже закончил; ждём, чтобы лист не менялся на глазах
+        if (resting) Js("rest", resting);
         Updater.DeleteOldExe();
         theme = StartTheme ?? (launcher.Settings["theme"].Length > 0 ? launcher.Settings["theme"] : DefaultTheme);
         DarkFrame(theme == DefaultTheme);
@@ -158,16 +209,19 @@ class MainWindow : Form
         int.TryParse(launcher.Settings["counter"], out count);
         launcher.Settings["counter"] = (count + 1).ToString();
         bool offerInstall = !launcher.IsOwner && !Game.LauncherIsInstalled;
-        Refresh(Say.T("Смотрю, есть ли обновления...", "Looking for updates..."));
+        List<Goal> finished = launcher.Goals.Update();
+        Refresh(StatusText());
         Js("page", StartPage ?? (offerInstall ? "setup" : "home"));
+        LoadPictures(finished);
         minute.Start();
+        saveWatch.Start();
         InBackground(Say.T("Секунду...", "One moment..."), delegate
         {
-            string text;
-            try { launcher.Updater.FetchRelease(); text = StatusText(); }
-            catch (Refusal e) { launcher.Log("bad", e.Message); text = StatusText(); }
+            try { launcher.Updater.FetchRelease(); }
+            catch (Refusal e) { launcher.Log("bad", e.Message); }
+            finally { checking = false; }
             if (launcher.Updater.Release != null) launcher.Settings["server"] = launcher.Updater.Release.FriendsServer;
-            status = text;
+            status = StatusText();
             if (!offerInstall && launcher.Updater.UpdateMyself()) { Restart(Updater.Exe); return; }
             SyncFriends();
         });
@@ -175,12 +229,13 @@ class MainWindow : Form
 
     string StatusText()
     {
+        if (checking) return Say.T("Смотрю, есть ли обновления...", "Looking for updates...");
         ReleaseInfo r = launcher.Updater.Release;
         Version mine = launcher.BuildVersion;
         if (launcher.IsOwner) return "";
         if (mine == Updater.NoBuild) return r == null ? Say.T("Нет связи с GitHub. Проверьте интернет.", "GitHub does not answer. Check your connection.") : Say.T("Моды скачаются сами", "The mods download themselves");
         if (r == null) return Say.T("Нет связи с GitHub, но играть можно", "GitHub does not answer, but you can play");
-        return r.Build > mine ? Say.T("Есть новая версия ", "New version ") + r.Build : "";   // всё хорошо - ничего не пишем
+        return r.Build > mine ? Say.T("Есть новая сборка ", "New build ") + r.Build : "";   // всё хорошо - ничего не пишем
     }
 
     // --- Фоновая работа ---
@@ -228,6 +283,60 @@ class MainWindow : Form
         });
     }
 
+    // --- Цели ---
+    // Игра сама пишет сохранение по ходу забега, поэтому выполненная цель видна здесь через несколько секунд.
+    void CheckSave(bool always)
+    {
+        string before = SaveStamps;
+        string day = DateTime.Now.ToShortDateString();
+        List<Goal> finished = launcher.Goals.Update();
+        if (always || before != SaveStamps || day != lastDay) Refresh(null);
+        lastDay = day;
+        Celebrate(finished);
+    }
+
+    string SaveStamps { get { return string.Join("|", Array.ConvertAll<SaveSlot, string>(launcher.Goals.Slots, delegate(SaveSlot s) { return s.Exists + s.Stamp; })); } }
+
+    void Celebrate(List<Goal> finished)
+    {
+        int gift = launcher.Goals.Gifts - finished.Count;   // номер подарка, считая с нуля
+        foreach (Goal g in finished)
+        {
+            launcher.Journal.Write("goal", "выполнена цель " + g.Id);
+            Js("goalDone", g.Id, g.Title[Say.English ? 1 : 0], g.Reward[Say.English ? 1 : 0], gift++);
+        }
+    }
+
+    // Папка с игрой. null - игры нет или её просили не трогать
+    string GameFolder { get { return launcher.Script.GameDir ?? (launcher.DoNotStartGame ? null : Game.Folder); } }
+
+    void LoadLook()
+    {
+        try
+        {
+            string game = GameFolder;
+            launcher.LookReady = game != null && CalmPictures.Extract(game, pageFolder);
+        }
+        catch (Exception e) { launcher.Journal.Write("bad", "вид спокойной темы: " + e.Message); }
+    }
+
+    // Рисунки достаются около секунды. Праздник за цели, выполненные без лаунчера, ждёт их.
+    void LoadPictures(List<Goal> finished)
+    {
+        ThreadPool.QueueUserWorkItem(delegate
+        {
+            bool ready = false;
+            try
+            {
+                string game = GameFolder;
+                ready = game != null && GoalPictures.Extract(game, pageFolder, launcher.Goals.Catalog.ById.ContainsKey) > 0;
+            }
+            catch (Exception e) { launcher.Journal.Write("bad", "значки целей: " + e.Message); }
+            try { BeginInvoke(new Action(delegate { launcher.Goals.PicturesReady = ready; if (ready) Refresh(null); Celebrate(finished); })); }
+            catch (InvalidOperationException) { }
+        });
+    }
+
     void Restart(string exe)
     {
         BeginInvoke(new Action(delegate { closeConfirmed = true; Program.ReleaseMutex(); Process.Start(exe); Close(); }));
@@ -235,7 +344,7 @@ class MainWindow : Form
 
     void AskBeforeClosing(object sender, FormClosingEventArgs e)
     {
-        if (!busy || !pageReady || closeConfirmed || e.CloseReason != CloseReason.UserClosing) return;
+        if (!busy || checking || !pageReady || closeConfirmed || e.CloseReason != CloseReason.UserClosing) return;
         e.Cancel = true;
         Ask(Say.T("Лаунчер ещё работает. Точно закрыть?", "The launcher is still working. Close it anyway?"), "close-yes", "");
     }
@@ -252,8 +361,22 @@ class MainWindow : Form
             case "close-yes": closeConfirmed = true; Close(); return;
             case "theme": if (Regex.IsMatch(argument, @"\A[a-z0-9]{1,20}\z")) { theme = argument; launcher.Settings["theme"] = theme; DarkFrame(theme == DefaultTheme); } return;
             case "open": Open(argument); return;
-            case "copy-build": Copy(launcher.ShareCode, Say.T("Скопировано. Отправьте эту строку другу", "Copied. Send this line to your friend")); return;
+            case "lang":
+                Say.Language = argument == "en" ? "en" : "ru";
+                launcher.Settings["lang"] = Say.Language;
+                Text = Say.T("Сборка Айзека", "Isaac Launcher");
+                launcher.SaveChoiceForScript();
+                Refresh(StatusText());
+                return;
+            case "copy-build":
+                if (launcher.BuildVersion == Updater.NoBuild) { Tell(Say.T("Делиться пока нечем. Нажмите «Играть», и сборка скачается.", "There is nothing to share yet. Press Play to download the build.")); return; }
+                Copy(launcher.ShareCode, Say.T("Скопировано. Отправьте эту строку другу", "Copied. Send this line to your friend")); return;
             case "copy-my-code": Copy(launcher.Friends.MyCode, Say.T("Скопировано. Отправьте код другу", "Copied. Send the code to your friend")); return;
+            case "goal-take":
+            case "goal-drop":
+            case "goals-more":
+            case "goals-group":
+            case "save-slot": ChangeGoals(command, argument); return;
             case "copy-report": Copy(launcher.Journal.Report(200), Say.T("Журнал скопирован", "The log is copied")); return;
         }
         if (busy) return;
@@ -262,21 +385,32 @@ class MainWindow : Form
         catch (Exception e) { launcher.Journal.Write("crash", e.ToString()); Tell(Say.T("Ошибка: ", "Error: ") + e.Message); }
     }
 
+    void ChangeGoals(string command, string argument)
+    {
+        Goals g = launcher.Goals;
+        try
+        {
+            if (command == "goal-take") g.Take(int.Parse(argument));
+            else if (command == "goal-drop") g.Drop(int.Parse(argument));
+            else if (command == "goals-more") g.OtherOffers();
+            else if (command == "goals-group") g.OpenGroup = argument;
+            else g.ChooseSlot(int.Parse(argument));
+        }
+        catch (Refusal e) { Js("toast", e.Message); return; }
+        CheckSave(true);
+    }
+
     void DoWhenFree(string command, string argument)
     {
         switch (command)
         {
-            case "lang":
-                Say.Language = argument == "en" ? "en" : "ru";
-                launcher.Settings["lang"] = Say.Language;
-                Text = Say.T("Сборка Айзека", "Isaac Launcher");
-                launcher.SaveChoiceForScript();
-                Refresh(StatusText());
-                return;
-
             // Моды
             case "mod": launcher.ToggleMod(argument); Refresh(null); return;
-            case "mods-all": launcher.ResetChoice(); Refresh(null); return;
+            case "mods-all":
+                if (launcher.Choice.Added.Count > 0) Ask(Say.T("Включить все моды сборки? Те, что вы добавили сами, из неё уберутся: ", "Turn on every mod of the build? The mods you added yourself will be removed: ") + launcher.Choice.Added.Count + ".", "mods-all-yes", "");
+                else { launcher.ResetChoice(); Refresh(null); }
+                return;
+            case "mods-all-yes": launcher.ResetChoice(); Refresh(null); return;
             case "mods-none": launcher.TurnAllOff(); Refresh(null); return;
             case "mod-add": Quietly(Say.T("Спрашиваю Steam...", "Asking Steam..."), delegate { launcher.AddMods(argument); }); return;
 
@@ -295,14 +429,14 @@ class MainWindow : Form
 
             // Друзья
             case "friends-on": Quietly(Say.T("Подключаюсь...", "Connecting..."), delegate { launcher.Friends.TurnOn(argument); }); return;
-            case "nick": launcher.Friends.Rename(argument); SyncFriends(); Refresh(null); return;
+            case "nick": launcher.Friends.Rename(argument); SyncFriends(); Refresh(null); Js("toast", Say.T("Имя сохранено", "The name is saved")); return;
             case "friend-add": Quietly(Say.T("Добавляю...", "Adding..."), delegate { launcher.Friends.Sync(argument, null); }); return;
             case "friend-remove": Ask(Say.T("Убрать этого друга из списка? У него вы тоже пропадёте.", "Remove this friend? You will disappear from their list as well."), "friend-remove-yes", argument); return;
             case "friend-remove-yes": Quietly(Say.T("Убираю...", "Removing..."), delegate { launcher.Friends.Sync(null, argument); }); return;
 
             // Игра и починка
             case "undo": Ask(Say.T("Вернуть игру как была? Моды сборки выключатся, ваши прежние включатся.", "Undo everything? The mods of the build are switched off, your own mods are switched on."), "undo-yes", ""); return;
-            case "play-plain": Game.Start(); return;
+            case "play-plain": if (!launcher.DoNotStartGame) Game.Start(); Js("toast", Say.T("Айзек запускается", "Isaac is starting")); return;
             case "shortcut": Game.MakeShortcut(Environment.SpecialFolder.DesktopDirectory, Updater.Exe); Js("toast", Say.T("Ярлык на рабочем столе", "The shortcut is on the desktop")); return;
         }
         Js("clearLog");
@@ -312,8 +446,8 @@ class MainWindow : Form
             case "check": Work(Say.T("Проверяю...", "Checking..."), delegate { Finish(launcher.Check(), Say.T("Всё в порядке", "Everything is fine"), Say.T("Нажмите «Поставить заново»", "Press Install again")); }); break;
             case "install": Work(Say.T("Ставлю...", "Installing..."), delegate { Finish(launcher.Reinstall(), Say.T("Готово", "Done"), Say.T("Не получилось", "It did not work")); SyncFriends(); }); break;
             case "undo-yes": Work(Say.T("Возвращаю...", "Undoing..."), delegate { Finish(launcher.Undo(), Say.T("Готово", "Done"), Say.T("Не получилось", "It did not work")); }); break;
-            case "descriptions": Work(Say.T("Секунду...", "One moment..."), delegate { Game.HideOwnDescriptions(launcher); }); break;
-            case "publish": if (launcher.IsOwner) Work("Выкладываю...", delegate { launcher.Publish(); }); break;
+            case "descriptions": Work(Say.T("Секунду...", "One moment..."), delegate { Game.HideOwnDescriptions(launcher); Finish(true, Say.T("Готово", "Done"), ""); }); break;
+            case "publish": if (launcher.IsOwner) Work("Выкладываю...", delegate { launcher.Progress(10, "Выкладываю"); Finish(launcher.Publish(), "Готово", "Не выложено"); }); break;
             case "setup": Work(Say.T("Ставлю...", "Installing..."), delegate { Restart(Game.InstallLauncher()); }); break;
         }
     }

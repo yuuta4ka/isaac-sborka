@@ -25,7 +25,8 @@
 |---|---|
 | ![Моды](kartinki/mody-ru.png) | **Моды.** Любой можно выключить, свой добавить ссылкой на мод или коллекцию Steam. Лаунчер скажет, подходит ли он для онлайна. |
 | ![Друзья](kartinki/druzya-ru.png) | **Друзья.** Видно, кто в сети и одинаковые ли у вас моды. Сборку друга можно взять одной кнопкой или строкой из чата. |
-| ![Старые оформления](kartinki/starye.png) | **Оформление.** Спокойное тёмное, сайт 2000-х, Windows 95 и космос 90-х. |
+| ![Цели](kartinki/celi-ru.png) | **Цели на день.** Лаунчер читает сохранение игры, предлагает цели и показывает, что делать, сколько осталось и что откроется в игре. За каждую цель подарок в лаунчере. |
+| ![Старые оформления](kartinki/starye.png) | **Оформление.** Спокойное, как меню самой игры, сайт 2000-х, Windows 95 и космос 90-х. |
 
 - Вся игра на русском, если выбрать в лаунчере русский язык.
 - Каждому по предмету: в комнате с выбором каждый берёт по одному.
@@ -36,6 +37,7 @@
 
 - Качает моды из Мастерской через ваш Steam и кладёт в папку `mods`. Ваши прежние моды выключает, но не удаляет.
 - Меняет файл игры `isaac-ng.exe`, чтобы она пускала с модами в онлайн, и файл языка. Это неофициальное изменение. Оригиналы сохраняются, вернуть всё можно кнопкой «Вернуть игру как была».
+- Сохранение игры только читает, чтобы посчитать цели, и никуда не отправляет.
 - Обновление ставит, только если на нём верная подпись автора.
 - Сервер друзей хранит код, имя, список модов и друзей, день последнего входа. Пока вы не включили «Друзей», лаунчер ему ничего не отправляет.
 
@@ -63,17 +65,19 @@ You need the game on Steam with all DLC, and Windows 10 or 11. Windows may warn 
 |---|---|
 | ![Mods](kartinki/mody-en.png) | **Mods.** Turn any of them off, add your own by a link to a Steam mod or collection. The launcher tells you whether it suits online play. |
 | ![Friends](kartinki/druzya-en.png) | **Friends.** See who is online and whether your mods match. Take a friend's build with one button or with a line from a chat. |
+| ![Goals](kartinki/celi-en.png) | **Daily goals.** The launcher reads the save file, suggests goals and shows what to do, how much is left and what it unlocks in the game. Every goal brings a gift in the launcher. |
 
 - Fully in English: the interface, the mod descriptions and the manual. With English selected, the language of the game is left alone.
 - One item each: in a room with a choice each player takes one.
 - Shared pause: the game stops while everyone has the pause menu open.
-- Four looks: a calm dark one, a 2000s web page, Windows 95 and 90s space.
+- Four looks: a calm one that looks like the game menu, a 2000s web page, Windows 95 and 90s space.
 - Updates arrive by themselves.
 
 ### What it changes
 
 - It downloads mods from the Workshop through your Steam and puts them into the `mods` folder. Your own mods are turned off, not deleted.
 - It changes the game file `isaac-ng.exe` so that the game allows mods online. This is unofficial. The original is kept, and Undo everything puts it back.
+- It only reads the save file, to count the goals, and sends it nowhere.
 - It installs an update only if the author's signature on it is right.
 - The friends server keeps a code, a name, the lists of mods and friends, and the day of the last visit. Until you turn Friends on, the launcher sends it nothing.
 

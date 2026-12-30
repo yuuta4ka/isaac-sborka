@@ -26,6 +26,20 @@ public class Razdacha {   // раздаёт папку и притворяетс
     public void Stop() { h.Close(); }
 }
 '@
+# Поддельное сохранение игры: разделы как у настоящего, всё по нулям, кроме заданного. Сумма считается отдельно от лаунчера.
+Add-Type -TypeDefinition @'
+using System; using System.IO; using System.Text;
+public static class Sohranenie {
+    public static void Pisat(string file, int[] otkryto, int[] schetchiki, int[] bossy) {   // schetchiki: номер, значение, номер, значение...
+        MemoryStream m = new MemoryStream(); BinaryWriter w = new BinaryWriter(m); w.Write(Encoding.ASCII.GetBytes("ISAACNGSAVE10R  ")); w.Write(1u);
+        byte[] a = new byte[642]; foreach (int i in otkryto) a[i] = 1; uint[] c = new uint[523]; for (int i = 0; i + 1 < schetchiki.Length; i += 2) c[schetchiki[i]] = (uint)schetchiki[i + 1]; byte[] b = new byte[104]; foreach (int i in bossy) b[i] = 1;
+        w.Write(1u); w.Write(642u); w.Write(642u); w.Write(a); w.Write(2u); w.Write(2092u); w.Write(523u); foreach (uint x in c) w.Write(x); w.Write(3u); w.Write(56u); w.Write(14u); w.Write(new byte[56]);
+        w.Write(4u); w.Write(733u); w.Write(733u); w.Write(new byte[733]); w.Write(5u); w.Write(7u); w.Write(7u); w.Write(new byte[7]); w.Write(6u); w.Write(104u); w.Write(104u); w.Write(b); w.Write(7u); w.Write(46u); w.Write(46u); w.Write(new byte[46]);
+        w.Write(11u); w.Write(0u); w.Write(0u); byte[] d = m.ToArray(); uint s = 0x01234589; for (int i = 16; i < d.Length; i++) { int x = (int)((s ^ d[i]) & 255); for (int k = 0; k < 8; k++) x = (x & 1) != 0 ? (x >> 1) ^ unchecked((int)0xEDB88320) : x >> 1; s = unchecked((uint)x) ^ (s >> 8); }
+        w.Write(~s); File.WriteAllBytes(file, m.ToArray());
+    }
+}
+'@
 # Заглушка установщика: номер зависит от версии и выбора, команду запуска пишет в chto-delal.txt. Файл lomat.txt рядом заставляет её падать.
 $stub = @'
 param([switch]$CheckOnly, [switch]$NoUpdate, [switch]$Restore, [switch]$NumberOnly, [string]$Choice, [string]$GameDir, [string]$WorkshopDir)
@@ -74,12 +88,12 @@ try {
 
     '--- первый запуск и обновления'
     $a = New-Player 'igrok-a' "$w\staryj.exe"
-    $r = Invoke-Launcher $a 'play'; Assert ($r.Rc -eq 0 -and $r.Text -match 'Скачана версия 9\.0\.0' -and (Did $a) -match 'install') "первый запуск: скачал, поставил $(if ($r.Rc) { $r.Text })"
+    $r = Invoke-Launcher $a 'play'; Assert ($r.Rc -eq 0 -and $r.Text -match 'Скачана сборка 9\.0\.0' -and (Did $a) -match 'install') "первый запуск: скачал, поставил $(if ($r.Rc) { $r.Text })"
     $r = Invoke-Launcher $a 'play'; Assert ($r.Rc -eq 0 -and $r.Text -match 'самая свежая' -and (Did $a) -eq 'check') 'второй запуск: только проверка, ничего не ставит'
     $r = Invoke-Launcher $a 'play' 'net-takogo'; Assert ($r.Rc -eq 0 -and $r.Text -match 'не отвечает') 'GitHub не отвечает: играем с тем, что есть'
     $r = Invoke-Launcher $a 'play' 'poddelka'; Assert ($r.Text -match 'Подпись' -and $r.Text -notmatch 'Скачана') 'подделанное описание не принято'
     $r = Invoke-Launcher $a 'play' 'bitye'; Assert ($r.Text -match 'не скачалась целиком' -and $r.Rc -eq 0) 'испорченный архив не принят, старая сборка работает'
-    $r = Invoke-Launcher $a 'play' 'bitye novyj'; Assert ($r.Text -match 'Скачана версия 9\.1\.0') 'с первого адреса испорченный архив, взял со второго'
+    $r = Invoke-Launcher $a 'play' 'bitye novyj'; Assert ($r.Text -match 'Скачана сборка 9\.1\.0') 'с первого адреса испорченный архив, взял со второго'
     $r = Invoke-Launcher $a 'play' 'vypusk'; Assert ($r.Text -match 'старше вашей' -and $r.Rc -eq 0) 'на старую версию не откатывается'
     [IO.File]::WriteAllText("$a\lomat.txt", ''); $r = Invoke-Launcher $a 'play' 'novyj'; Assert ($r.Rc -eq 1 -and $r.Text -notmatch 'запускается') 'сборка не встала: игру не запускает'; Remove-Item "$a\lomat.txt"; [void](Did $a)
 
@@ -100,6 +114,35 @@ try {
     $r = Invoke-Launcher $b 'take=ISAAC-чепуха'; Assert ($r.Rc -eq 1) 'неверная строка отклонена'
     $r = Invoke-Launcher $b 'toggle=1000001,code'; Assert ((Field $r 'code') -match '-00000000\+1000002') 'после смены модов номер неизвестен, пока не нажать «Играть»'
     [void](Invoke-Launcher $b 'undo'); Assert ((Did $b) -match 'restore$') 'вернуть игру как была: вызван установщик'
+
+    '--- цели'
+    Assert (Test-Path "$w\web\vypusk\ishodniki\dannye\celi.txt") 'каталог целей попал в исходники на GitHub'
+    $g = New-Player 'igrok-g' "$w\staryj.exe"; $sv = "$g\sohraneniya"; New-Item -ItemType Directory -Force $sv | Out-Null
+    function Goals([string]$commands, [string]$day = '2026-07-01') { Invoke-Launcher $g $commands 'novyj' "/sohranenie `"$sv`" /data $day" }
+    function Goal($r, [int]$id) { [regex]::Match($r.Text, "(?m)^goal\|$id\|(.*?)\r?$").Groups[1].Value }
+    $r = Goals 'goals'; Assert ($r.Rc -eq 0 -and (Field $r 'save') -eq 'none') 'сохранения нет: лаунчер работает'
+    [Sohranenie]::Pisat("$sv\rep+persistentgamedata1.dat", @(), @(), @()); $hash = (Get-FileHash "$sv\rep+persistentgamedata1.dat").Hash
+    $r = Goals 'goals'; $all = [regex]::Matches($r.Text, '(?m)^goal\|(\d+)\|(\d+)\|(\d+)\|(\w+)\|(\d+)\|'); $offer = (Field $r 'offers').Split(',')
+    Assert ($r.Rc -eq 0 -and (Field $r 'save') -eq '1|0|641' -and $all.Count -gt 500) "пустое сохранение прочитано, целей: $($all.Count)"
+    Assert (@($all | Where-Object { [int]$_.Groups[2].Value -gt 0 -or [int]$_.Groups[3].Value -lt 1 -or ($_.Groups[4].Value -eq 'locked') -ne ($_.Groups[5].Value -ne '0') }).Count -eq 0) 'прогресс нулевой, у каждой закрытой цели сказано, с чего начать'
+    Assert ($offer.Count -eq 3 -and @($offer | Select-Object -Unique).Count -eq 3 -and @($offer | Where-Object { (Goal $r $_) -notmatch '\|open\|' }).Count -eq 0) "три разные цели на день, все можно начать: $offer"
+    $r2 = Goals 'goals'; $r3 = Goals 'goals,goals-more,goals'; $m = @([regex]::Matches($r3.Text, '(?m)^offers\|(.*?)\r?$') | ForEach-Object { $_.Groups[1].Value })
+    Assert ((Field $r2 'offers') -eq ($offer -join ',') -and @($m[1].Split(',') | Where-Object { $_ -in $offer }).Count -eq 0) 'в тот же день цели те же, «Другие» дают новые'
+    $r4 = Goals 'goals' '2026-07-02'; Assert ([IO.File]::ReadAllText("$g\moi-nastrojki.txt") -match 'goals-offer-1=2026-07-02:' -and (Field $r4 'offers').Split(',').Count -eq 3) 'на следующий день новые цели'
+    # 1: Сердце Мамы. Отметки за Исаака: 41 у первого героя, 204 у Забытого, 233 у Вифании
+    [Sohranenie]::Pisat("$sv\rep+persistentgamedata1.dat", @(4, 34, 390, 404), @(1, 7, 41, 1, 204, 4, 233, 0), @(75, 77))
+    $r = Goals 'goals,goal-take=32,goal-take=1,goal-take=2,goal-take=42'; Assert ($r.Rc -eq 1 -and $r.Text -match 'Уже взято 3 цели') 'больше трёх целей не взять'
+    $r = Goals 'goals'; Assert ((Goal $r 32) -match '^7\|10\|open' -and (Field $r 'taken') -eq '32,1,2') "прогресс из счётчика: $(Goal $r 32)"
+    Assert ((Goal $r 106) -match '^1\|1\|' -and (Goal $r 393) -match '^1\|1\|' -and (Goal $r 417) -match '^0\|1\|') 'отметки героев лежат на своих местах: Исаак, Забытый, Вифания'
+    $left = Goal $r 412; Assert ($left -match '^2\|4\|locked\|\d+\|\S+.*, ') "часть боссов побеждена, названы оставшиеся: $left"
+    [Sohranenie]::Pisat("$sv\rep+persistentgamedata1.dat", @(4, 34, 390, 404, 32, 1), @(1, 10), @())
+    $r = Goals 'goals'; Assert ($r.Text -match 'goal-done\|32' -and $r.Text -match 'goal-done\|1\r?\n' -and (Field $r 'gifts') -eq '2' -and (Field $r 'taken') -eq '2') 'две цели выполнены, два подарка, третья осталась'
+    $r = Goals 'goals'; Assert ($r.Text -notmatch 'goal-done' -and (Field $r 'gifts') -eq '2') 'второй раз за то же подарка нет'
+    $bytes = [IO.File]::ReadAllBytes("$sv\rep+persistentgamedata1.dat"); $bytes[40] = 1 - $bytes[40]; [IO.File]::WriteAllBytes("$sv\rep+persistentgamedata1.dat", $bytes)
+    $r = Goals 'goals'; Assert ($r.Rc -eq 0 -and (Field $r 'save') -eq 'broken' -and [IO.File]::ReadAllText("$g\moi-nastrojki.txt") -match '(?m)^goals-1=2\r?$') 'испорченное сохранение: взятые цели целы'
+    [Sohranenie]::Pisat("$sv\rep+persistentgamedata1.dat", @(), @(), @()); [Sohranenie]::Pisat("$sv\rep+persistentgamedata2.dat", @(4), @(), @()); (Get-Item "$sv\rep+persistentgamedata2.dat").LastWriteTime = (Get-Date).AddMinutes(1)
+    $r = Goals 'goals'; $r2 = Goals 'goals,save-slot=1,goals'; Assert ((Field $r 'save') -eq '2|1|641' -and (Field $r 'taken') -eq '' -and $r2.Text -match 'save\|1\|0\|641' -and $r2.Text -match '(?m)^taken\|2\r?$') 'две ячейки: сама берёт свежую, у каждой свои цели'; Assert ($r.Text -match '(?m)^slot\|1\|0\r?$' -and $r.Text -match '(?m)^slot\|2\|1\r?$' -and $r.Text -match '(?m)^slot\|3\|empty\r?$') 'видны все три ячейки: сколько открыто и какая пустая'
+    Assert ((Get-FileHash "$sv\rep+persistentgamedata1.dat").Hash -eq $hash) 'сохранение лаунчер не меняет'
 
     '--- друзья'
     $exeNode = @((Get-Command node -ErrorAction SilentlyContinue).Source) + @(Get-ChildItem 'C:\Program Files\Unity\Hub\Editor\*\Editor\Data\PlaybackEngines\WebGLSupport\BuildTools\Emscripten\node\node.exe' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }) | Where-Object { $_ } | Select-Object -First 1

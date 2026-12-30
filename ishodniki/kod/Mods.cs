@@ -23,6 +23,14 @@ class ModChoice
     public readonly SortedSet<string> Off = new SortedSet<string>(StringComparer.Ordinal);                 // выключенные моды сборки
     public readonly SortedDictionary<string, string> Added = new SortedDictionary<string, string>(StringComparer.Ordinal);   // номер в Мастерской -> название
 
+    public ModChoice Copy()
+    {
+        ModChoice c = new ModChoice();
+        c.Off.UnionWith(Off);
+        foreach (KeyValuePair<string, string> m in Added) c.Added[m.Key] = m.Value;
+        return c;
+    }
+
     // Файл vybor.txt. Его же читает sborka.ps1 (Read-Choice), формат менять только вместе.
     public static ModChoice Load(string path)
     {

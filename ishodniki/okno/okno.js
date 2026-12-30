@@ -1,13 +1,12 @@
 // Скрипт окна. Страницу показывает движок Internet Explorer 11, поэтому здесь старый JavaScript: var и function.
 //   Кнопка -> go('команда', 'что') -> window.external.Do -> MainWindow.Do (C#)
-//   C# -> state(данные), thumbs(картинки списка), log, progress, busy, page, ask, toast, clearLog
+//   C# -> state(данные), thumbs(картинки списка), log, progress, busy, page, ask, toast, clearLog, goalDone (celi.js)
 // Страница ничего не помнит сама: всё, что она показывает, приходит в state (собирает PageState.cs).
-var W = 820, H = 790;          // размер сцены, под который свёрстаны темы
+var W = 820, H = 790;          // размер сцены, под который свёрстаны старые темы
 var zoom = 1;
 var S = null;                  // последнее состояние
 var working = false;
 var current = -1;              // открытый мод в каталоге
-var CALM = 'pokoj';
 
 window.onerror = function (message, url, line) { try { window.external.ScriptError(message + ' (' + String(url).replace(/^.*\//, '') + ':' + line + ')'); } catch (e) { } return true; };
 
@@ -18,20 +17,25 @@ function fill(key) { var s = t(key); for (var i = 1; i < arguments.length; i++) 
 function text(id, value) { $(id).innerText = value; }
 function show(id, yes) { $(id).style.display = yes ? '' : 'none'; }
 function make(tag, className, value) { var e = document.createElement(tag); if (className) e.className = className; if (value != null) e.innerText = value; return e; }
-function button(value, onclick) { var b = make('input', 'knopa2'); b.type = 'button'; b.value = value; b.onclick = onclick; return b; }
+// free - кнопка работает и пока лаунчер занят
+function button(value, onclick, free) { var b = make('input', 'knopa2'); b.type = 'button'; b.value = value; b.onclick = onclick; if (free) b.setAttribute('data-free', '1'); else b.disabled = working; return b; }
 function setClass(name, yes) { var c = (' ' + document.body.className + ' ').replace(' ' + name + ' ', ' '); document.body.className = (c + (yes ? name : '')).replace(/^\s+|\s+$/g, ''); }
 function hasClass(name) { return (' ' + document.body.className + ' ').indexOf(' ' + name + ' ') >= 0; }
 
 // --- Размер: сцена всегда закрывает всё окно, лишнее место забирают растяжимые блоки ---
+// Спокойная тема умеет две раскладки, широкую и узкую (класс uzko). Берём ту, в которой всё крупнее.
 function resize() {
-  var w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+  var w = document.documentElement.clientWidth, h = document.documentElement.clientHeight, calm = hasClass(CALM);
   if (!w || !h) return;
-  zoom = Math.min(w / W, h / H);
+  var wide = calm ? Math.min(w / 840, h / 740) : Math.min(w / W, h / H), narrow = calm ? Math.min(w / 600, h / 900) : 0;
+  zoom = Math.max(wide, narrow);
   var s = $('scena').style;
   s.width = (w / zoom) + 'px'; s.height = (h / zoom) + 'px';
   s.msTransform = s.transform = 'scale(' + zoom + ')';
+  setClass('uzko', narrow > wide); setClass('shiroko', calm && narrow <= wide && w / zoom >= 1080);
 }
-window.onresize = resize;
+var sheetTimer = null;
+window.onresize = function () { resize(); if (S) placeSheets(); clearTimeout(sheetTimer); sheetTimer = setTimeout(sheets, 120); };   // бумагу перерисовываем, когда окно уже не тянут
 
 // --- Темы и страницы ---
 var THEMES = ['pokoj', 'kolhoz', 'win95', 'kosmos'];
@@ -41,17 +45,20 @@ function applyTheme(name) {
   // Блоки одни на все темы, у каждой темы свои места для них: <div data-b="имя">
   var places = $('m-' + name).getElementsByTagName('div');
   for (i = 0; i < places.length; i++) { var b = places[i].getAttribute('data-b'); if (b && $('b-' + b).parentNode != places[i]) places[i].appendChild($('b-' + b)); }
-  playCaption(); winterLook(); resize();
+  shown = '';   // картинку мода каждая тема показывает по-своему
+  playCaption(); winterLook(); resize(); sheets();
 }
 function pick(radio, yes) { radio.checked = yes; radio.parentNode.className = yes ? 'vybr' : ''; }
-function settings() { setClass('nastr', !hasClass('nastr')); return false; }   // вид и язык в спокойной теме
+function settings() { setClass('nastr', !hasClass('nastr')); sheets(); return false; }   // вид и язык в спокойной теме
 document.onclick = function (e) { e = e || window.event; for (var x = e.target; x; x = x.parentNode) if (x.id == 'pk-shest' || x.id == 'pk-nastr') return; setClass('nastr', false); };
-function chooseTheme(name) { S.theme = name; applyTheme(name); go('theme', name); }
-var PAGES = ['home', 'mods', 'friends', 'manual', 'repair', 'admin', 'setup'];
+function chooseTheme(name) { S.theme = name; applyTheme(name); if (hasClass('s-mods')) openMod(current); go('theme', name); }
+var PAGES = ['home', 'goals', 'mods', 'friends', 'manual', 'repair', 'admin', 'setup'];
 function page(id) {
   if (id == 'settings') { page('home'); return settings(); }   // так снимает testy/snimok.ps1
+  if (id == 'goals-all') { page('goals'); return goalsTab('vse'); }
   for (var i = 0; i < PAGES.length; i++) { setClass('s-' + PAGES[i], PAGES[i] == id); if ($('a-' + PAGES[i])) $('a-' + PAGES[i]).className = PAGES[i] == id ? 'tut' : ''; }
   if (id == 'mods' && S && S.mods.length) openMod(current < 0 ? 0 : current);
+  sheets();
   return false;
 }
 function playCaption() { if (!working) $('igrat').value = t(S && S.theme != CALM ? 'playLoud' : 'play'); }
@@ -59,11 +66,11 @@ function playCaption() { if (!working) $('igrat').value = t(S && S.theme != CALM
 // --- Ход работы ---
 var LOGS = ['log', 'log2', 'log3'];
 function log(kind, value) {
-  setClass('est-hod', true);
-  for (var i = 0; i < LOGS.length; i++) { var l = $(LOGS[i]); l.appendChild(make('div', kind, value)); l.scrollTop = l.scrollHeight; }
+  if (!hasClass('est-hod')) { setClass('est-hod', true); sheets(); }
+  for (var i = 0; i < LOGS.length; i++) { var l = $(LOGS[i]); l.appendChild(make('div', kind, value)); l.scrollTop = l.scrollHeight; bar(l); }
 }
 function clearLog() { for (var i = 0; i < LOGS.length; i++) $(LOGS[i]).innerHTML = ''; }
-function progress(percent, value) { $('pol').style.width = percent + '%'; text('polt', value); setClass('est-hod', true); }
+function progress(percent, value) { $('pol').style.width = percent + '%'; text('polt', value); if (!hasClass('est-hod')) { setClass('est-hod', true); sheets(); } }
 function busy(yes, caption) {
   working = yes;
   setClass('rabota', yes);
@@ -77,27 +84,28 @@ function state(json) {
   var old = S; S = JSON.parse(json);
   if (!old || old.lang != S.lang) translate();
   if (!old || old.theme != S.theme) applyTheme(S.theme);
+  setClass('kartinki', S.look);
   if (!old || old.winter != S.winter) winterLook();
-  playCaption();
+  playCaption(); text('pk-ng', S.status || (S.winter ? t('newYear') : ''));   // строка под названием в спокойной теме: новость о сборке или поздравление
   show('a-admin', S.owner);
   text('stat', S.status);
-  text('v-build', S.build || t('none')); text('v-published', S.published || '?'); text('v-launcher', S.launcher); text('v-launcher2', S.launcher); text('v-build2', S.build); text('v-last', S.published || t('notYet'));
-  text('v-number', S.number || t('noNumberShort')); text('nomer', S.number); show('nomer', !!S.number);
+  text('v-launcher', S.launcher); text('v-launcher2', S.launcher); text('v-launcher3', S.launcher); text('v-last', S.published || t('notYet'));
+  text('nomer', S.number); show('nomer', !!S.number);
   sortFriends(); var friend = S.friendsOn && S.friends[0];
-  text('nomer-t', S.expected && S.expected != S.number ? fill('numberExpected', S.expected) : !S.number ? t('noNumber') : S.expected ? t('numberSame') : friend ? '' : t('numberHint'));
+  text('nomer-t', S.expected && S.expected != S.number ? fill(S.number ? 'numberDiffers' : 'numberExpected', S.expected) : !S.number ? t('noNumber') : S.expected ? t('numberSame') : friend ? '' : t('numberHint'));
   text('v-friend', friend ? friend.nick + ': ' + t(!friend.number ? 'noBuild' : friend.same ? 'same' : 'differs') + (friend.online ? ', ' + t('online') : '') : '');
   $('v-friend').className = !friend || !friend.number ? '' : friend.same ? 'sovpalo' : 'raznye';
   counter(S.counter);
-  show('b-vnimanie', S.tips.length > 0); setClass('est-sovet', S.tips.length > 0); text('sovety', S.tips.join('\n'));
+  show('b-vnimanie', S.tips.length > 0); setClass('est-sovet', S.tips.length > 0); text('sovety', S.tips[0] || '');   // советы по одному: исправил первый, появится следующий
   if (!old || old.news != S.news || old.lang != S.lang) news(S.news);
   if (!old || old.manual != S.manual) manual(S.manual);
-  catalog(); friends();
+  catalog(); friends(); goals(); sheets();
 }
 function translate() {
   document.title = 'Isaac Launcher';
   var all = document.getElementsByTagName('*'), i, k;
   for (i = 0; i < all.length; i++) {
-    if (k = all[i].getAttribute('data-t')) { if (all[i].tagName == 'INPUT') all[i].value = t(k); else all[i].innerText = t(k); }
+    if ((k = all[i].getAttribute('data-t')) && !(k == 'idle' && hasClass('est-hod'))) { if (all[i].tagName == 'INPUT') all[i].value = t(k); else all[i].innerText = t(k); }
     if (all[i].getAttribute('data-en') != null) all[i].src = all[i].src.replace(/(-en)?\.(png|gif)$/, (S.lang == 'en' ? '-en.' : '.') + '$2');   // картинки с надписями
     if (k = all[i].getAttribute('data-p')) all[i].setAttribute('placeholder', t(k));
   }
@@ -134,9 +142,9 @@ function manual(value) {
     var l = lines[i].replace(/\s+$/, ''), c = l.replace(/^\s+/, '');
     if (!c) { p = null; continue; }
     if (l.charAt(0) != ' ') { h.appendChild(make(i == 0 || /^[^a-zа-яё]*$/.test(l.replace(/\(.*\)/g, '').replace(/v[\d.]+/, '')) ? 'h3' : 'p', '', l)); p = null; }
-    else if (/^(-|\d+\.) /.test(c)) { p = make('div', 'pt', c.replace(/^- /, '\u2022 ')); h.appendChild(p); }
+    else if (/^(-|\d+\.) /.test(c)) { p = make('div', 'pt'); p.appendChild(make('i', '', c.split(' ')[0].replace('-', '\u2022'))); p.appendChild(document.createTextNode(c.replace(/^\S+ /, ''))); h.appendChild(p); }
     else if (!p || /^[A-ZА-ЯЁ][a-zа-яё]+: +/.test(c)) { p = make('p', '', c.replace(/ {2,}/g, ' ')); h.appendChild(p); }
-    else p.innerText = p.innerText + ' ' + c;
+    else p.appendChild(document.createTextNode(' ' + c));
   }
 }
 
@@ -145,14 +153,17 @@ var rows = [], drawnCatalog = '';
 function catalog() {
   var on = 0, i, key = S.lang; for (i = 0; i < S.mods.length; i++) { if (S.mods[i].on) on++; key += S.mods[i].id + S.mods[i].title; }
   text('m-skolko', S.mods.length ? fill('modsOn', on, S.mods.length) : '');
-  if (key != drawnCatalog) drawCatalog(key);
+  text('m-sborka', !S.build ? '' : S.published && S.published != S.build ? fill('buildNew', S.build, S.published) : fill('buildIs', S.build));
+  var fresh = key != drawnCatalog; if (fresh) drawCatalog(key);
+  setClass('bez-modov', !rows.length);
   for (i = 0; i < rows.length; i++) { var m = S.mods[rows[i].index]; rows[i].tick.className = 'galka' + (m.on ? ' da' : '') + (m.locked ? ' vsegda' : ''); rows[i].tick.innerText = m.on ? '\u2714' : ''; rows[i].name.className = m.skipped ? 'propusk' : m.on ? '' : 'net'; }
   if (current >= rows.length) current = rows.length - 1;
-  if (hasClass('s-mods') && rows.length) openMod(Math.max(0, current));
+  if (hasClass('s-mods') && rows.length) openMod(Math.max(0, current), !fresh);
 }
 function drawCatalog(key) {
-  drawnCatalog = key; rows = [];
-  var h = $('m-spisok'), groups = [], byName = {}, i, j; h.innerHTML = '';
+  var h = $('m-spisok'), groups = [], byName = {}, was = {}, first = !rows.length, i, j;
+  for (i = 0; i < rows.length; i++) was[rows[i].id] = 1;
+  drawnCatalog = key; rows = []; h.innerHTML = '';
   if (!S.mods.length) { h.innerText = t('noBuildYet'); return; }
   for (i = 0; i < S.mods.length; i++) { var s = S.mods[i].section; if (!byName[s]) { byName[s] = []; groups.push(s); } byName[s].push(i); }
   var order = groups.slice();
@@ -163,6 +174,9 @@ function drawCatalog(key) {
     h.appendChild(make('b', '', groups[i]));
     for (j = 0; j < byName[groups[i]].length; j++) h.appendChild(modRow(byName[groups[i]][j]));
   }
+  // Открытым остаётся тот же мод, хотя список сдвинулся. А если мод только что добавили, показываем его
+  for (i = rows.length - 1; i >= 0; i--) if (rows[i].id == shown) current = i;
+  for (i = rows.length - 1; i >= 0 && !first; i--) if (S.mods[rows[i].index].added && !was[rows[i].id]) current = i;
 }
 function modRow(index) {
   var n = rows.length, a = make('a'), tick = make('i'), mini = make('u', 'mini'), name = make('span', '', S.mods[index].title);
@@ -170,7 +184,7 @@ function modRow(index) {
   a.onclick = function () { return openMod(n); };
   a.onmouseover = function () { preload(n); };   // пока мышка едет к моду, его картинка уже грузится
   a.appendChild(tick); a.appendChild(mini); a.appendChild(name);
-  rows.push({ index: index, a: a, tick: tick, mini: mini, name: name });
+  rows.push({ index: index, id: S.mods[index].id, a: a, tick: tick, mini: mini, name: name });
   small(rows[n]);
   return a;
 }
@@ -187,13 +201,14 @@ function miniUrl(m) {
   return minis[m.id] || (u.indexOf('https:') ? u : u && u.split('?')[0] + '?imw=80&imh=80&ima=fit&impolicy=Letterbox&letterbox=false');
 }
 function small(row) { var u = miniUrl(S.mods[row.index]); row.mini.style.backgroundImage = u ? 'url("' + u + '")' : ''; }
-function openMod(n) {
+// still - список не прокручивать: просто пришли свежие данные, а человек, может быть, как раз его листает
+function openMod(n, still) {
   if (!rows.length) return false;
   n = (n + rows.length) % rows.length;
   if (rows[current]) rows[current].a.className = '';
   var changed = shown != S.mods[rows[n].index].id; current = n;
   var r = rows[n], m = S.mods[r.index], list = $('m-spisok'); r.a.className = 'vyb';
-  if (r.a.offsetTop < list.scrollTop || r.a.offsetTop > list.scrollTop + list.clientHeight - 24) list.scrollTop = r.a.offsetTop - 60;
+  var at = r.a.getBoundingClientRect(), box = list.getBoundingClientRect(); if (!still && (at.top < box.top || at.bottom > box.bottom)) list.scrollTop += (at.top - box.top) / zoom - 60;
   text('m-imya', m.title); text('m-razdel', S.theme == CALM ? m.section : m.section + ', ' + fill('modOf', n + 1, rows.length));
   text('m-opis', m.about);
   $('m-ocenka').className = m.added || m.skipped ? 'risk-' + (m.skipped ? 'red' : m.risk) : '';
@@ -204,7 +219,7 @@ function openMod(n) {
 }
 var shown = '';
 function removeMod() { if (!working) go('mod', S.mods[rows[current].index].id); return false; }
-function addMod() { var f = $('m-ssylka'); if (f.value.replace(/\s/g, '')) { go('mod-add', f.value); f.value = ''; } return false; }
+function addMod() { var f = $('m-ssylka'); if (!working && f.value.replace(/\s/g, '')) { go('mod-add', f.value); f.value = ''; } return false; }
 
 // --- Картинка мода. В старых темах едет сверху вниз, как на модеме, только быстро. В спокойной появляется сразу ---
 var photo = null, photoTimer = null, cache = {};
@@ -215,16 +230,14 @@ function picture(url, name, mini) {
   var box = $('shtora'), im = photo = new Image(); box.innerHTML = ''; box.style.height = '0';
   url = pictureUrl(url); text('foto-a', name); text('foto-s', url ? t('picWait') : t('picNone'));
   $('foto').style.backgroundImage = S.theme == CALM && mini ? 'url("' + mini + '")' : '';   // до большой картинки видна маленькая
+  setClass('bez-foto', !url && !mini);
   if (!url) return;
-  im.onerror = function () { if (photo == im) text('foto-s', t('picFail')); };
+  im.onerror = function () { if (photo == im) { text('foto-s', t('picFail')); setClass('bez-foto', !mini); } };
   im.onload = function () {
     if (photo != im) return;
-    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = $('foto'), k = Math.min(f.clientWidth / w, f.clientHeight / h);
-    if (k > 1) k = Math.min(k, Math.max(1, Math.floor(k)));   // мелкие картинки увеличиваем в целое число раз, точки остаются ровными
-    w = Math.round(w * k); h = Math.round(h * k); im.width = w; im.height = h; if (k >= 1) im.className = 'pix';
-    box.style.left = Math.round((f.clientWidth - w) / 2) + 'px'; box.style.top = Math.round((f.clientHeight - h) / 2) + 'px'; box.style.width = w + 'px'; box.appendChild(im);
-    if (S.theme == CALM) { box.style.height = h + 'px'; $('foto').style.backgroundImage = ''; text('foto-s', ''); return; }
-    var y = 0;
+    im.ready = true; box.appendChild(im); if (S.theme == CALM) placeSheets(); else placePhoto();
+    if (S.theme == CALM) { $('foto').style.backgroundImage = ''; text('foto-s', ''); return; }
+    var y = 0, h = im.height;
     photoTimer = setInterval(function () {
       y = Math.min(h, y + h / 14 * (0.5 + Math.random())); box.style.height = Math.round(y) + 'px';
       if (y >= h) { clearInterval(photoTimer); text('foto-s', t('picDone')); } else text('foto-s', fill('picPart', Math.floor(y * 100 / h), (42 + Math.random() * 14).toFixed(1)));
@@ -233,12 +246,22 @@ function picture(url, name, mini) {
   im.src = url;
 }
 
+// Картинка по размеру рамки. Рамка в спокойной теме меняется вместе с окном
+function placePhoto() {
+  var im = photo, box = $('shtora').style, f = $('foto'); if (!im || !im.ready || !f.clientWidth) return;
+  var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(f.clientWidth / w, f.clientHeight / h);
+  if (k > 1) k = S.theme == CALM ? Math.min(k, 2) : Math.min(k, Math.max(1, Math.floor(k)));   // в старых темах мелкие картинки увеличиваем в целое число раз, точки остаются ровными
+  w = Math.round(w * k); h = Math.round(h * k); im.width = w; im.height = h; im.className = k >= 1 ? 'pix' : '';
+  if (S.theme == CALM) { box.left = box.top = box.marginLeft = '0'; box.width = w + 'px'; box.height = f.style.height = h + 'px'; f.style.width = w + 'px'; return; }   // рамка по картинке
+  box.left = '50%'; box.marginLeft = -Math.round(w / 2) + 'px'; box.top = Math.round((f.clientHeight - h) / 2) + 'px'; box.width = w + 'px';
+}
+
 // --- Друзья ---
 function friends() {
   // «Поделиться» и «Взять у друга» в спокойной теме есть на главной
   show('d-vse', S.friendsAvailable); show('d-delis', !S.friendsAvailable || S.theme != CALM); show('d-vkl', !S.friendsOn); show('d-est', S.friendsOn); show('d-net', S.friendsOn && !S.friends.length); show('d-beda', !!S.friendsProblem);
   text('d-beda', S.friendsProblem); text('d-kod', S.myCode ? S.myCode.replace(/(.{4})(?=.)/g, '$1-') : '...');
-  if (document.activeElement != $('d-imya2')) $('d-imya2').value = S.nick;
+  if ($('d-imya2').getAttribute('data-nick') !== S.nick) { $('d-imya2').value = S.nick; $('d-imya2').setAttribute('data-nick', S.nick); }   // недописанное имя не трогаем
   var h = $('d-spisok'); h.innerHTML = '';
   for (var i = 0; i < S.friends.length; i++) h.appendChild(friendRow(S.friends[i]));
 }
@@ -252,19 +275,28 @@ function friendRow(f) {
   return d;
 }
 function friendsOn() { go('friends-on', $('d-imya').value); }
-function addFriend() { var f = $('d-drug'); if (f.value.replace(/\s/g, '')) { go('friend-add', f.value); f.value = ''; } }
+function addFriend() { var f = $('d-drug'); if (!working && f.value.replace(/\s/g, '')) { go('friend-add', f.value); f.value = ''; } }
 
 // --- Окошко внутри лаунчера. command - что сделать, если ответили «Да»; без него одна кнопка OK ---
-var answer = null;
+// Пока открыто одно окошко, остальные ждут своей очереди. Вопрос о закрытии показываем сразу.
+var answer = null, waiting = [], opened = null;
+function isOpen() { return $('ten').style.display == 'flex'; }
+function inTurn(open) { if (isOpen()) waiting.push(open); else { opened = open; open(); } }
 function ask(question, command, argument) {
-  text('ok-z', t(command ? 'question' : 'message')); text('ok-t', question); answer = command ? [command, argument] : null;
-  var k = $('ok-k'); k.innerHTML = '';
-  if (command) { var yes = button(t('yes'), agree); yes.setAttribute('data-free', '1'); k.appendChild(yes); }
-  var no = button(t(command ? 'no' : 'ok'), closeAsk); no.setAttribute('data-free', '1'); k.appendChild(no);
-  $('ten').style.display = 'flex'; no.focus();
+  function open() { showAsk(question, command, argument); }
+  if (command != 'close-yes' || !isOpen()) return inTurn(open);
+  if (answer && answer[0] == command) return;
+  waiting.unshift(opened); opened = open; open();
 }
-function closeAsk() { $('ten').style.display = 'none'; answer = null; return false; }
-function agree() { var a = answer; closeAsk(); if (a) go(a[0], a[1]); return false; }
+function showAsk(question, command, argument) {
+  text('ok-z', t(command ? 'question' : 'message')); text('ok-t', question); answer = command ? [command, argument] : null;
+  $('ok-o').className = 'okno'; var k = $('ok-k'); k.innerHTML = '';
+  if (command) { k.appendChild(button(t('yes'), agree, true)); }
+  var no = button(t(command ? 'no' : 'ok'), closeAsk, true); k.appendChild(no);
+  $('ten').style.display = 'flex'; sheets(); no.focus();
+}
+function closeAsk() { $('ten').style.display = 'none'; answer = null; if (waiting.length) inTurn(waiting.shift()); return false; }
+function agree() { var a = answer; if (a) go(a[0], a[1]); return closeAsk(); }
 
 var toastTimer = null;
 function toast(value) { text('tost', value); $('tost').style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('tost').style.display = 'none'; }, 3500); }
@@ -272,31 +304,32 @@ function toast(value) { text('tost', value); $('tost').style.display = 'block'; 
 // Клавиши браузера (обновить, печать, поиск) лаунчеру не нужны, а копировать и вставлять в поля можно.
 document.onkeydown = function (e) {
   e = e || window.event; var k = e.keyCode, field = e.target && e.target.tagName == 'INPUT' && e.target.type == 'text';
-  if (k == 27 && $('ten').style.display == 'flex') closeAsk();
-  if (k == 13 && field) { var f = e.target.getAttribute('data-enter'); if (f) window[f](); return false; }
+  if (k == 27) { if (isOpen()) closeAsk(); else setClass('nastr', false); }
+  if (k == 13 && field) { var f = e.target.getAttribute('data-enter'); if (f && !working) window[f](); return false; }
   if ((e.ctrlKey && !(field && /[ACVXZ]/.test(String.fromCharCode(k)))) || (k >= 112 && k <= 123) || (k == 8 && !field)) return false;
 };
 document.onmousewheel = function (e) { e = e || window.event; if (e.ctrlKey) return false; };
 
 // --- Новый год: сам приходит 15 декабря и уходит после 14 января (решает MainWindow.IsWinter) ---
-var flakes = [], drawnSeason = null;
+var flakes = [];
 function winterLook() {
   if (!S) return;
   var calm = S.theme == CALM, i; setClass('zima', S.winter);
-  show('ng', S.winter); show('elka', S.winter); show('pk-ng', S.winter);
-  if (calm && drawnSeason !== S.winter) { drawnSeason = S.winter; $('pk-risunok').innerHTML = landscape(S.winter); }
+  show('ng', S.winter); show('elka', S.winter);
   for (i = 0; i < flakes.length; i++) flakes[i].e.parentNode.removeChild(flakes[i].e);
   flakes = [];
   if (!S.winter || S.theme == 'win95') return;
-  var home = calm ? $('pk-sneg') : document.body;   // в спокойной теме снег идёт только над пейзажем
-  for (i = 0; i < (calm ? 34 : 18); i++) {
+  var home = calm ? $('pk-sneg') : document.body;   // в спокойной теме снег идёт за листами
+  for (i = 0; i < (calm ? 26 : 18); i++) {
     var e = make('div', 'snezhok', calm ? '' : '*'); home.appendChild(e);
     flakes.push({ e: e, x: Math.random(), y: Math.random(), v: calm ? 0.7 + Math.random() * 0.9 : 0.6 + Math.random() * 1.4, f: Math.random() * 6 });
-    if (calm) { e.style.width = e.style.height = (2 + Math.random() * 3).toFixed(1) + 'px'; e.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2); }
+    e.style.left = flakes[i].x * 96 + '%'; e.style.top = flakes[i].y * 96 + '%';
+    if (calm) { e.style.width = e.style.height = (i % 3 ? 4 : 2) + 'px'; e.style.opacity = (0.15 + Math.random() * 0.35).toFixed(2); }
   }
 }
+function rest(yes) { setClass('spit', yes); }   // окно лаунчера не активно: всё замирает (MainWindow.cs)
 setInterval(function () {
-  if (!flakes.length || (S.theme == CALM && !hasClass('s-home') && !hasClass('s-setup'))) return;
+  if (!flakes.length || hasClass('spit') || (S.theme == CALM && !hasClass('s-home') && !hasClass('s-setup'))) return;
   var calm = S.theme == CALM, z = calm ? 1 : zoom, w = (calm ? $('pk-sneg').clientWidth : document.documentElement.clientWidth) - 16 * z, h = (calm ? $('pk-sneg').clientHeight : document.documentElement.clientHeight) - 20 * z;
   for (var i = 0; i < flakes.length; i++) {
     var s = flakes[i]; s.y += s.v / 600; s.f += calm ? 0.02 : 0.05;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html style="background:#10131C">
+<html style="background:#2E2526">
 <head>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="tema-win95.css">
 <link rel="stylesheet" href="tema-kosmos.css">
 <script src="slova.js"></script>
-<script src="pejzazh.js"></script>
+<script src="podarki.js"></script>
+<script src="celi.js"></script>
+<script src="listy.js"></script>
 <script src="okno.js"></script>
 </head>
 <body class="pokoj s-home">
@@ -21,16 +23,17 @@
 <!-- ================= Раскладки тем ================= -->
 
 <div class="maket" id="m-pokoj">
-  <div id="pk-vid"><div id="pk-risunok"></div><div id="pk-sneg"></div><div id="pk-tuman"></div></div>
-  <div id="pk-verh">
-    <div data-b="menu"></div>
-    <input type="button" id="pk-igrat" data-t="play" onclick="page('home'); go('play')">
-    <a href="#" id="pk-shest" onclick="return settings()"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h7 M14 6h3 M3 14h3 M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg></a>
-    <div id="pk-nastr"><div data-b="tema"></div><div id="pk-niz"><span data-t="footerCalm"></span> <span id="v-launcher2"></span></div></div>
-  </div>
-  <div id="pk-zag"><div id="pk-ng" data-t="newYear"></div><b data-t="appName"></b><span id="v-build2"></span></div>
-  <div data-b="vnimanie"></div>
+  <div id="pk-sneg"></div><div id="pk-ten"></div>
+  <div id="pk-zag"><b data-t="appName"></b><div id="pk-ng"></div></div>
+  <div id="pk-polka"></div><div id="pk-zvezdy"></div>
   <div id="pk-glav" class="sl-centr" data-b="centr"></div>
+  <div data-b="vnimanie"></div>
+  <div id="pk-menu" class="list">
+    <input type="button" id="pk-igrat" data-t="play" onclick="page('home'); go('play')">
+    <div data-b="menu"></div>
+    <a href="#" id="pk-shest" data-t="settings" onclick="return settings()"></a>
+    <div id="pk-nastr" class="list"><div data-b="tema"></div><div id="pk-niz"><span data-t="launcher"></span> <span id="v-launcher2"></span></div></div>
+  </div>
 </div>
 
 <div class="maket" id="m-kolhoz">
@@ -41,7 +44,7 @@
   <div class="ryad">
     <div class="bok bok-l"><div data-b="menu"></div><div data-b="schet"></div><div data-b="opros"></div><div data-b="tema"></div></div>
     <div class="centr"><div class="sl-centr" data-b="centr"></div></div>
-    <div class="bok bok-p"><div data-b="sborka"></div><div data-b="vnimanie"></div><div data-b="knopki"></div></div>
+    <div class="bok bok-p"><div data-b="launcher"></div><div data-b="vnimanie"></div><div data-b="knopki"></div><div data-b="podarki"></div></div>
   </div>
   <div style="height:5px; background:url(raduga.gif)"></div>
   <div data-b="niz"></div>
@@ -52,7 +55,7 @@
   <div class="ryad">
     <div class="bok bok-l"><div data-b="menu"></div><div data-b="knopki"></div></div>
     <div class="centr"><div class="sl-centr" data-b="centr"></div></div>
-    <div class="bok bok-p"><div data-b="sborka"></div><div data-b="vnimanie"></div><div data-b="opros"></div><div data-b="tema"></div><div data-b="schet"></div></div>
+    <div class="bok bok-p"><div data-b="launcher"></div><div data-b="vnimanie"></div><div data-b="opros"></div><div data-b="tema"></div><div data-b="schet"></div><div data-b="podarki"></div></div>
   </div>
   <div id="zadachi"><button id="pusk" onclick="return page('home')"><img src="i-pk.png"><span data-t="start"></span></button><div class="sl-beg" data-b="beg"></div><div class="vd" id="chasy">0:00</div></div>
 </div>
@@ -69,12 +72,13 @@
       <div class="c" data-b="schet"></div>
       <div class="c" data-b="knopki" style="margin-top:4px"></div>
     </div>
-    <div class="bok bok-p"><div class="korabl dva"><img class="pix" src="tarelka.gif" width="120" height="64"></div><div data-b="sborka"></div><div data-b="vnimanie"></div><div class="c"><img src="zvezda.gif" width="74" height="74"></div></div>
+    <div class="bok bok-p"><div class="korabl dva"><img class="pix" src="tarelka.gif" width="120" height="64"></div><div data-b="launcher"></div><div data-b="vnimanie"></div><div data-b="podarki"></div><div class="c"><img src="zvezda.gif" width="74" height="74"></div></div>
   </div>
   <div data-b="niz"></div>
 </div>
 
 <div id="tost"></div>
+<div id="konfetti"></div>
 <div id="ten"><div id="ok-o" class="okno"><div class="zag"><span class="zk"><i onclick="closeAsk()" style="cursor:pointer">x</i></span><span id="ok-z"></span></div><div class="telo"><div id="ok-r"><img class="pix staroe" src="pk-lico.png" width="64" height="64"><div id="ok-t"></div></div><div id="ok-k"></div></div></div></div>
 </div>
 
@@ -84,12 +88,13 @@
 <div id="b-beg"><marquee scrollamount="3"><span data-t="marquee1"></span> &nbsp;&nbsp; <span id="ng" style="display:none"><span data-t="newYearLoud"></span> &nbsp;&nbsp;</span> <span data-t="marquee2"></span></marquee></div>
 
 <div id="b-menu" class="okno"><div class="zag" data-t="menuTitle"></div><div class="telo">
-  <a href="#" id="a-home" onclick="return page('home')"><img class="t-k" src="serdce.gif"><img class="t-9" src="i-pk.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M2.500 8.500 L9 2.500 15.500 8.500 V15.500 H11 V11 H7 V15.500 H2.500Z"/></svg><span data-t="menuHome"></span></a>
-  <a href="#" id="a-mods" onclick="return page('mods')"><img class="t-k" src="moneta.gif"><img class="t-9" src="cd.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M2.500 2.500h5v5h-5z M10.500 2.500h5v5h-5z M2.500 10.500h5v5h-5z M10.500 10.500h5v5h-5z"/></svg><span data-t="menuMods"></span></a>
-  <a href="#" id="a-friends" onclick="return page('friends')"><img class="t-k" src="pochta.gif"><img class="t-9" src="pk-lico.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M6.500 9 a3 3 0 1 1 0.010 0z M1.500 15.500 q0 -4.500 5 -4.500 t5 4.500z M12 8.500 a2.300 2.300 0 1 0 -0.800 -4.400 M13.500 15.500 h3 q0 -4 -3.800 -4.400"/></svg><span data-t="menuFriends"></span></a>
-  <a href="#" id="a-manual" onclick="return page('manual')"><img class="t-k" src="klyuch.png"><img class="t-9" src="listok.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M3.500 2.500h11v13h-11z M6 6h6 M6 9h6 M6 12h4"/></svg><span data-t="menuManual"></span></a>
-  <a href="#" id="a-repair" onclick="return page('repair')"><img class="t-k" src="bomba.png"><img class="t-9" src="bomba.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M11 7 L4 14 a1.500 1.500 0 0 1 -2 -2 L9 5 a4 4 0 0 1 5 -3 l-2 2.500 1.500 1.500 2.500 -2 a4 4 0 0 1 -5 3z"/></svg><span data-t="menuRepair"></span></a>
-  <a href="#" id="a-admin" style="display:none" onclick="return page('admin')"><img class="t-k" src="serdce.gif"><img class="t-9" src="klyuch.png"><svg class="t-p" width="18" height="18" viewBox="0 0 18 18"><path d="M9 14.500 V3 M4.500 7.500 L9 3 l4.500 4.500 M3 15.500h12"/></svg><span><font data-t="menuAdmin"></font></span></a>
+  <a href="#" id="a-home" onclick="return page('home')"><img class="t-k" src="serdce.gif"><img class="t-9" src="i-pk.png"><span data-t="menuHome"></span></a>
+  <a href="#" id="a-goals" onclick="return page('goals')"><img class="t-k" src="zvezda.gif"><img class="t-9" src="cel.png"><span data-t="menuGoals"></span></a>
+  <a href="#" id="a-mods" onclick="return page('mods')"><img class="t-k" src="moneta.gif"><img class="t-9" src="cd.png"><span data-t="menuMods"></span></a>
+  <a href="#" id="a-friends" onclick="return page('friends')"><img class="t-k" src="pochta.gif"><img class="t-9" src="pk-lico.png"><span data-t="menuFriends"></span></a>
+  <a href="#" id="a-manual" onclick="return page('manual')"><img class="t-k" src="klyuch.png"><img class="t-9" src="listok.png"><span data-t="menuManual"></span></a>
+  <a href="#" id="a-repair" onclick="return page('repair')"><img class="t-k" src="bomba.png"><img class="t-9" src="bomba.png"><span data-t="menuRepair"></span></a>
+  <a href="#" id="a-admin" style="display:none" onclick="return page('admin')"><img class="t-k" src="serdce.gif"><img class="t-9" src="klyuch.png"><span><font data-t="menuAdmin"></font></span></a>
 </div></div>
 
 <div id="b-schet" class="okno"><div class="zag" data-t="counter"></div><div class="telo c"><span class="sht"><span data-t="counterA"></span><br></span><span class="cifry" id="cifry"></span><span class="sht"><br><span data-t="counterB"></span></span></div></div>
@@ -102,11 +107,12 @@
   <label><input type="radio" name="tm" id="tm-pokoj" onclick="chooseTheme('pokoj')"><span data-t="themeCalm"></span></label><label><input type="radio" name="tm" id="tm-kolhoz" onclick="chooseTheme('kolhoz')"><span data-t="themeKolhoz"></span></label><label><input type="radio" name="tm" id="tm-win95" onclick="chooseTheme('win95')"><span data-t="theme95"></span></label><label><input type="radio" name="tm" id="tm-kosmos" onclick="chooseTheme('kosmos')"><span data-t="themeSpace"></span></label>
   <div id="yazyki"><label><input type="radio" name="ya" id="ya-ru" onclick="go('lang', 'ru')">Русский</label><label><input type="radio" name="ya" id="ya-en" onclick="go('lang', 'en')">English</label></div></div></div>
 
-<div id="b-sborka" class="okno"><div class="zag" data-t="build"></div><div class="telo c"><span data-t="version"></span>: <b id="v-build"></b><br><span data-t="published"></span>: <b id="v-published"></b><br><span data-t="number"></span>: <b id="v-number"></b></div></div>
+<div id="b-launcher" class="okno"><div class="zag" data-t="launcher"></div><div class="telo c"><span data-t="version"></span>: <b id="v-launcher3"></b></div></div>
 
 <div id="b-vnimanie" class="okno" style="display:none"><div class="zag"><span id="migalka"><span class="staroe" data-t="attention"></span><span class="t-p" data-t="attentionCalm"></span></span></div><div class="telo" id="sovety"></div></div>
 
 <div id="b-knopki"><img src="k-isaac.gif" width="88" height="31"><img data-en src="k-ie.png" width="88" height="31"><img data-en src="k-800.png" width="88" height="31"><img data-en src="k-bloknot.png" width="88" height="31"><img data-en src="k-modem.png" width="88" height="31"></div>
+<div id="b-podarki" class="okno" style="display:none"><div class="zag" data-t="gifts"></div><div class="telo"><div id="g-ryad" class="polka"></div></div></div>
 <div id="b-niz"><span data-t="footer"></span> <span id="v-launcher"></span></div>
 
 <div id="b-centr">
@@ -122,9 +128,23 @@
   <div id="b-nomer" class="okno gl"><div class="telo">
     <div id="n-levo"><div class="podpis" data-t="numberTitle"></div><div id="nomer"></div><div id="nomer-t"></div><div id="v-friend"></div></div>
     <div id="n-pravo"><input type="button" data-free="1" class="knopa2" data-t="copyBuild" onclick="go('copy-build')"><input type="button" class="knopa2" data-t="pasteBuild" onclick="go('paste-build')"></div></div></div>
+  <div id="b-celi" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="goalsMine"></span></div><div class="telo" id="g-celi"></div></div>
   <div id="b-hod" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span class="staroe" data-t="dos"></span><span class="t-p" data-t="work"></span></div><div class="telo">
     <div class="polosa"><div id="pol"></div></div><div id="polt" class="c" data-t="idle"></div><div class="log rast" id="log"></div></div></div>
   <div id="b-news" class="okno gl"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="news"></span></div><div class="telo"><div id="news" class="rast"></div></div></div>
+
+  <!-- Цели -->
+  <div id="p-goals" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="menuGoals"></span></div><div class="telo">
+    <div id="c-beda"></div>
+    <div id="c-verh"><input type="button" data-free="1" id="c-k-moi" class="knopa2 nazhata" data-t="goalsMine" onclick="goalsTab('moi')"><input type="button" data-free="1" id="c-k-vse" class="knopa2" data-t="goalsAll" onclick="goalsTab('vse')"><span id="c-skolko"></span></div>
+    <div id="c-yachejki" class="stroka"></div>
+    <div id="c-telo">
+      <div id="c-moi" class="rast">
+        <div id="c-podskazka" data-t="goalsHint"></div><div id="c-vzyato"></div>
+        <div id="c-segodnya-z" class="cel-zag"><h3 data-t="goalsToday"></h3><input type="button" data-free="1" class="knopa2" data-t="goalsMore" onclick="go('goals-more')"></div><div id="c-segodnya"></div>
+        <div class="cel-zag"><h3 id="c-podarki-z"></h3><span class="melko" data-t="giftsHint"></span></div><div id="c-podarki" class="polka"></div>
+        <div id="c-gotovo-z" class="cel-zag"><h3 data-t="goalsDone"></h3></div><div id="c-gotovo"></div></div>
+      <div id="c-vse" style="display:none"><div id="c-razdely" class="bum"></div><div id="c-spisok"></div></div></div></div></div>
 
   <!-- Моды -->
   <div id="p-mods" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="modsTitle"></span></div><div class="telo">
@@ -136,9 +156,10 @@
         <div id="m-opis"></div><div id="m-ocenka"></div>
         <div class="c"><a href="#" id="m-steam" style="display:none" onclick="return go('open', S.mods[rows[current].index].id)" data-t="inWorkshop"></a></div>
         <div class="c"><a href="#" id="m-ubrat" style="display:none" onclick="return removeMod()" data-t="remove"></a></div>
-        <div class="c staroe" style="margin-top:8px"><a href="#" onclick="return openMod(current - 1)" data-t="back"></a> | <a href="#" onclick="return openMod(Math.floor(Math.random() * 999))" data-t="random"></a> | <a href="#" onclick="return openMod(current + 1)" data-t="next"></a></div>
+        <div class="c staroe" style="margin-top:8px"><a href="#" onclick="return openMod(current - 1)" data-t="back"></a> | <a href="#" onclick="return openMod(current + 1 + Math.floor(Math.random() * (rows.length - 1)))" data-t="random"></a> | <a href="#" onclick="return openMod(current + 1)" data-t="next"></a></div>
       </div></div>
-    <div id="m-niz"><input type="text" id="m-ssylka" data-p="addPlace" data-enter="addMod"><input type="button" class="knopa2" data-t="add" onclick="addMod()"></div></div></div>
+    <div id="m-niz"><input type="text" id="m-ssylka" data-p="addPlace" data-enter="addMod"><input type="button" class="knopa2" data-t="add" onclick="addMod()"></div>
+    <div id="m-sborka" class="melko"></div></div></div>
 
   <!-- Друзья -->
   <div id="p-friends" class="okno str"><div class="zag"><span class="zk"><i>_</i><i>&#9633;</i><i>x</i></span><span data-t="friendsTitle"></span></div><div class="telo"><div class="rast" id="d-telo">

@@ -1,7 +1,7 @@
 // Сердце лаунчера: что происходит по каждой кнопке. Окна здесь нет, поэтому то же самое гоняют проверки (Program, /tiho).
 //
 // Кто здесь кто:  Updater - GitHub и подпись,  Script - запуск sborka.ps1,  Choice - выбор модов,
-//                 Steam - каталог Мастерской,  Friends - друзья,  Settings - личные настройки,  Journal - журнал.
+//                 Steam - каталог Мастерской,  Friends - друзья,  Goals - цели,  Settings - личные настройки,  Journal - журнал.
 // Хозяин сборки - тот, у кого рядом с лаунчером лежит закрытый ключ. У него сборка своя, обновления он не качает, а выкладывает.
 using System;
 using System.Collections.Generic;
@@ -18,6 +18,8 @@ class Launcher
     public readonly BuildScript Script;
     public readonly SteamCatalog Steam;
     public readonly FriendsClient Friends;
+    public bool LookReady;      // бумага и шрифт спокойной темы уже лежат рядом со страницей
+    public readonly Goals Goals;
     public ModChoice Choice;
     public Dictionary<string, ModState> ModStates = new Dictionary<string, ModState>();   // что sborka.ps1 сказал о каждом моде
     public bool NewGameVersion;     // игра обновилась, а сборка под неё ещё не вышла
@@ -44,6 +46,7 @@ class Launcher
         Script = new BuildScript(this);
         Steam = new SteamCatalog(Folder);
         Friends = new FriendsClient(this);
+        Goals = new Goals(this);
         Choice = ModChoice.Load(ChoiceFile);
         Log = delegate { };
     }
@@ -126,7 +129,7 @@ class Launcher
         {
             if (m.Id != id) continue;
             if (m.Locked) return;
-            if (m.Added) Choice.Added.Remove(id);
+            if (m.Added) { Choice.Added.Remove(id); Toast(Say.T("Убран из сборки: ", "Removed from the build: ") + m.Title); }
             else if (!Choice.Off.Remove(id)) Choice.Off.Add(id);
             ChoiceChanged("");
             return;
@@ -147,12 +150,14 @@ class Launcher
         HashSet<string> own = new HashSet<string>();
         foreach (ModInfo m in Catalog()) if (!m.Added) own.Add(m.Id);
         int added = 0;
-        foreach (ModInfo m in Steam.Resolve(link))
+        List<ModInfo> found = Steam.Resolve(link);
+        ModChoice next = Choice.Copy();   // окно в это время может читать нынешний выбор
+        foreach (ModInfo m in found)
         {
-            if (own.Contains(m.Id)) { if (Choice.Off.Remove(m.Id)) added++; }   // мод уже в сборке: просто включаем
-            else if (!Choice.Added.ContainsKey(m.Id)) { Choice.Added[m.Id] = m.Title; added++; }
+            if (own.Contains(m.Id)) { if (next.Off.Remove(m.Id)) added++; }   // мод уже в сборке: просто включаем
+            else if (!next.Added.ContainsKey(m.Id)) { next.Added[m.Id] = m.Title; added++; }
         }
-        ChoiceChanged("");
+        if (added > 0) { Choice = next; ChoiceChanged(""); }
         Toast(added == 0 ? Say.T("Эти моды уже включены", "These mods are already on") : Say.T("Добавлено модов: ", "Mods added: ") + added);
     }
 
@@ -175,7 +180,7 @@ class Launcher
         ChoiceChanged(c.Number == global::ShareCode.UnknownNumber ? "" : c.Number);
         Toast(c.Build == BuildVersion
             ? Say.T("Готово. Нажмите «Играть»", "Done. Press Play")
-            : Say.T("У друга версия ", "Your friend has version ") + c.Build + Say.T(". Нажмите «Играть» оба, и версии совпадут", ". Both press Play to get the same one"));
+            : Say.T("У друга сборка ", "Your friend has build ") + c.Build + Say.T(". Нажмите «Играть» оба, и сборки совпадут", ". Both press Play to get the same one"));
     }
 
     // Запомнить, что показал sborka.ps1, и сравнить номер с ожидаемым
@@ -259,6 +264,7 @@ class Launcher
 
     public bool Check()
     {
+        Progress(10, Say.T("Проверяю сборку", "Checking the build"));
         ScriptResult r = Script.Run("-CheckOnly");
         Remember(r);
         if (r.Ok) CompareNumbers();
@@ -268,6 +274,7 @@ class Launcher
     public bool Undo()
     {
         if (Game.IsRunning) throw new Refusal(Say.T("Сначала закройте Айзека.", "Close Isaac first."));
+        Progress(10, Say.T("Возвращаю игру", "Undoing"));
         return Script.Run("-Restore").Ok;
     }
 

@@ -125,6 +125,12 @@ static partial class Risunki
         SaveBig(Sprajt(38, 25, delegate(Graphics g) { Cd(g, 0, 0); }), 2, "cd"); SaveBig(Sprajt(38, 25, delegate(Graphics g) { Cd(g, 0, 0); }), 1, "i-cd");
         SaveBig(Sprajt(37, 22, delegate(Graphics g) { Disketa(g, 1, 2); }), 2, "disketa"); SaveBig(Sprajt(80, 54, delegate(Graphics g) { Korobka(g, 2, 32); }), 2, "korobka");
         SaveBig(Sprajt(48, 36, delegate(Graphics g) { Listok(g, 1, 23); }), 2, "listok"); SaveBig(Sprajt(48, 36, delegate(Graphics g) { Listok(g, 1, 23); }), 1, "i-listok");
+        SaveBig(Sprajt(34, 32, delegate(Graphics g)   // мишень со стрелой: значок страницы «Цели»
+        {
+            El(g, Color.Black, 0, 3, 28, 28); El(g, C(0xD02020), 1, 4, 26, 26); El(g, Color.White, 5, 8, 18, 18); El(g, C(0xD02020), 9, 12, 10, 10); El(g, Color.White, 12, 15, 4, 4);
+            for (int i = 0; i < 16; i++) { Re(g, Color.Black, 13 + i, 16 - i, 3, 3); Re(g, C(0xC08040), 14 + i, 17 - i, 1, 1); }
+            Po(g, C(0x000080), new PointF(25, 5), new PointF(28, 0), new PointF(29, 3), new PointF(33, 4), new PointF(29, 8), new PointF(25, 8));
+        }), 2, "cel");
         // Большая картинка для «мастера установки», бирюзовый фон
         for (int t = 0; t < 4; t++) Frame(Big(Sprajt(112, 150, delegate(Graphics g)
         {
@@ -207,7 +213,7 @@ static partial class Risunki
             Random r = new Random(3); g.Clear(C(0x5A4418)); for (int i = 0; i < 260; i++) Re(g, r.Next(2) == 0 ? C(0x6A5222) : C(0x4A3610), r.Next(120), r.Next(90), 3, 1); Re(g, C(0xC89A20), 0, 0, 120, 16); for (int x = 0; x < 120; x += 12) Re(g, C(0x906A10), x, 0, 1, 16); Re(g, Color.Black, 0, 16, 120, 1);
             foreach (int x in new[] { 22, 74 }) { El(g, C(0x382808), x - 2, 60, 28, 10); Re(g, Color.Black, x, 44, 24, 21); Re(g, C(0xA0A0A8), x + 1, 45, 22, 19); Re(g, C(0xD0D0D8), x + 1, 45, 22, 5); Re(g, C(0x70707A), x + 4, 53, 16, 8); }
             using (Bitmap h = Heart(true)) g.DrawImage(h, 23, 20, 22, 20); El(g, Color.Black, 76, 20, 20, 20); El(g, C(0xFFD21C), 77, 21, 18, 18); Re(g, C(0xB87800), 85, 25, 2, 10);
-            Text(g, L("ТЕБЕ", "YOU"), "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(10, 70, 48, 16)); Text(g, L("ДРУГУ", "FRIEND"), "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(62, 70, 48, 16));
+            Text(g, L("ТЕБЕ", "YOU"), "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(10, 70, 48, 16)); Text(g, L("ДРУГУ", "FRIEND"), "Tahoma", 11, FontStyle.Bold, Color.White, new RectangleF(54, 70, 64, 16));
         }), 2, "mod-predmet");
         SaveBig(Sprajt(160, 104, delegate(Graphics g) { g.Clear(Teal); Pk(g, 0, 62, 1); Pk(g, 77, 62, 3); Text(g, "1.0.0  =  1.0.0", "Courier New", 14, FontStyle.Bold, C(0xFFFF00), new RectangleF(0, 84, 160, 18)); }), 2, "mod-proverka");
     }

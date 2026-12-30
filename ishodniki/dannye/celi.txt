@@ -1,0 +1,673 @@
+# Цели для страницы «Цели». Читает Goals.cs. Строка - одна запись, поля через "|", русский и английский рядом.
+# Номер цели - это номер достижения в игре: цель выполнена, когда игра его открыла.
+# "нужно" - номера достижений через запятую, без которых цель не начать. "-" - ничего не нужно.
+# Уровень: 1 быстрая, 2 на один забег, 3 трудная, 4 долгая.
+
+# hero|номер|открыт достижением|имя|победить за кого|name
+hero|0|0|Исаак|Исаака|Isaac
+hero|1|1|Магдалина|Магдалину|Magdalene
+hero|2|2|Каин|Каина|Cain
+hero|3|3|Иуда|Иуду|Judas
+hero|4|32|???|???|???
+hero|5|42|Ева|Еву|Eve
+hero|6|67|Самсон|Самсона|Samson
+hero|7|79|Азазель|Азазеля|Azazel
+hero|8|80|Лазарь|Лазаря|Lazarus
+hero|9|81|Эдем|Эдема|Eden
+hero|10|82|Потерянный|Потерянного|The Lost
+hero|11|199|Лилит|Лилит|Lilith
+hero|12|251|Хранитель|Хранителя|Keeper
+hero|13|340|Аполлион|Аполлиона|Apollyon
+hero|14|390|Забытый|Забытого|The Forgotten
+hero|15|404|Вифания|Вифанию|Bethany
+hero|16|405|Иаков и Исав|Иакова и Исава|Jacob and Esau
+hero|17|474|Порченый Исаак|порченого Исаака|Tainted Isaac
+hero|18|475|Порченая Магдалина|порченую Магдалину|Tainted Magdalene
+hero|19|476|Порченый Каин|порченого Каина|Tainted Cain
+hero|20|477|Порченый Иуда|порченого Иуду|Tainted Judas
+hero|21|478|Порченый ???|порченого ???|Tainted ???
+hero|22|479|Порченая Ева|порченую Еву|Tainted Eve
+hero|23|480|Порченый Самсон|порченого Самсона|Tainted Samson
+hero|24|481|Порченый Азазель|порченого Азазеля|Tainted Azazel
+hero|25|482|Порченый Лазарь|порченого Лазаря|Tainted Lazarus
+hero|26|483|Порченый Эдем|порченого Эдема|Tainted Eden
+hero|27|484|Порченый Потерянный|порченого Потерянного|Tainted Lost
+hero|28|485|Порченая Лилит|порченую Лилит|Tainted Lilith
+hero|29|486|Порченый Хранитель|порченого Хранителя|Tainted Keeper
+hero|30|487|Порченый Аполлион|порченого Аполлиона|Tainted Apollyon
+hero|31|488|Порченый Забытый|порченого Забытого|Tainted Forgotten
+hero|32|489|Порченая Вифания|порченую Вифанию|Tainted Bethany
+hero|33|490|Порченый Иаков|порченого Иакова|Tainted Jacob
+
+# mark|код|уровень|нужно|название|title|как|how
+mark|heart|2|4|Победить Сердце Мамы|Defeat Mom's Heart|На сложном. Босс в конце Матки, позже вместо него «Оно живое!».|On hard mode. The boss at the end of the Womb, later replaced by It Lives.
+mark|isaac|2|34|Победить Исаака|Defeat Isaac|После босса Матки встаньте в луч света: он ведёт в Собор, там Исаак.|After the Womb boss step into the beam of light: it leads to the Cathedral, where Isaac waits.
+mark|satan|2|34|Победить Сатану|Defeat Satan|После босса Матки прыгайте в люк: он ведёт в Преисподнюю, там Сатана.|After the Womb boss jump into the trapdoor: it leads to Sheol, where Satan waits.
+mark|rush|2|4|Пройти Босс-раш|Clear the Boss Rush|Победите Маму до 20-й минуты, и в её комнате откроется дверь. Возьмите предмет и переживите все волны.|Defeat Mom before minute 20 and a door opens in her room. Take an item and survive every wave.
+mark|bb|2|34,57|Победить ???|Defeat ???|Возьмите у Мамы «Фотокарточку», пройдите Собор и откройте большой сундук. На этаже «Сундук» ждёт ???.|Take The Polaroid from Mom, beat the Cathedral and open the big chest. ??? waits on the floor called the Chest.
+mark|lamb|2|34,78|Победить Агнца|Defeat The Lamb|Возьмите у Мамы «Негатив», пройдите Преисподнюю и откройте большой сундук. В Тёмной комнате ждёт Агнец.|Take The Negative from Mom, beat Sheol and open the big chest. The Lamb waits in the Dark Room.
+mark|mega|3|34,155|Победить Мегасатану|Defeat Mega Satan|Взрывайте статуи в ангельских комнатах и соберите обе части ключа. Он откроет золотую дверь в начале Сундука или Тёмной комнаты.|Bomb the statues in Angel Rooms and collect both key pieces. They open the golden door at the start of the Chest or the Dark Room.
+mark|hush|3|32|Победить Тишину|Defeat Hush|Победите босса Матки до 30-й минуты: откроется проход в Голубую матку.|Defeat the Womb boss before minute 30: the way to the Blue Womb opens.
+mark|delir|3|320|Победить Делириума|Defeat Delirium|Войдите в портал в Пустоту: после Тишины он есть всегда, после других последних боссов иногда. Делириум ждёт в самой большой комнате.|Enter the portal to the Void: it always appears after Hush and sometimes after other final bosses. Delirium waits in the biggest room.
+mark|mother|3|407|Победить Мать|Defeat Mother|Найдите две части ножа в Водостоке II и Шахтах II. После Мамы в Мавзолее II откройте ими дверь из плоти: путь ведёт в Труп, там Мать.|Find two knife pieces in Downpour II and Mines II. After Mom in Mausoleum II they open the flesh door: it leads to the Corpse, where Mother waits.
+mark|beast|3|405|Победить Зверя|Defeat The Beast|Возьмите у Мамы «Фотокарточку» или «Негатив» и откройте странную дверь в первой комнате Глубин II. Заберите записку, поднимитесь до Дома и лягте в мамину кровать.|Take The Polaroid or The Negative from Mom and open the strange door in the first room of Depths II. Take the note, climb back up to Home and sleep in Mom's bed.
+mark|greed|2|4|Победить Ультра Алчность|Defeat Ultra Greed|Выберите режим «Алчный» и дойдите до последнего этажа.|Choose Greed mode and reach the last floor.
+mark|greedier|3|341|Победить Сверхалчность|Defeat Ultra Greedier|Выберите режим «Алчнее» и дойдите до последнего этажа.|Choose Greedier mode and reach the last floor.
+mark|all|4|407,405,341|Собрать все отметки|Earn every mark|Все 12 боссов на сложном, Алчность в режиме «Алчнее». Можно в разных забегах.|All 12 bosses on hard, Greed in Greedier mode. Different runs count.
+mark|four|3|34,57,78|Победить четырёх боссов|Defeat four bosses|Исаак, Сатана, ??? и Агнец. Можно в разных забегах.|Isaac, Satan, ??? and The Lamb. Different runs count.
+mark|soul|3|32|Пройти Босс-раш и Тишину|Clear the Boss Rush and Hush|Маму победите до 20-й минуты, босса Матки до 30-й. Можно в разных забегах.|Defeat Mom before minute 20 and the Womb boss before minute 30. Different runs count.
+
+# kill|номер|отметка|герой|что откроется|reward
+kill|167|heart|0|малыш для игры вдвоём «Потерянный»|Lost Baby (co-op baby)
+kill|106|isaac|0|предмет «Слёзы Исаака»|Isaac's Tears (item)
+kill|43|satan|0|предмет «Мамин нож»|Mom's Knife (item)
+kill|70|rush|0|брелок «Голова Исаака»|Isaac's Head (trinket)
+kill|49|bb|0|предмет «D20»|D20 (item)
+kill|149|lamb|0|брелок «Плакат пропавшего»|Missing Poster (trinket)
+kill|205|mega|0|малыш для игры вдвоём «Плачущий»|Cry Baby (co-op baby)
+kill|192|greed|0|предмет «Сундучок»|Lil Chest (item)
+kill|296|greedier|0|предмет «D1»|D1 (item)
+kill|179|hush|0|предмет «Пукающий малыш»|Farting Baby (item)
+kill|282|delir|0|предмет «Бесконечный D»|D infinity (item)
+kill|440|mother|0|предмет «Мясной тесак»|Meat Cleaver (item)
+kill|441|beast|0|предмет «Выбор?»|Options? (item)
+kill|253|all|0|малыш для игры вдвоём «Приятель»|Buddy Baby (co-op baby)
+kill|168|heart|1|малыш для игры вдвоём «Милый»|Cute Baby (co-op baby)
+kill|20|isaac|1|предмет «Реликвия»|The Relic (item)
+kill|45|satan|1|предмет «Ангел-хранитель»|Guardian Angel (item)
+kill|109|rush|1|предмет «Бант Мэгги»|Maggy's Bow (item)
+kill|50|bb|1|предмет «Кельтский крест»|Celtic Cross (item)
+kill|71|lamb|1|брелок «Вера Мэгги»|Maggy's Faith (trinket)
+kill|206|mega|1|малыш для игры вдвоём «Красный»|Red Baby (co-op baby)
+kill|193|greed|1|предмет «Кадило»|Censer (item)
+kill|297|greedier|1|предмет «Символ баланса»|Glyph of Balance (item)
+kill|180|hush|1|предмет «Чистота»|Purity (item)
+kill|283|delir|1|предмет «Причастие»|Eucharist (item)
+kill|442|mother|1|предмет «Фу-сердце»|Yuck Heart (item)
+kill|443|beast|1|предмет «Конфетное сердце»|Candy Heart (item)
+kill|254|all|1|малыш для игры вдвоём «Разноцветный»|Colorful Baby (co-op baby)
+kill|171|heart|2|малыш для игры вдвоём «Стеклянный»|Glass Baby (co-op baby)
+kill|21|isaac|2|предмет «Мешочек с монетами»|Sack of Pennies (item)
+kill|46|satan|2|предмет «Мешочек с бомбами»|Bomb Bag (item)
+kill|110|rush|2|предмет «Другой глаз Каина»|Cain's Other Eye (item)
+kill|75|bb|2|брелок «Глаз Каина»|Cain's Eye (trinket)
+kill|51|lamb|2|предмет «Авель»|Abel (item)
+kill|207|mega|2|малыш для игры вдвоём «Зелёный»|Green Baby (co-op baby)
+kill|194|greed|2|предмет «Злой глаз»|Evil Eye (item)
+kill|298|greedier|2|предмет «Мешок мешков»|Sack of Sacks (item)
+kill|181|hush|2|предмет «D12»|D12 (item)
+kill|284|delir|2|брелок «Серебряный доллар»|Silver Dollar (trinket)
+kill|444|mother|2|предмет «Глаз Гаппи»|Guppy's Eye (item)
+kill|445|beast|2|предмет «Фунт плоти»|A Pound of Flesh (item)
+kill|261|all|2|малыш для игры вдвоём «Привереда»|Picky Baby (co-op baby)
+kill|170|heart|3|малыш для игры вдвоём «Теневой»|Shadow Baby (co-op baby)
+kill|107|isaac|3|предмет «Гильотина»|Guillotine (item)
+kill|72|satan|3|брелок «Язык Иуды»|Judas' Tongue (trinket)
+kill|108|rush|3|предмет «Тень Иуды»|Judas' Shadow (item)
+kill|52|lamb|3|брелок «Изогнутый рог»|Curved Horn (trinket)
+kill|208|mega|3|малыш для игры вдвоём «Коричневый»|Brown Baby (co-op baby)
+kill|195|greed|3|предмет «Моя тень»|My Shadow (item)
+kill|299|greedier|3|предмет «Глаз Белиала»|Eye of Belial (item)
+kill|182|hush|3|предмет «Предательство»|Betrayal (item)
+kill|285|delir|3|предмет «Тень»|Shade (item)
+kill|446|mother|3|предмет «Акелдама»|Akeldama (item)
+kill|447|beast|3|предмет «Искупление»|Redemption (item)
+kill|263|all|3|малыш для игры вдвоём «Белиал»|Belial Baby (co-op baby)
+kill|174|heart|4|малыш для игры вдвоём «Мёртвый»|Dead Baby (co-op baby)
+kill|29|isaac|4|предмет «D6»|The D6 (item)
+kill|48|satan|4|предмет «Забудь меня»|Forget Me Now (item)
+kill|114|rush|4|предмет «Единственный друг ???»|???'s Only Friend (item)
+kill|113|bb|4|предмет «Судьба»|Fate (item)
+kill|73|lamb|4|брелок «Душа ???»|???'s Soul (trinket)
+kill|209|mega|4|малыш для игры вдвоём «Синий»|Blue Baby (co-op baby)
+kill|196|greed|4|брелок «Треснувший кубик»|Cracked Dice (trinket)
+kill|300|greedier|4|брелок «Меконий»|Meconium (trinket)
+kill|183|hush|4|предмет «Дар судьбы»|Fate's Reward (item)
+kill|286|delir|4|предмет «Малыш король»|King Baby (item)
+kill|448|mother|4|предмет «Вечный D6»|Eternal D6 (item)
+kill|449|beast|4|предмет «Месть Монтесумы»|Montezuma's Revenge (item)
+kill|252|all|4|малыш для игры вдвоём «Улей»|Hive Baby (co-op baby)
+kill|169|heart|5|малыш для игры вдвоём «Вороний»|Crow Baby (co-op baby)
+kill|76|isaac|5|брелок «Лапка птички Евы»|Eve's Bird Foot (trinket)
+kill|44|satan|5|предмет «Лезвие бритвы»|Razor Blade (item)
+kill|112|rush|5|предмет «Тушь Евы»|Eve's Mascara (item)
+kill|53|bb|5|предмет «Жертвенный кинжал»|Sacrificial Dagger (item)
+kill|111|lamb|5|брелок «Чёрная помада»|Black Lipstick (trinket)
+kill|210|mega|5|малыш для игры вдвоём «Маленький»|Lil' Baby (co-op baby)
+kill|197|greed|5|брелок «Чёрное перо»|Black Feather (trinket)
+kill|302|greedier|5|брелок «Сердце ворона»|Crow Heart (trinket)
+kill|184|hush|5|предмет «Атам»|Athame (item)
+kill|288|delir|5|предмет «Тупая бритва»|Dull Razor (item)
+kill|450|mother|5|предмет «Птичья клетка»|Bird Cage (item)
+kill|451|beast|5|предмет «Треснувший шар»|Cracked Orb (item)
+kill|255|all|5|малыш для игры вдвоём «Блудница»|Whore Baby (co-op baby)
+kill|177|heart|6|малыш для игры вдвоём «Боевой»|Fighting Baby (co-op baby)
+kill|54|isaac|6|предмет «Жажда крови»|Bloody Lust (item)
+kill|56|satan|6|предмет «Право на кровь»|Blood Rights (item)
+kill|115|rush|6|предмет «Цепи Самсона»|Samson's Chains (item)
+kill|55|bb|6|брелок «Кровавый пенни»|Bloody Penny (trinket)
+kill|74|lamb|6|брелок «Локон Самсона»|Samson's Lock (trinket)
+kill|211|mega|6|малыш для игры вдвоём «Яростный»|Rage Baby (co-op baby)
+kill|198|greed|6|предмет «Вожделенная кровь»|Lusty Blood (item)
+kill|301|greedier|6|брелок «Стволовая клетка»|Stem Cell (trinket)
+kill|185|hush|6|брелок «Слепая ярость»|Blind Rage (trinket)
+kill|287|delir|6|брелок «Кровавая корона»|Bloody Crown (trinket)
+kill|452|mother|6|предмет «Кровавый порыв»|Bloody Gust (item)
+kill|453|beast|6|предмет «Пустое сердце»|Empty Heart (item)
+kill|262|all|6|малыш для игры вдвоём «Мститель»|Revenge Baby (co-op baby)
+kill|173|heart|7|малыш для игры вдвоём «Порождённый»|Begotten Baby (co-op baby)
+kill|126|isaac|7|предмет «Сатанинская Библия»|Satanic Bible (item)
+kill|127|satan|7|брелок «Хвост демона»|Daemon's Tail (trinket)
+kill|9|rush|7|предмет «Гвоздь»|The Nail (item)
+kill|128|bb|7|предмет «Абаддон»|Abaddon (item)
+kill|47|lamb|7|предмет «Демон малыш»|Demon Baby (item)
+kill|212|mega|7|малыш для игры вдвоём «Чёрный»|Black Baby (co-op baby)
+kill|304|greedier|7|брелок «Крыло летучей мыши»|Bat Wing (trinket)
+kill|186|hush|7|предмет «Пасть бездны»|Maw Of The Void (item)
+kill|290|delir|7|предмет «Корона тёмного принца»|Dark Prince's Crown (item)
+kill|454|mother|7|брелок «Корона дьявола»|Devil's Crown (trinket)
+kill|455|beast|7|предмет «Маленький Абаддон»|Lil Abaddon (item)
+kill|259|all|7|малыш для игры вдвоём «Присоска»|Sucky Baby (co-op baby)
+kill|172|heart|8|малыш для игры вдвоём «Завёрнутый»|Wrapped Baby (co-op baby)
+kill|116|isaac|8|предмет «Лохмотья Лазаря»|Lazarus' Rags (item)
+kill|117|satan|8|брелок «Сломанный анх»|Broken Ankh (trinket)
+kill|105|rush|8|предмет «Потерянный №»|Missing No. (item)
+kill|118|bb|8|брелок «Кредит в магазине»|Store Credit (trinket)
+kill|119|lamb|8|предмет «Ящик Пандоры»|Pandora's Box (item)
+kill|213|mega|8|малыш для игры вдвоём «Длинный»|Long Baby (co-op baby)
+kill|200|greed|8|предмет «Ключник-бездельник»|Key Bum (item)
+kill|305|greedier|8|предмет «План С»|Plan C (item)
+kill|187|hush|8|предмет «Пустой сосуд»|Empty Vessel (item)
+kill|291|delir|8|предмет «Перелом»|Compound Fracture (item)
+kill|456|mother|8|предмет «Минитома»|Tinytoma (item)
+kill|457|beast|8|предмет «Астральная проекция»|Astral Projection (item)
+kill|257|all|8|малыш для игры вдвоём «Капающий»|Dripping Baby (co-op baby)
+kill|176|heart|9|малыш для игры вдвоём «Глючный»|Glitch Baby (co-op baby)
+kill|121|isaac|9|предмет «Пустая карта»|Blank Card (item)
+kill|122|satan|9|предмет «Книга тайн»|Book of Secrets (item)
+kill|125|rush|9|предмет «Неопределённый»|Undefined (item)
+kill|123|bb|9|брелок «Загадочная бумажка»|Mysterious Paper (trinket)
+kill|124|lamb|9|предмет «Загадочный мешочек»|Mystery Sack (item)
+kill|214|mega|9|малыш для игры вдвоём «Жёлтый»|Yellow Baby (co-op baby)
+kill|201|greed|9|предмет «Игровой баг»|GB Bug (item)
+kill|303|greedier|9|предмет «Метроном»|Metronome (item)
+kill|188|hush|9|предмет «Благословение Эдема»|Eden's Blessing (item)
+kill|289|delir|9|предмет «Душа Эдема»|Eden's Soul (item)
+kill|458|mother|9|брелок «'M»|'M (trinket)
+kill|459|beast|9|предмет «Банка для всего»|Everything Jar (item)
+kill|256|all|9|малыш для игры вдвоём «Треснувший»|Cracked Baby (co-op baby)
+kill|175|heart|10|малыш для игры вдвоём «-0-»|-0- Baby (co-op baby)
+kill|129|isaac|10|предмет «Сердце Исаака»|Isaac's Heart (item)
+kill|130|satan|10|предмет «Разум»|The Mind (item)
+kill|133|rush|10|предмет «D100»|D100 (item)
+kill|131|bb|10|предмет «Тело»|The Body (item)
+kill|132|lamb|10|предмет «Душа»|The Soul (item)
+kill|215|mega|10|малыш для игры вдвоём «Белый»|White Baby (co-op baby)
+kill|202|greed|10|предмет «Зодиак»|Zodiac (item)
+kill|307|greedier|10|предмет «Папина потерянная монета»|Dad's Lost Coin (item)
+kill|189|hush|10|предмет «Присягнувший защитник»|Sworn Protector (item)
+kill|293|delir|10|«Святая карта»|Holy Card (card)
+kill|460|mother|10|предмет «Потерянная душа»|Lost Soul (item)
+kill|461|beast|10|предмет «Голодная душа»|Hungry Soul (item)
+kill|156|all|10|предмет «Божественность»|Godhead (item)
+kill|223|heart|11|малыш для игры вдвоём «Козлоголовый»|Goat Head Baby (co-op baby)
+kill|218|isaac|11|предмет «Мешочек с рунами»|Rune Bag (item)
+kill|220|satan|11|предмет «Змеиный поцелуй»|Serpent's Kiss (item)
+kill|222|rush|11|предмет «Непорочное зачатие»|Immaculate Conception (item)
+kill|219|bb|11|предмет «Зачатие Камбиона»|Cambion Conception (item)
+kill|221|lamb|11|предмет «Суккуб»|Succubus (item)
+kill|216|mega|11|малыш для игры вдвоём «Большой»|Big Baby (co-op baby)
+kill|203|greed|11|предмет «Коробка с друзьями»|Box of Friends (item)
+kill|306|greedier|11|предмет «Двойственность»|Duality (item)
+kill|190|hush|11|предмет «Инкуб»|Incubus (item)
+kill|292|delir|11|предмет «Эвтаназия»|Euthanasia (item)
+kill|462|mother|11|предмет «Кровавый щеночек»|Blood Puppy (item)
+kill|463|beast|11|предмет «Кесарево»|C Section (item)
+kill|260|all|11|малыш для игры вдвоём «Тёмный»|Dark Baby (co-op baby)
+kill|241|heart|12|малыш для игры вдвоём «Супер Алчность»|Super Greed Baby (co-op baby)
+kill|236|isaac|12|«Деревянный пятак» на старте у Хранителя|Keeper starts with the Wooden Nickel
+kill|237|satan|12|«Ключ от Магазина» на старте у Хранителя|Keeper starts with the Store Key
+kill|240|rush|12|липкие пятаки|sticky nickels
+kill|238|bb|12|предмет «Глубокие карманы»|Deep Pockets (item)
+kill|239|lamb|12|брелок «Карма»|Karma (trinket)
+kill|217|mega|12|малыш для игры вдвоём «С петлёй»|Noose Baby (co-op baby)
+kill|204|greed|12|брелок «Ребро Алчности»|Rib of Greed (trinket)
+kill|308|greedier|12|предмет «Глаз Алчности»|Eye of Greed (item)
+kill|191|hush|12|монета на старте у Хранителя|Keeper starts with a penny
+kill|294|delir|12|предмет «Погнутый пенни»|Crooked Penny (item)
+kill|464|mother|12|предмет «Мошна Хранителя»|Keeper's Sack (item)
+kill|465|beast|12|предмет «Коробок Хранителя»|Keeper's Box (item)
+kill|264|all|12|малыш для игры вдвоём «Со скидкой»|Sale Baby (co-op baby)
+kill|318|heart|13|предмет «Плавильня»|Smelter (item)
+kill|310|isaac|13|брелок «Саранча Войны»|Locust of War (trinket)
+kill|311|satan|13|брелок «Саранча Чумы»|Locust of Pestilence (trinket)
+kill|314|rush|13|брелок «Саранча Завоевателя»|Locust of Conquest (trinket)
+kill|312|bb|13|брелок «Саранча Голода»|Locust of Famine (trinket)
+kill|313|lamb|13|брелок «Саранча Смерти»|Locust of Death (trinket)
+kill|317|mega|13|малыш для игры вдвоём «Морт»|Mort Baby (co-op baby)
+kill|316|greed|13|предмет «Коричневый кусок»|Brown Nugget (item)
+kill|309|greedier|13|руна «Чёрная руна»|Black Rune (rune)
+kill|315|hush|13|предмет «Молчун»|Hushy (item)
+kill|295|delir|13|предмет «Пустота»|Void (item)
+kill|466|mother|13|предмет «Маленький портал»|Lil Portal (item)
+kill|467|beast|13|предмет «Червячок-друг»|Worm Friend (item)
+kill|319|all|13|малыш для игры вдвоём «Аполлион»|Apollyon Baby (co-op baby)
+kill|392|heart|14|предмет «Костный мозг»|Marrow (item)
+kill|393|isaac|14|предмет «Скользящее ребро»|Slipped Rib (item)
+kill|394|satan|14|предмет «Острое ребро»|Pointy Rib (item)
+kill|397|rush|14|предмет «Бумаги о разводе»|Divorce Papers (item)
+kill|395|bb|14|предмет «Челюстная кость»|Jaw Bone (item)
+kill|396|lamb|14|предмет «Хрупкие кости»|Brittle Bones (item)
+kill|403|mega|14|малыш для игры вдвоём «Связанный»|Bound Baby (co-op baby)
+kill|399|greed|14|брелок «Кость пальца»|Finger Bone (trinket)
+kill|400|greedier|14|предмет «Папино кольцо»|Dad's Ring (item)
+kill|398|hush|14|предмет «Священная земля»|Hallowed Ground (item)
+kill|401|delir|14|предмет «Книга мёртвых»|Book of the Dead (item)
+kill|468|mother|14|предмет «Костяные шпоры»|Bone Spurs (item)
+kill|469|beast|14|предмет «Духовные цепи»|Spirit Shackles (item)
+kill|402|all|14|малыш для игры вдвоём «Костяной»|Bone Baby (co-op baby)
+kill|416|heart|15|малыш для игры вдвоём «Огонёк»|Wisp Baby (co-op baby)
+kill|417|isaac|15|предмет «Книга добродетелей»|Book of Virtues (item)
+kill|418|satan|15|предмет «Урна душ»|Urn of Souls (item)
+kill|421|rush|15|брелок «Вера Вифы»|Beth's Faith (trinket)
+kill|419|bb|15|брелок «Благословенный пенни»|Blessed Penny (trinket)
+kill|420|lamb|15|предмет «Алебастровая шкатулка»|Alabaster Box (item)
+kill|427|mega|15|малыш для игры вдвоём «Светящийся»|Glowing Baby (co-op baby)
+kill|422|greed|15|предмет «Медальон души»|Soul Locket (item)
+kill|424|greedier|15|предмет «Возвратися воспять»|Vade Retro (item)
+kill|423|hush|15|предмет «Божест. вмешательство»|Divine Intervention (item)
+kill|425|delir|15|предмет «Вифлеемская звезда»|Star of Bethlehem (item)
+kill|470|mother|15|предмет «Откровение»|Revelation (item)
+kill|471|beast|15|предмет «Банка огоньков»|Jar of Wisps (item)
+kill|426|all|15|малыш для игры вдвоём «Надежда»|Hope Baby (co-op baby)
+kill|428|heart|16|малыш для игры вдвоём «Двойной»|Double Baby (co-op baby)
+kill|429|isaac|16|предмет «Лестница»|The Stairway (item)
+kill|430|satan|16|предмет «Красная похлёбка»|Red Stew (item)
+kill|433|rush|16|предмет «Каменное дно»|Rock Bottom (item)
+kill|431|bb|16|предмет «Право первородства»|Birthright (item)
+kill|432|lamb|16|предмет «Дамокл»|Damocles (item)
+kill|439|mega|16|малыш для игры вдвоём «Иллюзия»|Illusion Baby (co-op baby)
+kill|434|greed|16|предмет «Внутренний ребёнок»|Inner Child (item)
+kill|436|greedier|16|предмет «Генезис»|Genesis (item)
+kill|435|hush|16|предмет «Исчезающий близнец»|Vanishing Twin (item)
+kill|437|delir|16|предмет «Суплекс!»|Suplex! (item)
+kill|472|mother|16|предмет «Волшебная кожа»|Magic Skin (item)
+kill|473|beast|16|предмет «Поиск друзей»|Friend Finder (item)
+kill|438|all|16|малыш для игры вдвоём «Соломон»|Solomon's Baby (co-op baby)
+kill|548|four|17|брелок «Мамин локон»|Mom's Lock (trinket)
+kill|618|soul|17|камень «Душа Исаака»|Soul of Isaac (stone)
+kill|601|mega|17|мега-сундуки|mega chests
+kill|541|greedier|17|карта «XVII - Звезды?»|XVII - The Stars? (card)
+kill|584|delir|17|предмет «Кубик с вычетом»|Spindown Dice (item)
+kill|549|mother|17|брелок «Мешочек для костей»|Dice Bag (trinket)
+kill|491|beast|17|предмет «Глючная корона»|Glitched Crown (item)
+kill|550|four|18|брелок «Святая корона»|Holy Crown (trinket)
+kill|619|soul|18|камень «Душа Магдалины»|Soul of Magdalene (stone)
+kill|602|mega|18|карта «Дама Червей»|Queen of Hearts (card)
+kill|530|greedier|18|карта «VI - Влюбленные?»|VI - The Lovers? (card)
+kill|585|delir|18|предмет «Гиперкоагуляция»|Hypercoagulation (item)
+kill|551|mother|18|брелок «Мамин поцелуй»|Mother's Kiss (trinket)
+kill|492|beast|18|предмет «Жевательное драже»|Belly Jelly (item)
+kill|552|four|19|брелок «Позолоченный ключ»|Gilded Key (trinket)
+kill|620|soul|19|камень «Душа Каина»|Soul of Cain (stone)
+kill|603|mega|19|золотые пилюли|gold pills
+kill|534|greedier|19|карта «X - Колесо Фортуны?»|X - Wheel of Fortune? (card)
+kill|586|delir|19|предмет «Созидательный мешок»|Bag of Crafting (item)
+kill|553|mother|19|брелок «Счастливый мешок»|Lucky Sack (trinket)
+kill|493|beast|19|брелок «Синий ключ»|Blue Key (trinket)
+kill|554|four|20|брелок «Твоя душа»|Your Soul (trinket)
+kill|621|soul|20|камень «Душа Иуды»|Soul of Judas (stone)
+kill|604|mega|20|чёрные мешки|black sacks
+kill|525|greedier|20|карта «I - Маг?»|I - The Magician? (card)
+kill|587|delir|20|предмет «Тёмные искусства»|Dark Arts (item)
+kill|555|mother|20|брелок «Числовой магнит»|Number Magnet (trinket)
+kill|494|beast|20|предмет «Кровавые узы»|Sanguine Bond (item)
+kill|556|four|21|брелок «Баребухи»|Dingle Berry (trinket)
+kill|622|soul|21|камень «Душа ???»|Soul of ??? (stone)
+kill|605|mega|21|очаровательные какашки|charming poops
+kill|528|greedier|21|карта «IV - Император?»|IV - The Emperor? (card)
+kill|588|delir|21|предмет «СРК»|IBS (item)
+kill|557|mother|21|брелок «Пистон»|Ring Cap (trinket)
+kill|495|beast|21|предмет «Рой»|The Swarm (item)
+kill|558|four|22|брелок «Странный ключ»|Strange Key (trinket)
+kill|623|soul|22|камень «Душа Евы»|Soul of Eve (stone)
+kill|606|mega|22|лошадиные пилюли|horse pills
+kill|527|greedier|22|карта «III - Императрица?»|III - The Empress? (card)
+kill|589|delir|22|предмет «Свищ»|Sumptorium (item)
+kill|559|mother|22|брелок «Малыш сгусток»|Lil Clot (trinket)
+kill|496|beast|22|предмет «Горе»|Heartbreak (item)
+kill|560|four|23|брелок «Временная татуировка»|Temporary Tattoo (trinket)
+kill|624|soul|23|камень «Душа Самсона»|Soul of Samson (stone)
+kill|607|mega|23|автоматы-краны|crane games
+kill|535|greedier|23|карта «XI - Сила?»|XI - Strength? (card)
+kill|590|delir|23|предмет «Берсерк!»|Berserk! (item)
+kill|561|mother|23|брелок «Проглоченная М80»|Swallowed M80 (trinket)
+kill|497|beast|23|предмет «Гортань»|Larynx (item)
+kill|562|four|24|брелок «Злая корона»|Wicked Crown (trinket)
+kill|625|soul|24|камень «Душа Азазеля»|Soul of Azazel (stone)
+kill|608|mega|24|адские напёрстки|hell games
+kill|539|greedier|24|карта «XV - Дьявол?»|XV - The Devil? (card)
+kill|591|delir|24|предмет «Кровохарканье»|Hemoptysis (item)
+kill|563|mother|24|брелок «Обрубок Азазеля»|Azazel's Stump (trinket)
+kill|498|beast|24|предмет «Ярость Азазеля»|Azazel's Rage (item)
+kill|564|four|25|брелок «Порванный карман»|Torn Pocket (trinket)
+kill|626|soul|25|камень «Душа Лазаря»|Soul of Lazarus (stone)
+kill|609|mega|25|деревянные сундуки|wooden chests
+kill|543|greedier|25|карта «XX - Суд?»|XX - Judgement? (card)
+kill|592|delir|25|предмет «Переворот»|Flip (item)
+kill|565|mother|25|брелок «Порванная карта»|Torn Card (trinket)
+kill|499|beast|25|предмет «Спасение»|Salvation (item)
+kill|566|four|26|брелок «Не-а!»|Nuh Uh! (trinket)
+kill|627|soul|26|камень «Душа Эдема»|Soul of Eden (stone)
+kill|610|mega|26|«Шальная карта»|Wild Card (card)
+kill|544|greedier|26|карта «XXI - Мир?»|XXI - The World? (card)
+kill|593|delir|26|«Испорченные данные»|Corrupted Data
+kill|567|mother|26|брелок «Пластилин»|Modeling Clay (trinket)
+kill|500|beast|26|предмет «ТМТРЕЙНЕР»|TMTRAINER (item)
+kill|568|four|27|брелок «Детский рисунок»|Kid's Drawing (trinket)
+kill|628|soul|27|камень «Душа Заблудшего»|Soul of the Lost (stone)
+kill|611|mega|27|сундуки с призраками|haunted chests
+kill|524|greedier|27|карта «0 - Шут?»|0 - The Fool? (card)
+kill|594|delir|27|предмет «Призрачные бомбы»|Ghost Bombs (item)
+kill|569|mother|27|брелок «Хрустальный ключ»|Crystal Key (trinket)
+kill|501|beast|27|предмет «Держава»|Sacred Orb (item)
+kill|570|four|28|брелок «Близнецы»|The Twins (trinket)
+kill|629|soul|28|камень «Душа Лилит»|Soul of Lilith (stone)
+kill|612|mega|28|ложное золото|fool's gold
+kill|526|greedier|28|карта «II - Верховная Жрица?»|II - The High Priestess? (card)
+kill|595|delir|28|предмет «Гелло»|Gello (item)
+kill|571|mother|28|брелок «Документы об усыновлении»|Adoption Papers (trinket)
+kill|502|beast|28|предмет «Нечестивая парочка»|Twisted Pair (item)
+kill|572|four|29|брелок «Сделка Хранителя»|Keeper's Bargain (trinket)
+kill|630|soul|29|камень «Душа Хранителя»|Soul of the Keeper (stone)
+kill|613|mega|29|золотые пенни|golden pennies
+kill|536|greedier|29|карта «XII - Повешенный?»|XII - The Hanged Man? (card)
+kill|596|delir|29|предмет «Родня Хранителя»|Keeper's Kin (item)
+kill|573|mother|29|брелок «Проклятый пенни»|Cursed Penny (trinket)
+kill|503|beast|29|предмет «Чучело»|Strawman (item)
+kill|574|four|30|брелок «Нога сверчка»|Cricket Leg (trinket)
+kill|631|soul|30|камень «Душа Аполлиона»|Soul of Apollyon (stone)
+kill|614|mega|30|гнилые попрошайки|rotten beggars
+kill|540|greedier|30|карта «XVI - Башня?»|XVI - The Tower? (card)
+kill|597|delir|30|предмет «Бездна»|Abyss (item)
+kill|575|mother|30|брелок «Лучший друг Аполлиона»|Apollyon's Best Friend (trinket)
+kill|504|beast|30|предмет «Эхо-камера»|Echo Chamber (item)
+kill|576|four|31|брелок «Полированная кость»|Polished Bone (trinket)
+kill|632|soul|31|камень «Душа Забытого»|Soul of the Forgotten (stone)
+kill|615|mega|31|золотые батарейки|golden batteries
+kill|537|greedier|31|карта «XIII - Смерть?»|XIII - Death? (card)
+kill|598|delir|31|предмет «Голову с плеч»|Decap Attack (item)
+kill|577|mother|31|брелок «Полое сердце»|Hollow Heart (trinket)
+kill|505|beast|31|предмет «Гробница Исаака»|Isaac's Tomb (item)
+kill|578|four|32|брелок «Пакет расширения»|Expansion Pack (trinket)
+kill|633|soul|32|камень «Душа Вифании»|Soul of Bethany (stone)
+kill|616|mega|32|исповедальни|confessionals
+kill|529|greedier|32|карта «V - Первосвященник?»|V - The Hierophant? (card)
+kill|599|delir|32|предмет «Лемегетон»|Lemegeton (item)
+kill|579|mother|32|брелок «Сущность Вифы»|Beth's Essence (trinket)
+kill|506|beast|32|предмет «Мстительный дух»|Vengeful Spirit (item)
+kill|580|four|33|брелок «Радиоуправление»|RC Remote (trinket)
+kill|634|soul|33|камень «Душа Иакова и Исава»|Soul of Jacob and Esau (stone)
+kill|617|mega|33|золотые брелки|golden trinkets
+kill|542|greedier|33|карта «XVIII - Луна?», карта «XIX - Солнце?»|XVIII - The Moon? (card), XIX - The Sun? (card)
+kill|600|delir|33|предмет «Анима Сола»|Anima Sola (item)
+kill|581|mother|33|брелок «Найденная душа»|Found Soul (trinket)
+kill|507|beast|33|предмет «Исав Младший»|Esau Jr. (item)
+
+# test|номер|номер испытания|нужно|название в игре|последний босс|last boss|что откроется|reward
+test|89|1|-|Pitch Black|Мама|Mom|руна «Хагалаз»|Hagalaz (rune)
+test|90|2|-|High Brow|Мама|Mom|руна «Йера»|Jera (rune)
+test|91|3|-|Head Trauma|Мама|Mom|руна «Эваз»|Ehwaz (rune)
+test|92|4|42,34,53|Darkness Falls|Сатана|Satan|руна «Дагаз»|Dagaz (rune)
+test|93|5|1|The Tank|Мама|Mom|руна «Ансуз»|Ansuz (rune)
+test|94|6|8|Solar System|Сердце Мамы|Mom's Heart|руна «Перт»|Perthro (rune)
+test|120|7|80,34|Suicide King|Исаак|Isaac|карта «Король-самоубийца»|Suicide King (card)
+test|96|8|65|Cat Got Your Tongue|Мама|Mom|руна «Альгиз»|Algiz (rune)
+test|97|9|11|Demo Man|Сердце Мамы|Mom's Heart|«Карта Хаоса»|Chaos Card (card)
+test|98|10|1|Cursed!|Мама|Mom|«Кредитная карта»|Credit Card (card)
+test|99|11|15,62,34,3|Glass Cannon|Сатана|Satan|«Карта правил»|Rules Card (card)
+test|100|12|-|When Life Gives You Lemons|Мама|Mom|«Карта против человечества»|A Card Against Humanity (card)
+test|60|13|-|BEANS!|Мама|Mom|брелок «Сгоревший пенни»|Burnt Penny (trinket)
+test|63|14|-|It's in the Cards|Мама|Mom|предмет «Суперфанат SMB»|SMB Super Fan (item)
+test|101|15|-|Slow Roll|Мама|Mom|брелок «Проглоченный пенни»|Swallowed Penny (trinket)
+test|102|16|-|Computer Savvy|Мама|Mom|предмет «Робо-малыш 2.0»|Robo-Baby 2.0 (item)
+test|103|17|-|WAKA WAKA|Мама|Mom|предмет «Прикосновение Смерти»|Death's Touch (item)
+test|104|18|-|The Host|Мама|Mom|предмет «Технология.5»|Tech.5 (item)
+test|62|19|34,58|The Family Man|Исаак|Isaac|предмет «Эпичный Зародыш»|Epic Fetus (item)
+test|95|20|4|Purist|Сердце Мамы|Mom's Heart|руна «Беркана»|Berkano (rune)
+test|224|21|4|XXXXXXXXL|Сердце Мамы|Mom's Heart|золотые сердца|gold hearts
+test|225|22|4|SPEED!|Сердце Мамы|Mom's Heart|«Карта выхода из тюрьмы»|Get Out Of Jail Free Card (card)
+test|226|23|28,34|Blue Bomber|Сатана|Satan|золотые бомбы|gold bombs
+test|227|24|21|PAY TO PLAY|Исаак|Isaac|пилюля «Обезболивающее», пилюля «Зависимый!»|Percs! (pill), Addicted! (pill)
+test|228|25|4|Have a heart|Сердце Мамы|Mom's Heart|пилюля «Расслабься», пилюля «???»|Re-Lax (pill), ??? (pill)
+test|229|26|43,78,340|I RULE!|Мегасатана|Mega Satan|брелок «Покерная фишка»|Poker Chip (trinket)
+test|230|27|57|BRAINS!|???|???|брелок «Детектор проводки»|Stud Finder (trinket)
+test|231|28|4|PRIDE DAY!|Сердце Мамы|Mom's Heart|предмет «D8»|D8 (item)
+test|232|29|34,3|Onan's Streak|Исаак|Isaac|предмет «Почечный камень»|Kidney Stone (item)
+test|233|30|4|The Guardian|Сердце Мамы|Mom's Heart|предмет «Чистая руна», руна «Пустая руна»|Clear Rune (item), Blank Rune (rune)
+test|331|31|78,340|Backasswards|Мегасатана|Mega Satan|усиление Лазаря на старте|a better start for Lazarus
+test|332|32|4|Aprils fool|Сердце Мамы|Mom's Heart|пилюля на старте у Магдалины|Magdalene starts with a pill
+test|333|33|34|Pokey mans|Исаак|Isaac|заряженные ключи|charged keys
+test|334|34|78,340|Ultra hard|Мегасатана|Mega Satan|усиление Самсона на старте|a better start for Samson
+test|335|35|57|PONG|???|???|предмет «Пищевод Алчности»|Greed's Gullet (item)
+test|517|36|-|Scat Man|Мама|Mom|предмет «Грязные мысли»|Dirty Mind (item)
+test|518|37|34,147,404|Bloody Mary|Сатана|Satan|брелок «Знак Бафомета»|Sigil of Baphomet (trinket)
+test|519|38|34,71,404,418|Baptism by Fire|Исаак|Isaac|предмет «Чистилище»|Purgatory (item)
+test|520|39|405|Isaac's Awakening|Мать|Mother|предмет «Духовный меч»|Spirit Sword (item)
+test|521|40|405|Seeing Double|Сердце Мамы|Mom's Heart|брелок «Разбитые очки»|Broken Glasses (trinket)
+test|522|41|34,386|Pica Run|Исаак|Isaac|брелок «Кубик льда»|Ice Cube (trinket)
+test|531|42|488|Hot Potato|Сатана|Satan|карта «VII - Колесница?»|VII - The Chariot? (card)
+test|532|43|476|Cantripped!|Мама|Mom|карта «VIII - Справедливость?»|VIII - Justice? (card)
+test|533|44|490,415|Red Redemption|Мать|Mother|карта «IX - Отшельник?»|IX - The Hermit? (card)
+test|538|45|483|DELETE THIS|???|???|карта «XIV - Умеренность?»|XIV - Temperance? (card)
+
+# boss|номер|имя|name  и  item|номер|имя|name: для строчки «Осталось»
+boss|9|Голод|Famine
+boss|10|Чума|Pestilence
+boss|11|Война|War
+boss|12|Смерть|Death
+boss|38|Завоеватель|Conquest
+boss|75|Малыш Блаб|Beelzeblub
+boss|76|Полынь|Wormwood
+boss|77|Дождетворец|The Rainmaker
+boss|91|Мин-Мин|Min-Min
+boss|74|Жнец-ползун|Reap Creep
+boss|80|Крутые близнецы|Tuff Twins
+boss|82|Хорнфел|Hornfel
+boss|83|Великий Гидеон|Great Gideon
+boss|79|Сирена|The Siren
+boss|81|Еретик|The Heretic
+item|232|Секундомер|Stop Watch
+item|337|Сломанные часы|Broken Watch
+item|63|Батарейка|The Battery
+item|116|9 вольт|9 Volt
+item|356|Аккумулятор|Car Battery
+
+# goal|номер|раздел|уровень|как считать|нужно|название|title|что откроется|reward|как|how
+# Как считать: x - только по достижению; c20:400 - счётчик 20 дошёл до 400 (номера: repentogon.com, EventCounter); l6:20 - этаж пройден 20 раз;
+#   b79,81 - боссы; i63,116 - предметы в коллекции; s - семь грехов; k24,25 - оба счётчика не ноль; wbb:3 - отметка bb у трёх героев; h17 - все отметки у 17 героев.
+# Разделы: pers - персонажи, mir - этажи и боссы, kop - пожертвования, raz - разное.
+goal|1|pers|1|x|-|Открыть Магдалину|Unlock Magdalene|Магдалина|Magdalene|Соберите 7 красных контейнеров сердец за один забег.|Have 7 red heart containers at once.
+goal|2|pers|1|x|-|Открыть Каина|Unlock Cain|Каин|Cain|Накопите 55 монет.|Hold 55 coins at once.
+goal|3|pers|2|c13:1|4|Открыть Иуду|Unlock Judas|Иуда|Judas|Победите Сатану в конце Преисподней.|Defeat Satan at the end of Sheol.
+goal|32|pers|2|c1:10|4|Открыть ???|Unlock ???|??? и Голубая матка|??? and the Blue Womb|Победите Сердце Мамы 10 раз. Считаются все забеги.|Defeat Mom's Heart 10 times. All runs count.
+goal|42|pers|1|x|-|Открыть Еву|Unlock Eve|Ева|Eve|Не подбирайте сердца два этажа подряд.|Pick up no hearts for two floors in a row.
+goal|67|pers|2|x|-|Открыть Самсона|Unlock Samson|Самсон|Samson|Пройдите два этажа подряд без урона.|Beat two floors in a row without taking damage.
+goal|79|pers|1|x|-|Открыть Азазеля|Unlock Azazel|Азазель|Azazel|Заключите 3 сделки с дьяволом за один забег.|Make 3 deals with the Devil in one run.
+goal|80|pers|1|x|-|Открыть Лазаря|Unlock Lazarus|Лазарь|Lazarus|Держите 4 синих сердца сразу.|Have 4 soul hearts at once.
+goal|81|pers|2|c1:1|4|Открыть Эдема|Unlock Eden|Эдем|Eden|Победите Сердце Мамы в конце Матки.|Defeat Mom's Heart at the end of the Womb.
+goal|82|pers|3|x|149|Открыть Потерянного|Unlock The Lost|Потерянный|The Lost|Найдите брелок «Плакат пропавшего» и погибните с ним на шипах в жертвенной комнате.|Find the Missing Poster trinket and die with it on the spikes of a Sacrifice Room.
+goal|199|pers|2|mgreed:7|79|Открыть Лилит|Unlock Lilith|Лилит|Lilith|За Азазеля пройдите режим «Алчный»: в конце Ультра Алчность.|Beat Greed mode as Azazel: Ultra Greed waits at the end.
+goal|251|pers|4|c115:1000|4|Открыть Хранителя|Unlock Keeper|Хранитель|Keeper|Положите 1000 монет в копилку режима «Алчный». Она стоит в конце, после Ультра Алчности.|Put 1000 coins into the Greed mode donation machine. It stands at the end, after Ultra Greed.
+goal|340|pers|3|c26:1|34,155|Открыть Аполлиона|Unlock Apollyon|Аполлион|Apollyon|Победите Мегасатану. Взрывайте статуи в ангельских комнатах и соберите обе части ключа: он откроет золотую дверь в начале Сундука или Тёмной комнаты.|Defeat Mega Satan. Bomb the statues in Angel Rooms and collect both key pieces: they open the golden door at the start of the Chest or the Dark Room.
+goal|390|pers|3|x|348,78|Открыть Забытого|Unlock The Forgotten|Забытый и костяные сердца|The Forgotten and bone hearts|Победите первого босса быстрее минуты и взорвите бомбу в первой комнате: появится сломанная лопата. Пройдите с ней Босс-раш, лопата станет целой. Раскопайте ею холмик в Тёмной комнате.|Defeat the first boss within a minute and set off a bomb in the first room: a broken shovel appears. Clear the Boss Rush with it to get the whole shovel. Dig up the dirt patch in the Dark Room.
+goal|404|pers|3|x|80,4|Открыть Вифанию|Unlock Bethany|Вифания|Bethany|За Лазаря на сложном победите Сердце Мамы, ни разу не погибнув.|Defeat Mom's Heart on hard as Lazarus without dying once.
+goal|405|pers|3|c491:1|407|Открыть Иакова и Исава|Unlock Jacob and Esau|Иаков и Исав, странная дверь в Глубинах|Jacob and Esau, the strange door in the Depths|Победите Мать. Найдите две части ножа в Водостоке II и Шахтах II, после Мамы в Мавзолее II откройте ими дверь из плоти.|Defeat Mother. Find two knife pieces in Downpour II and Mines II, then open the flesh door with them after Mom in Mausoleum II.
+goal|4|mir|1|x|-|Победить Маму|Defeat Mom|этаж Матка, всадники, предмет «Кубик мяса»|the Womb, the Harbingers, Cube of Meat (item)|Мама ждёт в конце Глубин II.|Mom waits at the end of Depths II.
+goal|7|mir|1|x|4|Победить всадника|Defeat a Harbinger|предмет «Книга Откровений»|Book of Revelations (item)|Голод, Чума, Война или Смерть иногда приходят вместо обычного босса.|Famine, Pestilence, War or Death sometimes replace a regular boss.
+goal|77|mir|2|x|4|Победить Ультра Гордыню|Defeat Ultra Pride|брелок «Левая рука»|The Left Hand (trinket)|Редкий маленький босс, иногда приходит вместо Гордыни. Или победите ??? за Иуду.|A rare mini-boss that sometimes replaces Pride. Or defeat ??? as Judas.
+goal|150|mir|1|c1:2|4|Победить Сердце Мамы 2 раза|Defeat Mom's Heart 2 times|предмет «Резиновый клей»|Rubber Cement (item)|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|8|mir|2|c1:3|4|Победить Сердце Мамы 3 раза|Defeat Mom's Heart 3 times|предмет «Трансцендентность»|Transcendence (item)|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|139|mir|2|c1:4|4|Победить Сердце Мамы 4 раза|Defeat Mom's Heart 4 times|предмет «Проволочная вешалка»|Wire Coat Hanger (item)|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|33|mir|2|c1:5|4|Победить Сердце Мамы 5 раз|Defeat Mom's Heart 5 times|игра станет труднее и интереснее|the game gets harder and more interesting|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|140|mir|2|c1:6|4|Победить Сердце Мамы 6 раз|Defeat Mom's Heart 6 times|предмет «Рвотный корень»|Ipecac (item)|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|141|mir|2|c1:7|4|Победить Сердце Мамы 7 раз|Defeat Mom's Heart 7 times|предмет «Экспериментальное лечение»|Experimental Treatment (item)|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|10|mir|2|c1:8|4|Победить Сердце Мамы 8 раз|Defeat Mom's Heart 8 times|предмет «Четвертак»|A Quarter (item)|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|11|mir|2|c1:9|4|Победить Сердце Мамы 9 раз|Defeat Mom's Heart 9 times|предмет «Доктор Зародыш»|Dr. Fetus (item)|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|34|mir|2|c1:11|4|Победить Сердце Мамы 11 раз|Defeat Mom's Heart 11 times|босс «Оно живое!», путь в Собор и Преисподнюю, Горящий Подвал|It Lives, the way to the Cathedral and Sheol, the Burning Basement|Босс в конце Матки. Считаются все забеги.|The boss at the end of the Womb. All runs count.
+goal|343|mir|2|c1:16|34|Победить босса Матки 16 раз|Defeat the Womb boss 16 times|этаж Затопленные Пещеры|the Flooded Caves|Сердце Мамы или «Оно живое!». Считаются все забеги.|Mom's Heart or It Lives. All runs count.
+goal|344|mir|2|c1:21|34|Победить босса Матки 21 раз|Defeat the Womb boss 21 times|этаж Сырые Глубины|the Dank Depths|Сердце Мамы или «Оно живое!». Считаются все забеги.|Mom's Heart or It Lives. All runs count.
+goal|345|mir|2|c1:30|34|Победить босса Матки 30 раз|Defeat the Womb boss 30 times|этаж Рубцовая Матка|the Scarred Womb|Сердце Мамы или «Оно живое!». Считаются все забеги.|Mom's Heart or It Lives. All runs count.
+goal|13|mir|1|l2:1|-|Пройти Подвал|Beat the Basement|предмет «Зуб Монстро»|Monstro's Tooth (item)|Победите босса второго этажа.|Defeat the boss of the second floor.
+goal|14|mir|1|l4:1|-|Пройти Пещеры|Beat the Caves|предмет «Маленький Чабби»|Little Chubby (item)|Победите босса Пещер II.|Defeat the boss of Caves II.
+goal|15|mir|2|x|4|Победить Локии|Defeat Lokii|предмет «Рога Локи»|Loki's Horns (item)|Два Локи сразу. Встречается в Матке.|Two Lokis at once. Found in the Womb.
+goal|16|mir|2|l2:40|-|Пройти Подвал 40 раз|Beat the Basement 40 times|босс Стивен|Steven (boss)|Считаются победы над боссом второго этажа во всех забегах.|Every win over the second floor boss counts.
+goal|17|mir|2|l4:30|-|Пройти Пещеры 30 раз|Beat the Caves 30 times|босс Ч.А.Д.|C.H.A.D. (boss)|Считаются все забеги.|All runs count.
+goal|18|mir|2|l6:20|-|Пройти Глубины 20 раз|Beat the Depths 20 times|босс Гиш|Gish (boss)|Считаются все забеги.|All runs count.
+goal|22|mir|2|s|-|Победить семь смертных грехов|Defeat the Seven Deadly Sins|предмет «Книга Греха»|The Book of Sin (item)|Это маленькие боссы: встречаются в отдельных комнатах, магазинах и секретных комнатах.|They are minibosses found in their own rooms, shops and secret rooms.
+goal|23|mir|2|x|18|Победить Гиша|Defeat Gish|предмет «Маленький Гиш»|Little Gish (item)|Чёрный босс, иногда приходит в Глубинах.|A black boss that sometimes appears in the Depths.
+goal|24|mir|2|x|16|Победить Стивена|Defeat Steven|предмет «Маленький Стивен»|Little Steven (item)|Редкий босс, приходит в Подвале вместо Близнецов.|A rare boss of the Basement that replaces Gemini.
+goal|25|mir|2|x|17|Победить Ч.А.Д.|Defeat C.H.A.D.|предмет «Маленький Ч.А.Д.»|Little C.H.A.D. (item)|Редкий босс, приходит в Пещерах вместо Чаба.|A rare boss of the Caves that replaces Chub.
+goal|37|mir|2|x|-|Пройти Подвал без урона|Beat the Basement without damage|достижение «Basement Boy», предмет «Ороситель»|Basement Boy (achievement), Sprinkler (item)|Оба этажа за один забег. Синие сердца тоже терять нельзя.|Both floors in one run. Losing soul hearts counts too.
+goal|38|mir|3|x|-|Пройти Пещеры без урона|Beat the Caves without damage|достижение «Spelunker Boy», предмет «Телекинез»|Spelunker Boy (achievement), Telekinesis (item)|Оба этажа за один забег.|Both floors in one run.
+goal|39|mir|3|x|-|Пройти Глубины без урона|Beat the Depths without damage|достижение «Dark Boy», предмет «Проказа»|Dark Boy (achievement), Leprosy (item)|Оба этажа за один забег, вместе с Мамой.|Both floors in one run, Mom included.
+goal|40|mir|3|x|4|Пройти Матку без урона|Beat the Womb without damage|достижение «Mama's Boy», предмет «Хлоп!»|Mama's Boy (achievement), Pop! (item)|Оба этажа за один забег, вместе с последним боссом.|Both floors in one run, the last boss included.
+goal|83|mir|3|x|34,57|Пройти Сундук или Тёмную комнату без урона|Beat the Chest or the Dark Room without damage|достижение «Dead Boy»|Dead Boy (achievement)|Весь этаж, вместе с последним боссом.|The whole floor, the last boss included.
+goal|41|mir|3|k24,25|34,57,78|Победить ??? и Агнца|Defeat ??? and The Lamb|достижение «Golden God!»|Golden God! (achievement)|??? ждёт на этаже «Сундук», Агнец в Тёмной комнате. Это два разных забега.|??? waits in the Chest, The Lamb in the Dark Room. That takes two runs.
+goal|57|mir|2|c11:5|34|Победить Исаака 5 раз|Defeat Isaac 5 times|предмет «Фотокарточка»|The Polaroid (item)|После босса Матки встаньте в луч света: он ведёт в Собор.|After the Womb boss step into the beam of light: it leads to the Cathedral.
+goal|68|mir|2|c11:10|34|Победить Исаака 10 раз|Defeat Isaac 10 times|босс Триахнид|Triachnid (boss)|После босса Матки встаньте в луч света: он ведёт в Собор.|After the Womb boss step into the beam of light: it leads to the Cathedral.
+goal|78|mir|2|c13:5|34|Победить Сатану 5 раз|Defeat Satan 5 times|предмет «Негатив»|The Negative (item)|После босса Матки прыгайте в люк: он ведёт в Преисподнюю.|After the Womb boss jump into the trapdoor: it leads to Sheol.
+goal|58|mir|3|x|155|Собрать ключ ангелов|Collect the angels' key|предмет «Папин ключ», брелок «Филигранное перо»|Dad's Key (item), Filigree Feather (trinket)|Взорвите статуи в двух ангельских комнатах и победите обоих ангелов за один забег.|Bomb the statues in two Angel Rooms and defeat both angels in one run.
+goal|86|mir|3|x|-|Победить всех боссов Подвала|Defeat every Basement boss|этаж Погреб|the Cellar|Считаются все забеги. Малышка Слива не нужна.|All runs count. Baby Plum is not needed.
+goal|87|mir|3|x|-|Победить всех боссов Пещер|Defeat every Caves boss|этаж Катакомбы|the Catacombs|Считаются все забеги. Бамбино не нужен.|All runs count. Bumbino is not needed.
+goal|88|mir|3|x|-|Победить всех боссов Глубин|Defeat every Depths boss|этаж Некрополис|the Necropolis|Считаются все забеги. Жнец-ползун не нужен.|All runs count. Reap Creep is not needed.
+goal|143|mir|2|x|142|Победить Крампуса|Defeat Krampus|предмет «Голова Крампуса»|Head of Krampus (item)|Иногда ждёт в комнате дьявола вместо сделки.|He sometimes waits in the Devil Room instead of a deal.
+goal|155|mir|2|x|34,57|Пройти Сундук или Тёмную комнату|Beat the Chest or the Dark Room|боссы-ангелы и ключ к Мегасатане|the angel bosses and the key to Mega Satan|Возьмите у Мамы «Фотокарточку», пройдите Собор и откройте большой сундук.|Take The Polaroid from Mom, beat the Cathedral and open the big chest.
+goal|320|mir|3|c158:1|32|Победить Тишину|Defeat Hush|этаж Пустота|the Void|Победите босса Матки до 30-й минуты: откроется проход в Голубую матку.|Defeat the Womb boss before minute 30: the way to the Blue Womb opens.
+goal|407|mir|3|c158:3|32|Победить Тишину 3 раза|Defeat Hush 3 times|путь в Водосток, Шахты и Мавзолей|the way to Downpour, the Mines and the Mausoleum|Победите босса Матки до 30-й минуты: откроется проход в Голубую матку.|Defeat the Womb boss before minute 30: the way to the Blue Womb opens.
+goal|338|mir|3|c187:1|320|Победить Делириума|Defeat Delirium|предметы «Бредящий» и «Малютка Сумасшествие»|Delirious and Lil Delirium (items)|Войдите в портал в Пустоту: после Тишины он есть всегда. Делириум ждёт в самой большой комнате.|Enter the portal to the Void: it always appears after Hush. Delirium waits in the biggest room.
+goal|348|mir|2|c25:1|34,78|Победить Агнца|Defeat The Lamb|порталы с врагами и путь к Забытому|portals with enemies and the way to The Forgotten|Возьмите у Мамы «Негатив», пройдите Преисподнюю и откройте большой сундук.|Take The Negative from Mom, beat Sheol and open the big chest.
+goal|346|mir|2|wbb:3|34,57|Победить ??? тремя героями|Defeat ??? with three characters|новые боссы|new bosses|Возьмите у Мамы «Фотокарточку», пройдите Собор и откройте большой сундук.|Take The Polaroid from Mom, beat the Cathedral and open the big chest.
+goal|347|mir|3|wbb:6|34,57|Победить ??? шестью героями|Defeat ??? with six characters|ещё больше новых боссов|even more new bosses|Возьмите у Мамы «Фотокарточку», пройдите Собор и откройте большой сундук.|Take The Polaroid from Mom, beat the Cathedral and open the big chest.
+goal|276|mir|4|wmega:17|34,155|Победить Мегасатану всеми героями|Defeat Mega Satan with everyone|предмет «Мегазаряд»|Mega Blast (item)|Считаются 17 обычных героев, порченые не нужны.|The 17 regular characters count, tainted ones are not needed.
+goal|349|mir|2|x|348|Уничтожить 20 порталов|Destroy 20 portals|предмет «Чёрная дыра»|Black Hole (item)|Порталы встречаются на поздних этажах и вызывают врагов.|Portals appear on late floors and summon enemies.
+goal|356|mir|3|x|346|Победить Малого Рога 20 раз|Defeat Little Horn 20 times|предмет «Быстрые бомбы»|Fast Bombs (item)|Он приходит в Подвале и Погребе.|He appears in the Basement and the Cellar.
+goal|372|mir|2|b9,10,11,12,38|4,66|Победить пятерых всадников|Defeat all five Harbingers|предмет «7 печатей»|7 Seals (item)|Они иногда приходят вместо обычного босса.|They sometimes replace a regular boss.
+goal|373|mir|2|x|155|Победить ангелов 10 раз|Defeat angels 10 times|предмет «Ангельская призма»|Angelic Prism (item)|Взрывайте статуи в ангельских комнатах.|Bomb the statues in Angel Rooms.
+goal|408|mir|3|x|407|Взорвать череп Сирены|Blow up The Siren's skull|брелок «Забытая колыбельная»|Forgotten Lullaby (trinket)|Сирена ждёт в Мавзолее. После победы взорвите бомбой её череп.|The Siren waits in the Mausoleum. Bomb her skull after the fight.
+goal|409|mir|2|c493:10|347|Победить Малышку Сливу 10 раз|Defeat Baby Plum 10 times|предмет «Фруктик»|Fruity Plum (item)|Она приходит на первых этажах.|She appears on the first floors.
+goal|410|mir|2|x|347|Пощадить Малышку Сливу|Spare Baby Plum|предмет «Сливовая флейта»|Plum Flute (item)|Не добивайте её: уворачивайтесь, пока она не улетит сама.|Do not finish her: dodge until she flies away.
+goal|411|mir|3|x|407|Дойти до Трупа|Reach the Corpse|гнилые сердца|rotten hearts|Найдите две части ножа в Водостоке II и Шахтах II, после Мамы в Мавзолее II откройте ими дверь из плоти.|Find two knife pieces in Downpour II and Mines II, then open the flesh door with them after Mom in Mausoleum II.
+goal|412|mir|2|b75,76,77,91|407|Победить всех боссов Водостока|Defeat every Downpour boss|этаж Нечистоты|Dross|В Водосток ведёт дверь у босса первых этажей, она открывается ключом.|The door to Downpour is near the boss of the first floors and takes a key.
+goal|413|mir|2|b74,80,82,83|407|Победить всех боссов Шахт|Defeat every Mines boss|этаж Зольник|the Ashpit|Дверь в Шахты в Водостоке или Пещерах открывают две бомбы.|The door to the Mines takes two bombs.
+goal|414|mir|2|b79,81|407|Победить всех боссов Мавзолея|Defeat every Mausoleum boss|этаж Геенна|Gehenna|Дверь в Мавзолей открывают два сердца здоровья.|The door to the Mausoleum takes two hearts of health.
+goal|546|mir|3|x|407|Добить Хорнфела|Finish off Hornfel|предмет «Серные бомбы»|Brimstone Bombs (item)|Это босс Шахт. Сломайте его вагонетку и победите, пока он не сбежал.|He is a Mines boss. Break his minecart and defeat him before he escapes.
+goal|415|mir|3|x|405|Найти красный ключ|Find the Red Key|предмет «Красный ключ», карта «Треснувший ключ»|Red Key (item), Cracked Key (card)|Дойдите до Дома и откройте сундук в маминой спальне.|Reach Home and open the chest in Mom's bedroom.
+goal|547|mir|4|h17|407,405,341|Все отметки у 17 героев|Every mark with 17 characters|предмет «Мегагриб»|Mega Mush (item)|По 12 боссов на сложном за каждого обычного героя.|12 bosses on hard with each regular character.
+goal|636|mir|4|h34|407,405,341|Все отметки у всех героев|Every mark with everyone|предмет «Свидетельство о смерти»|Death Certificate (item)|По 12 боссов на сложном за каждого героя, вместе с порчеными.|12 bosses on hard with each character, tainted ones included.
+goal|134|kop|1|c20:10|-|Пожертвовать 10 монет|Donate 10 coins|предмет «Синяя карта»|Blue Map (item)|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|151|kop|1|c20:20|-|Пожертвовать 20 монет|Donate 20 coins|магазин станет больше|a bigger shop|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|135|kop|1|c20:50|-|Пожертвовать 50 монет|Donate 50 coins|предмет «Выбор есть», предмет «Больше вариантов»|There's Options (item), More Options (item)|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|152|kop|1|c20:100|-|Пожертвовать 100 монет|Donate 100 coins|магазин станет ещё больше|an even bigger shop|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|136|kop|1|c20:150|-|Пожертвовать 150 монет|Donate 150 coins|предмет «Чёрная Свеча»|Black Candle (item)|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|153|kop|1|c20:200|-|Пожертвовать 200 монет|Donate 200 coins|магазин станет ещё больше|an even bigger shop|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|137|kop|2|c20:400|-|Пожертвовать 400 монет|Donate 400 coins|предмет «Красная свеча»|Red Candle (item)|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|154|kop|2|c20:600|-|Пожертвовать 600 монет|Donate 600 coins|самый большой магазин|the biggest shop|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|59|kop|2|c20:900|-|Пожертвовать 900 монет|Donate 900 coins|предмет «Свеча»|The Candle (item)|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|138|kop|2|c20:999|-|Пожертвовать 999 монет|Donate 999 coins|предмет «Секундомер»|Stop Watch (item)|Копилка стоит в магазине. Счёт общий за все забеги.|The donation machine stands in the shop. All runs count.
+goal|242|kop|2|c115:2|4|Копилка алчных: 2 монеты|Greed machine: 2 coins|счастливые пенни|lucky pennies|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|243|kop|2|c115:14|4|Копилка алчных: 14 монет|Greed machine: 14 coins|особые висячие продавцы|special hanging shopkeepers|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|244|kop|2|c115:33|4|Копилка алчных: 33 монеты|Greed machine: 33 coins|предмет «Деревянный пятак»|Wooden Nickel (item)|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|245|kop|2|c115:68|4|Копилка алчных: 68 монет|Greed machine: 68 coins|«Скрепка» на старте у Каина|Cain starts with the Paperclip|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|246|kop|2|c115:111|4|Копилка алчных: 111 монет|Greed machine: 111 coins|режим «Алчный» станет труднее|Greed mode gets harder|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|247|kop|2|c115:234|4|Копилка алчных: 234 монеты|Greed machine: 234 coins|особые продавцы|special shopkeepers|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|248|kop|2|c115:439|4|Копилка алчных: 439 монет|Greed machine: 439 coins|«Лезвие бритвы» на старте у Евы|Eve starts with the Razor Blade|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|341|kop|2|c115:500|4|Копилка алчных: 500 монет|Greed machine: 500 coins|режим «Алчнее»|Greedier mode|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|249|kop|3|c115:666|4|Копилка алчных: 666 монет|Greed machine: 666 coins|брелок «Ключ от Магазина»|Store Key (trinket)|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|250|kop|3|c115:879|4|Копилка алчных: 879 монет|Greed machine: 879 coins|«Святая мантия» на старте у Потерянного|The Lost starts with the Holy Mantle|Стоит в конце режима «Алчный», после Ультра Алчности.|It stands at the end of Greed mode, after Ultra Greed.
+goal|28|raz|1|c3:10|-|Взорвать 10 меченых камней|Blow up 10 tinted rocks|предмет «Мистер Мега»|Mr. Mega (item)|Они чуть другого цвета и с крестиком. Считаются все забеги.|They have a slightly different color and an X mark. All runs count.
+goal|12|raz|2|c3:100|-|Взорвать 100 меченых камней|Blow up 100 tinted rocks|предмет «Маленький камень»|The Small Rock (item)|Они чуть другого цвета и с крестиком. Считаются все забеги.|They have a slightly different color and an X mark. All runs count.
+goal|19|raz|3|x|4|Собрать девочку из пластырей|Make a Super Bandage Girl|предмет «Суперпластырь»|Super Bandage (item)|Возьмите 4 «Шара из пластырей» за один забег. Их оставляют всадники.|Take 4 Balls of Bandages in one run. Harbingers drop them.
+goal|144|raz|3|x|4|Собрать мясного парня|Make a Super Meat Boy|достижение «Super Meat Boy»|Super Meat Boy (achievement)|Возьмите 4 «Кубика мяса» за один забег. Их оставляют всадники.|Take 4 Cubes of Meat in one run. Harbingers drop them.
+goal|26|raz|1|c9:10|-|Зайти в 10 аркад|Visit 10 arcades|предмет «Геймкид»|The Gamekid (item)|Аркада открывается за монету, если у вас их хотя бы 5.|An arcade costs a coin to enter and appears when you hold at least 5.
+goal|27|raz|2|x|-|Победить Маму Библией|Defeat Mom with The Bible|предмет «Нимб»|The Halo (item)|Используйте «Библию» в бою с Мамой или её Сердцем.|Use The Bible while fighting Mom or her Heart.
+goal|30|raz|4|c10:100|-|Погибнуть 100 раз|Die 100 times|предмет «Ножницы»|Scissors (item)|Само получится. Считаются все забеги.|It happens on its own. All runs count.
+goal|31|raz|2|x|-|Собрать два мёртвых предмета|Collect two dead things|предмет «Паразит»|The Parasite (item)|За один забег возьмите любые два: «Гнилая голова Боба», «Мёртвый кот», «Голова Крикета», «Голова Тамми».|Take any two in one run: Bob's Rotten Head, Dead Cat, Cricket's Head, Tammy's Head.
+goal|35|raz|2|x|-|Превратиться в Маму|Become Mom|предмет «Мамины линзы»|Mom's Contacts (item)|Возьмите 3 маминых предмета за один забег.|Take 3 of Mom's items in one run.
+goal|36|raz|2|c7:4|-|Использовать 4 карты «Смерть»|Use 4 Death cards|предмет «Некрономикон»|The Necronomicon (item)|Это карта «XIII - Смерть». Считаются все забеги.|The card is XIII - Death. All runs count.
+goal|61|raz|1|c12:20|-|Взорвать 20 продавцов|Blow up 20 shopkeepers|брелок «Счастливый палец»|Lucky Toe (trinket)|Продавцы сидят в магазинах и секретных комнатах. Считаются все забеги.|They sit in shops and secret rooms. All runs count.
+goal|64|raz|2|c14:100|-|Сыграть в напёрстки 100 раз|Play the shell game 100 times|брелок «Поддельный пенни»|Counterfeit Penny (trinket)|Напёрстки стоят в аркадах. Считаются все забеги.|Shell games stand in arcades. All runs count.
+goal|65|raz|2|x|-|Превратиться в Гаппи|Become Guppy|предмет «Комок шерсти Гаппи»|Guppy's Hairball (item)|Возьмите 3 кошачьих предмета за один забег. Чаще всего они в комнатах дьявола, проклятых комнатах и красных сундуках.|Take 3 cat items in one run. Look in Devil Rooms, Curse Rooms and red chests.
+goal|178|raz|2|x|-|Превратиться в Вельзевула|Become Beelzebub|предмет «Сердитая муха»|Angry Fly (item)|Возьмите 3 предмета с мухами за один забег.|Take 3 fly items in one run.
+goal|66|raz|1|c15:10|-|Взять 10 предметов у ангелов|Take 10 Angel Room items|всадник Завоеватель|Conquest (Harbinger)|В ангельских комнатах. Считаются все забеги.|All runs count.
+goal|380|raz|2|c15:25|-|Взять 25 предметов у ангелов|Take 25 Angel Room items|предмет «Трисвятое»|Trisagion (item)|В ангельских комнатах. Считаются все забеги.|All runs count.
+goal|142|raz|1|c16:20|-|Заключить 20 сделок с дьяволом|Make 20 deals with the Devil|босс Крампус|Krampus (boss)|Считаются все забеги.|All runs count.
+goal|376|raz|2|c16:25|-|Заключить 25 сделок с дьяволом|Make 25 deals with the Devil|предмет «Список смерти»|Death's List (item)|Считаются все забеги.|All runs count.
+goal|383|raz|2|c16:50|-|Заключить 50 сделок с дьяволом|Make 50 deals with the Devil|предмет «Жертвенный алтарь»|Sacrificial Altar (item)|Считаются все забеги.|All runs count.
+goal|85|raz|1|c2:100|-|Сломать 100 камней|Destroy 100 rocks|брелок «Счастливый камень»|Lucky Rock (trinket)|Считаются все забеги.|All runs count.
+goal|350|raz|2|c2:500|-|Сломать 500 камней|Destroy 500 rocks|предмет «Загадочный подарок»|Mystery Gift (item)|Считаются все забеги.|All runs count.
+goal|145|raz|1|c5:100|-|Сломать 100 какашек|Destroy 100 poops|предмет «Фасоль»|Butter Bean (item)|Считаются все забеги.|All runs count.
+goal|353|raz|2|c194:5|-|Сломать 5 радужных какашек|Destroy 5 rainbow poops|предмет «Клоун Бозо»|Bozo (item)|Редкие и разноцветные. Считаются все забеги.|They are rare and colorful. All runs count.
+goal|146|raz|2|x|-|Собрать два шприца|Collect two syringes|предмет «Маленький мешочек»|Little Baggy (item)|За один забег возьмите любые два: «Стероидная ярость», «Вирус», «Гормоны роста», «Экспериментальное лечение», «Спидбол».|Take any two in one run: Roid Rage, The Virus, Growth Hormones, Experimental Treatment, Speed Ball.
+goal|147|raz|1|c17:30|-|Сдать кровь 30 раз|Donate blood 30 times|предмет «Пакет с кровью»|Blood Bag (item)|Донорский автомат стоит в аркадах. Считаются все забеги.|Blood donation machines stand in arcades. All runs count.
+goal|148|raz|2|c18:30|-|Взорвать 30 игровых автоматов|Blow up 30 slot machines|предмет «D4»|D4 (item)|Они стоят в аркадах и магазинах. Считаются все забеги.|They stand in arcades and shops. All runs count.
+goal|258|raz|2|x|121|Два солнца сразу|Two suns at once|малыш для игры вдвоём «Ослепляющий»|Blinding Baby (co-op baby)|Используйте «Пустую карту», когда держите карту «XIX - Солнце».|Use the Blank Card while holding XIX - The Sun.
+goal|321|raz|3|x|348|Пройти круг победы|Finish a victory lap|пилюля «Глотай!»|Gulp! (pill)|После победы над Агнцем игра предложит новый круг. Победите Агнца и в нём.|After The Lamb the game offers another lap. Defeat The Lamb in it as well.
+goal|360|raz|3|x|348|Пройти 2 круга победы|Finish 2 victory laps|брелок «Масло!»|Butter! (trinket)|После победы над Агнцем игра предлагает новый круг.|After The Lamb the game offers another lap.
+goal|337|raz|4|x|348|Пройти 3 круга победы|Finish 3 victory laps|режим RERUN|RERUN|После победы над Агнцем игра предлагает новый круг.|After The Lamb the game offers another lap.
+goal|322|raz|2|c22:3|-|Выиграть 3 забега подряд|Win 3 runs in a row|карта «Туз Треф»|Ace of Clubs (card)|Считаются обычные забеги, прерывать их нельзя.|Regular runs count, do not abandon them.
+goal|323|raz|3|x|-|Выиграть 5 раз подряд разными героями|Win 5 in a row with different characters|достижение «5 nights at moms»|5 Nights at Mom's (achievement)|Каждый раз берите нового героя.|Pick a new character every time.
+goal|354|raz|4|c193:7|-|Пройти 7 ежедневных забегов|Beat 7 daily runs|предмет «Сломанный модем»|Broken Modem (item)|Нужно дойти до конца и взять кубок.|Reach the end and take the trophy.
+goal|325|raz|4|c190:31|-|Сыграть 31 ежедневный забег|Play 31 daily runs|пилюля «Хорф!»|Horf! (pill)|Побеждать не обязательно.|You do not have to win.
+goal|336|raz|4|c192:5|-|Выиграть 5 ежедневных забегов подряд|Win 5 daily runs in a row|брелок «Треснувшая корона»|Cracked Crown (trinket)|Дни пропускать можно, проигрывать нельзя.|You may skip days, but not lose.
+goal|326|raz|3|x|34,78|Победить Агнца быстрее 20 минут|Defeat The Lamb in under 20 minutes|карта «Туз Бубен»|Ace of Diamonds (card)|Возьмите у Мамы «Негатив» и не задерживайтесь.|Take The Negative from Mom and hurry.
+goal|327|raz|3|x|34,78|Победить Агнца без припасов|Defeat The Lamb without supplies|карта «Туз пик»|Ace of Spades (card)|За весь забег не подбирайте сердца, монеты и бомбы.|Pick up no hearts, coins or bombs for the whole run.
+goal|328|raz|1|x|-|Начать заново 7 раз подряд|Restart 7 times in a row|достижение «Mr. Resetter!»|Mr. Resetter! (achievement)|Держите кнопку рестарта: R на клавиатуре.|Hold the restart button: R on the keyboard.
+goal|329|raz|3|x|-|Прожить на половине сердца|Live on half a heart|карта «Туз Червей»|Ace of Hearts (card)|Пройдите Пещеры, Глубины или Матку целиком, имея всего половину сердца. За Потерянного тоже считается.|Beat the Caves, the Depths or the Womb with only half a heart in total. Playing as The Lost counts.
+goal|330|raz|3|x|-|Собрать 50 предметов за забег|Collect 50 items in one run|пилюля «Вурп!»|Vurp! (pill)|Повторы тоже считаются.|Duplicates count.
+goal|355|raz|1|x|-|Собрать 5 спутников|Collect 5 familiars|предмет «Друг в коробке»|Buddy in a Box (item)|Возьмите 5 предметов-спутников за один забег.|Take 5 familiars in one run.
+goal|358|raz|1|c195:20|-|Подобрать 20 батареек|Pick up 20 batteries|брелок «Заколка»|Hairpin (trinket)|Считаются все забеги.|All runs count.
+goal|359|raz|1|c202:1|-|Поспать в кровати|Sleep in a bed|брелок «Деревянный крест»|Wooden Cross (trinket)|Кровать стоит в комнате Исаака: дверь открывают две бомбы или два ключа.|Beds stand in Isaac's rooms: the door takes two bombs or two keys.
+goal|385|raz|2|c202:10|-|Поспать в кровати 10 раз|Sleep in a bed 10 times|предмет «Одеяло»|Blanket (item)|Кровать стоит в комнате Исаака: дверь открывают две бомбы или два ключа.|Beds stand in Isaac's rooms: the door takes two bombs or two keys.
+goal|361|raz|2|x|-|Вырасти втрое|Grow three times bigger|карта «Огромный Рост»|Huge Growth (card)|Берите предметы и пилюли, от которых Исаак растёт: хватит 5-7.|Take items and pills that make Isaac bigger: 5 to 7 are enough.
+goal|362|raz|1|c196:20|-|Использовать 20 карт|Use 20 cards|карта «Древний Зов»|Ancient Recall (card)|Руны тоже считаются. Все забеги вместе.|Runes count too. All runs count.
+goal|363|raz|2|i232,337|138|Найти двое часов|Find two watches|карта «Прогулка по Эпохе»|Era Walk (card)|Возьмите оба предмета, можно в разных забегах.|Take both items, different runs count.
+goal|381|raz|2|i63,116,356|-|Найти три батарейки|Find three batteries|брелок «Удлинитель»|Extension Cord (trinket)|Возьмите все три предмета, можно в разных забегах.|Take all three items, different runs count.
+goal|364|raz|1|c197:50|-|Купить 50 вещей|Buy 50 things|предмет «Купон»|Coupon (item)|В магазинах, у дьявола и на чёрном рынке. Считаются все забеги.|In shops, Devil Rooms and black markets. All runs count.
+goal|366|raz|3|x|119,78|Открыть ящик в Тёмной комнате|Open the box in the Dark Room|предмет «Коробка для перевозки»|Moving Box (item)|Донесите «Ящик Пандоры» до Тёмной комнаты и используйте его там.|Bring Pandora's Box to the Dark Room and use it there.
+goal|367|raz|2|x|-|Собрать два предмета с батарейкой|Collect two battery items|предмет «Крокодильчики»|Jumper Cables (item)|За один забег возьмите любые два: «9 вольт», «Батарейка», «Аккумулятор».|Take any two in one run: 9 Volt, The Battery, Car Battery.
+goal|369|raz|2|x|-|Собрать две технологии|Collect two technologies|предмет «Технология Ноль»|Technology Zero (item)|Возьмите любые два предмета «Технология» за один забег.|Take any two Technology items in one run.
+goal|371|raz|1|c198:20|-|Открыть 20 запертых сундуков|Open 20 locked chests|предмет «Мистер Ми!»|Mr. ME! (item)|Золотые сундуки, которым нужен ключ. Считаются все забеги.|The golden ones that need a key. All runs count.
+goal|375|raz|1|c199:50|-|Взорвать 50 секретных стен|Blow open 50 secret walls|брелок «Дверной стопор»|Door Stop (trinket)|Входы в секретные комнаты и двери. Считаются все забеги.|Secret room entrances and doors. All runs count.
+goal|377|raz|3|c200:10|-|Взять «Сгусток крови» 10 раз|Take the Blood Clot 10 times|предмет «Гемолакрия»|Haemolacria (item)|Считаются все забеги.|All runs count.
+goal|382|raz|3|c201:5|150|Взять «Резиновый клей» 5 раз|Take the Rubber Cement 5 times|предмет «Плоский камень»|Flat Stone (item)|Считаются все забеги.|All runs count.
+goal|378|raz|3|x|-|Собрать 10 усилений скорострельности|Collect 10 tears upgrades|предмет «Лакрифагия»|Lachryphagy (item)|Предметы и пилюли «скорострельность ↑» за один забег.|Tears Up items and pills in one run.
+goal|379|raz|2|x|-|Зайти в 6 магазинов за забег|Enter 6 shops in one run|предмет «Портфель»|Schoolbag (item)|Не пропускайте магазин ни на одном этаже и берегите ключи.|Do not skip a shop on any floor and save your keys.
+goal|384|raz|1|x|-|Взорваться на своей отраве|Blow up on your own poison|предмет «Маленький блевун»|Lil Spewer (item)|Погибните от собственного ядовитого взрыва: «Рвотный корень», «Гнилая голова Боба» или пилюля «Хорф!».|Die from your own poison explosion: Ipecac, Bob's Rotten Head or the Horf! pill.
+goal|386|raz|3|x|321|Съесть 5 пилюль «Глотай!»|Eat 5 Gulp! pills|предмет «Шарики»|Marbles (item)|За один забег. «Плацебо» тоже считается.|In one run. Placebo counts too.
+goal|387|raz|2|x|-|Очаровать трёх врагов|Charm three enemies|предмет «Загадочное яйцо»|Mystery Egg (item)|В одной комнате должны быть сразу три очарованных врага.|Three charmed enemies in the same room at once.
+goal|388|raz|1|x|-|Собрать 20 синих мух|Gather 20 blue flies|брелок «Гнилой пенни»|Rotten Penny (trinket)|Все сразу, за один забег.|All at the same time.
+goal|389|raz|2|x|-|Навестись дважды|Home in twice|брелок «Маленький сгибатель»|Baby-Bender (trinket)|Используйте карту «I - Маг» или «Телепатию для чайников», когда слёзы уже самонаводятся.|Use I - The Magician or Telepathy For Dummies when your tears already home in.
+goal|406|raz|2|x|-|Собрать 3 звёздных предмета|Collect 3 star items|планетарии, брелок «Линза телескопа»|planetariums, Telescope Lens (trinket)|Знаки зодиака и другие предметы со звёздами, любые три за один забег.|Zodiac signs and other star items, any three in one run.
+goal|545|raz|3|c494:10|-|Победить 10 батарейных попрошаек|Kill 10 battery bums|брелок «Старый конденсатор»|Old Capacitor (trinket)|Их можно взорвать. Считаются все забеги.|Bombs work. All runs count.
+goal|523|raz|3|c495:5|-|Получить 5 предметов от батарейного попрошайки|Get 5 items from battery bums|брелок «Заряженный пенни»|Charged Penny (trinket)|Отдавайте ему монеты, пока он не заплатит предметом. Считаются все забеги.|Give them coins until they pay out with an item. All runs count.
+goal|582|raz|1|x|-|Потратить 40 монет в одном магазине|Spend 40 coins in one shop|предмет «Членская карта»|Member Card (item)|Накопите 40 монет и купите всё, что понравится.|Save up 40 coins and buy whatever you like.
+goal|583|raz|2|x|-|Потратить 99 монет|Spend 99 coins|предмет «Золотая бритва»|Golden Razor (item)|За один забег накопите 99 монет и потратьте все до одной.|In one run get 99 coins and spend every one of them.
+goal|638|raz|1|x|-|Сыграть по сети|Play online|достижение «Play Online»|Play Online (achievement)|Начните любой сетевой забег.|Start any online run.
+goal|474|pers|3|x|415,405|Открыть порченого Исаака|Unlock Tainted Isaac|Порченый Исаак|Tainted Isaac|Дойдите до Дома за Исаака и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Isaac and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|475|pers|3|x|415,405,1|Открыть порченую Магдалину|Unlock Tainted Magdalene|Порченая Магдалина|Tainted Magdalene|Дойдите до Дома за Магдалину и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Magdalene and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|476|pers|3|x|415,405,2|Открыть порченого Каина|Unlock Tainted Cain|Порченый Каин|Tainted Cain|Дойдите до Дома за Каина и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Cain and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|477|pers|3|x|415,405,3|Открыть порченого Иуду|Unlock Tainted Judas|Порченый Иуда|Tainted Judas|Дойдите до Дома за Иуду и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Judas and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|478|pers|3|x|415,405,32|Открыть порченого ???|Unlock Tainted ???|Порченый ???|Tainted ???|Дойдите до Дома за ??? и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as ??? and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|479|pers|3|x|415,405,42|Открыть порченую Еву|Unlock Tainted Eve|Порченая Ева|Tainted Eve|Дойдите до Дома за Еву и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Eve and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|480|pers|3|x|415,405,67|Открыть порченого Самсона|Unlock Tainted Samson|Порченый Самсон|Tainted Samson|Дойдите до Дома за Самсона и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Samson and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|481|pers|3|x|415,405,79|Открыть порченого Азазеля|Unlock Tainted Azazel|Порченый Азазель|Tainted Azazel|Дойдите до Дома за Азазеля и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Azazel and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|482|pers|3|x|415,405,80|Открыть порченого Лазаря|Unlock Tainted Lazarus|Порченый Лазарь|Tainted Lazarus|Дойдите до Дома за Лазаря и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Lazarus and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|483|pers|3|x|415,405,81|Открыть порченого Эдема|Unlock Tainted Eden|Порченый Эдем|Tainted Eden|Дойдите до Дома за Эдема и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Eden and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|484|pers|3|x|415,405,82|Открыть порченого Потерянного|Unlock Tainted Lost|Порченый Потерянный|Tainted Lost|Дойдите до Дома за Потерянного и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as The Lost and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|485|pers|3|x|415,405,199|Открыть порченую Лилит|Unlock Tainted Lilith|Порченая Лилит|Tainted Lilith|Дойдите до Дома за Лилит и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Lilith and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|486|pers|3|x|415,405,251|Открыть порченого Хранителя|Unlock Tainted Keeper|Порченый Хранитель|Tainted Keeper|Дойдите до Дома за Хранителя и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Keeper and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|487|pers|3|x|415,405,340|Открыть порченого Аполлиона|Unlock Tainted Apollyon|Порченый Аполлион|Tainted Apollyon|Дойдите до Дома за Аполлиона и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Apollyon and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|488|pers|3|x|415,405,390|Открыть порченого Забытого|Unlock Tainted Forgotten|Порченый Забытый|Tainted Forgotten|Дойдите до Дома за Забытого и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as The Forgotten and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|489|pers|3|x|415,405,404|Открыть порченую Вифанию|Unlock Tainted Bethany|Порченая Вифания|Tainted Bethany|Дойдите до Дома за Вифанию и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Bethany and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.
+goal|490|pers|3|x|415,405|Открыть порченого Иакова|Unlock Tainted Jacob|Порченый Иаков|Tainted Jacob|Дойдите до Дома за Иакова и Исава и используйте «Красный ключ» или «Треснувший ключ» в коридоре перед маминой спальней. За дверью будет чулан.|Reach Home as Jacob and Esau and use the Red Key or a Cracked Key in the hallway before Mom's bedroom. There is a closet behind the door.

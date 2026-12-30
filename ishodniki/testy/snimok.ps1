@@ -16,7 +16,9 @@ public static class Snimok {
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int kak);
     public struct RECT { public int L, T, R, B; }
-    public static IntPtr Okno(int pid) { IntPtr res = IntPtr.Zero; EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) { res = h; return false; } return true; }, IntPtr.Zero); return res; }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
+    static string Klass(IntPtr h) { System.Text.StringBuilder s = new System.Text.StringBuilder(100); GetClassName(h, s, 100); return s.ToString(); }   // у процесса бывает и служебное окно Internet Explorer
+    public static IntPtr Okno(int pid) { IntPtr res = IntPtr.Zero; EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h) && Klass(h).StartsWith("WindowsForms")) { res = h; return false; } return true; }, IntPtr.Zero); return res; }
     public static void Snyat(IntPtr h, string file) { RECT r; GetWindowRect(h, out r); using (Bitmap b = new Bitmap(r.R - r.L, r.B - r.T)) { using (Graphics g = Graphics.FromImage(b)) { IntPtr dc = g.GetHdc(); PrintWindow(h, dc, 2); g.ReleaseHdc(dc); } b.Save(file); } }
 }
 '@

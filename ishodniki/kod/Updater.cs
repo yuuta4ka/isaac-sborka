@@ -110,7 +110,7 @@ class Updater
         Refusal problem = null;
         foreach (string address in Addresses)
         {
-            try { Release = ReleaseInfo.Parse(Net.Get(address + "versiya.txt", 8192), publicKey); return Release; }
+            try { Release = ReleaseInfo.Parse(Net.Get(address + "versiya.txt", 8192, 8000), publicKey); return Release; }
             catch (WebException e) { launcher.Journal.Write("net", address + " " + e.Message); }
             catch (Refusal e) { problem = e; launcher.Journal.Write("bad", address + " " + e.Message); }
         }
@@ -143,15 +143,15 @@ class Updater
         {
             ReleaseInfo r = FetchRelease();
             if (r == null) throw new Refusal(Say.T("GitHub не отвечает.", "GitHub does not answer."));
-            if (r.Build < mine) { launcher.Log("note", Say.T("На GitHub версия старше вашей, её не ставлю.", "The version on GitHub is older than yours, it is not installed.")); return false; }
-            if (r.Build == mine && r.ArchiveSha == InstalledSha()) { launcher.Log("ok", Say.T("Версия ", "Version ") + mine + Say.T(", самая свежая", " is the latest")); return false; }
+            if (r.Build < mine) { launcher.Log("note", Say.T("На GitHub сборка старше вашей, её не ставлю.", "The build on GitHub is older than yours, it is not installed.")); return false; }
+            if (r.Build == mine && r.ArchiveSha == InstalledSha()) { launcher.Log("ok", Say.T("Сборка ", "Build ") + mine + Say.T(", самая свежая", " is the latest")); return false; }
 
-            launcher.Progress(12, Say.T("Скачиваю версию ", "Downloading version ") + r.Build);
+            launcher.Progress(12, Say.T("Скачиваю сборку ", "Downloading build ") + r.Build);
             byte[] zip = DownloadChecked(r.ArchiveName, MaxArchive, r.ArchiveSize, r.ArchiveSha);
-            if (zip == null) throw new Refusal(Say.T("Новая версия не скачалась целиком, попробуйте через пять минут.", "The new version was not downloaded completely, try again in five minutes."));
+            if (zip == null) throw new Refusal(Say.T("Новая сборка не скачалась целиком, попробуйте через пять минут.", "The new build was not downloaded completely, try again in five minutes."));
             Unpack(zip);
             Files.WriteSafely(SeenVersionFile, "versiya=" + r.Build + "\nsha256=" + r.ArchiveSha + "\n");
-            launcher.Log("ok", Say.T("Скачана версия ", "Downloaded version ") + r.Build);
+            launcher.Log("ok", Say.T("Скачана сборка ", "Downloaded build ") + r.Build);
             return true;
         }
         catch (Refusal e)

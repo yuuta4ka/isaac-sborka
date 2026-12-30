@@ -12,7 +12,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; -ms-user-select: none; c
 .sl-centr { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
 #b-centr { -ms-flex: 1 1 0px; flex: 1 1 0px; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
 #b-centr > .okno { display: none; margin-bottom: 8px; min-height: 0; -ms-flex-direction: column; flex-direction: column; }
-.s-home .gl, .s-mods #p-mods, .s-friends #p-friends, .s-manual #p-manual, .s-repair #p-repair, .s-admin #p-admin, .s-setup #p-setup { display: flex !important; }
+.s-home .gl, .s-goals #p-goals, .s-mods #p-mods, .s-friends #p-friends, .s-manual #p-manual, .s-repair #p-repair, .s-admin #p-admin, .s-setup #p-setup { display: flex !important; }
 .str, #b-hod { -ms-flex: 3 1 0px; flex: 3 1 0px; }
 #b-news { -ms-flex: 2 1 0px; flex: 2 1 0px; }
 #b-igrat { -ms-flex: 0 0 auto; flex: 0 0 auto; }
@@ -22,6 +22,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; -ms-user-select: none; c
 .telo > * { -ms-flex: 0 0 auto; flex: 0 0 auto; }
 .rast { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .bok .okno { margin-bottom: 10px; }
+/* Столбцу не хватило высоты (sideColumns в listy.js): отступы меньше, подарки мельче */
+.bok.tesno .okno { margin-bottom: 3px !important; }
+.bok.tesno #g-ryad { zoom: 0.72; }
+.bok.tesno #b-knopki img { margin-bottom: 1px; }
 .c { text-align: center; }
 img { border: 0; }
 a { cursor: pointer; }
@@ -31,7 +35,6 @@ a { cursor: pointer; }
 .pokoj .staroe { display: none !important; }
 .kolhoz .t-k, .win95 .t-9, .kosmos .t-s { display: block !important; }
 .pokoj span.t-p { display: inline !important; }
-.pokoj svg.t-p { display: inline-block !important; }
 input[type=button] { cursor: pointer; }
 input[type=radio] { margin: 1px 4px 1px 0; vertical-align: middle; }
 label { display: block; }
@@ -55,7 +58,8 @@ table.poch input { width: 192px; }
 /* инструкция */
 #t-instr h3 { margin: 12px 0 3px 0; font-size: 15px; }
 #t-instr p { margin: 0 0 6px 0; }
-#t-instr .pt { margin: 0 0 4px 18px; text-indent: -14px; }
+#t-instr .pt { margin: 0 0 4px 22px; text-indent: -18px; }
+#t-instr .pt i { display: inline-block; width: 18px; text-indent: 0; font-style: normal; }
 #t-instr { word-wrap: break-word; padding: 6px 10px; }
 /* каталог модов */
 #mody-r { display: flex; min-height: 0; -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; }
@@ -64,7 +68,7 @@ table.poch input { width: 192px; }
 #m-spisok b { display: block; padding: 4px 2px 1px 2px; }
 #m-kart { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; overflow-y: auto; overflow-x: hidden; padding: 6px; }
 #m-kart h3 { margin: 0; font-size: 17px; text-align: center; word-wrap: break-word; }
-#foto { position: relative; width: 260px; height: 200px; margin: 6px auto 2px auto; overflow: hidden; background: #C0C0C0; border: 3px inset #E0E0E0; cursor: pointer; }
+#foto { position: relative; width: 260px; max-width: 100%; height: 200px; margin: 6px auto 2px auto; overflow: hidden; background: #C0C0C0; border: 3px inset #E0E0E0; cursor: pointer; }
 #foto-a { position: absolute; left: 6px; top: 4px; font: 11px "Times New Roman"; color: #000; }
 #shtora { position: absolute; overflow: hidden; height: 0; }
 #shtora img { display: block; }
@@ -95,7 +99,10 @@ table.poch input { width: 192px; }
 #m-verh, #m-niz, .stroka { display: flex; -ms-flex-align: center; align-items: center; margin-bottom: 6px; }
 #m-verh > *, #m-niz > *, .stroka > * { -ms-flex: 0 0 auto; flex: 0 0 auto; margin-right: 6px; }
 #m-pusto { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; }
-.mini { display: none; }
+/* Сборка ещё не скачана: показывать нечего, только подсказка на весь лист */
+.bez-modov #m-verh, .bez-modov #m-kart { display: none !important; }
+.bez-modov #m-spisok { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; width: auto !important; margin-right: 0 !important; padding: 6px; overflow: hidden; }
+.mini, .bumaga, .begunok { display: none; }
 #m-niz { margin: 6px 0 2px 0; }
 #m-niz input[type=text] { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
 input[type=text] { font: 13px "Segoe UI", Tahoma, sans-serif; padding: 3px 6px; -ms-user-select: text; }
@@ -113,7 +120,7 @@ input[type=text] { font: 13px "Segoe UI", Tahoma, sans-serif; padding: 3px 6px; 
 #n-pravo input { display: block; width: 172px; margin: 2px 0; }
 #nomer { font: bold 20px Consolas, "Courier New", monospace; }
 #nomer-t { font-size: 11px; }
-#v-friend { font-size: 12px; font-weight: bold; }
+#v-friend { font-size: 12px; font-weight: bold; word-wrap: break-word; }
 
 /* друзья */
 #d-telo h3 { margin: 4px 0; font-size: 15px; }
@@ -123,9 +130,11 @@ input[type=text] { font: 13px "Segoe UI", Tahoma, sans-serif; padding: 3px 6px; 
 .drug { display: flex; -ms-flex-align: center; align-items: center; padding: 6px 0; border-top: 1px solid; border-color: inherit; }
 .drug .levo { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
 .drug input { margin-left: 6px; }
+.levo { padding-left: 16px; word-wrap: break-word; }
+.kto { position: relative; }
 .kto span { margin-left: 6px; font-size: 11px; }
 .chto { font-size: 12px; }
-.ogonek { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 5px; background: #909090; }
+.ogonek { position: absolute; left: -16px; top: 0.4em; width: 9px; height: 9px; border-radius: 5px; background: #909090; }
 .ogonek.da { background: #30B050; }
 #d-beda { color: #D04030; font-weight: bold; }
 #d-stroka-imya { margin-top: 10px; }
@@ -134,3 +143,83 @@ input[type=text] { font: 13px "Segoe UI", Tahoma, sans-serif; padding: 3px 6px; 
 #yazyki { margin-top: 4px; padding-top: 4px; border-top: 1px dotted; }
 #sovety { white-space: pre-line; }
 .en #b-menu a { letter-spacing: 0; }
+
+/* цели: строка .cel - рисунок .cel-k, текст .cel-t, кнопка. Бумажка с рисунком одинаковая во всех темах */
+#c-verh { display: flex; -ms-flex-align: center; align-items: center; margin-bottom: 6px; }
+#c-verh > * { -ms-flex: 0 0 auto; flex: 0 0 auto; margin-right: 6px; }
+#c-skolko { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; margin-right: 0 !important; text-align: right; }
+#c-beda { padding: 14px 6px; }
+#c-telo { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-height: 0; display: flex; -ms-flex-direction: column; flex-direction: column; }
+#c-vse { -ms-flex: 1 1 0px; flex: 1 1 0px; min-height: 0; display: flex; }
+#c-razdely { -ms-flex: 0 0 142px; flex: 0 0 142px; margin-right: 6px; overflow-y: auto; overflow-x: hidden; }
+#c-razdely a { display: flex; padding: 2px 5px; font-size: 12px; text-decoration: none; }
+#c-razdely span { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
+#c-razdely i { margin-left: 4px; font-style: normal; opacity: 0.7; }
+#c-spisok { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; overflow-y: auto; overflow-x: hidden; }
+#c-podskazka { padding: 2px 4px 8px 4px; }
+.cel { display: flex; -ms-flex-align: start; align-items: flex-start; padding: 7px 4px; border-top: 1px solid rgba(128,128,128,0.4); }
+.cel:first-child { border-top: 0; }
+.cel > * { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.cel-k { width: 70px; height: 70px; margin-right: 9px; background: #E9DEC4 no-repeat center; background-size: 64px 64px; color: #A8987A; font: bold 30px/70px Georgia, serif; text-align: center; }
+.cel-t { -ms-flex: 1 1 0px !important; flex: 1 1 0px !important; min-width: 0; }
+.cel-z b { font-size: 14px; margin-right: 3px; }
+.cel-z span { font-size: 11px; white-space: nowrap; }
+.cel-h { font-size: 12px; margin: 1px 0; }
+.cel-n { font-size: 12px; }
+.cel-p { display: flex; -ms-flex-align: center; align-items: center; margin: 3px 0; font-size: 12px; }
+.cel-p span { -ms-flex: 0 0 auto; flex: 0 0 auto; margin-left: 8px; }
+.cel-l { -ms-flex: 1 1 0px; flex: 1 1 0px; height: 9px; overflow: hidden; }
+.cel-l div { height: 100%; }
+.cel > input { margin-left: 8px; }
+.cel-g { font-style: normal; margin: 0 6px; }
+.gotova { opacity: 0.6; }
+.zakryta .cel-k, .zakryta .cel-h, .zakryta .cel-z { opacity: 0.55; }
+.cel-zag { display: flex; -ms-flex-align: center; align-items: center; margin: 10px 0 4px 0; }
+.cel-zag h3 { margin: 0 10px 0 0; font-size: 15px; }
+.cel-zag .melko { -ms-flex: 1 1 0px; flex: 1 1 0px; }
+.cel-d { display: flex; padding: 2px 0; font-size: 12px; }
+.cel-d span { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
+.cel-d font { margin-left: 8px; opacity: 0.7; }
+.nazhata { font-weight: bold !important; }
+
+/* подарки за цели: плитки, в каждой спрайт из podarki.js. Кадры спрайта лежат в ряд, видно один */
+.polka { display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; }
+.podarok { display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; width: 70px; height: 70px; margin: 0 5px 5px 0; background: #2C3766; border-radius: 6px; overflow: hidden; color: #FFD66B; font: bold 15px Georgia, serif; }
+i.kadry, i.ten-p { display: block; background-repeat: no-repeat; }
+i.ten-p { background-size: 100% 100%; opacity: 0.55; }   /* подарок ещё не получен: тень вместо цвета */
+#b-podarki .podarok { width: 36px; height: 36px; margin: 1px; border-radius: 3px; }
+#b-podarki .podarok.zv { font-size: 11px; }
+#b-podarki .polka { -ms-flex-pack: center; justify-content: center; }
+
+/* цели на главной */
+#b-celi { -ms-flex: 0 0 auto; flex: 0 0 auto; }
+.rabota #b-celi { display: none !important; }   /* пока идёт работа, место нужно её ходу */
+.g-cel { display: block; margin-bottom: 5px; color: inherit !important; background: none !important; text-decoration: none !important; }
+.g-cel .cel-l { height: 7px; }
+.g-z { display: flex; }
+.g-z span { -ms-flex: 1 1 0px; flex: 1 1 0px; min-width: 0; }
+.g-z i { margin-left: 8px; font-style: normal; }
+.g-k, .g-h, .g-seg, .g-pred { display: none; }   /* значок цели, что делать и предложения: только в спокойной теме */
+.g-pusto { display: inline-block; margin-right: 10px; }
+
+/* праздник: цель выполнена */
+.prazdnik #ok-r > img { display: none !important; }
+.prazdnik #ok-t { margin: 0; text-align: center; font-size: 14px !important; }
+.prazdnik #ok-t h2 { margin: 0 0 8px 0; font-size: 22px; }
+.pr-list { width: 144px; height: 144px; margin: 0 auto 10px auto; background: #E9DEC4 no-repeat center; border-radius: 4px; }
+.pr-podarok { display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; margin-top: 10px; }
+.pr-podarok .podarok { margin: 0 10px 0 0; }
+#konfetti { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 21; overflow: hidden; pointer-events: none; }
+#konfetti:empty { display: none; }
+#konfetti i { position: absolute; top: -20px; width: 8px; height: 13px; animation: padat0 3s linear forwards; }
+#konfetti .kf1 { animation-name: padat1; width: 10px; height: 7px; }
+#konfetti .kf2 { animation-name: padat2; width: 6px; height: 11px; }
+@keyframes padat0 { from { transform: translate(0px, 0px) rotate(0deg); } to { transform: translate(60px, 1100px) rotate(900deg); } }
+@keyframes padat1 { from { transform: translate(0px, 0px) rotate(40deg); } to { transform: translate(-70px, 1100px) rotate(-700deg); } }
+@keyframes padat2 { from { transform: translate(0px, 0px) rotate(80deg); } to { transform: translate(20px, 1100px) rotate(1200deg); } }
+
+/* Огоньки мигают медленно и по очереди */
+@keyframes ogonki { 0% { opacity: 1; } 50% { opacity: 0.35; } 100% { opacity: 1; } }
+.spit .o1, .spit .o2, .spit .korabl img { animation-play-state: paused; }
+.o1 { animation: ogonki 3.6s ease-in-out infinite; }
+.o2 { animation: ogonki 3.6s ease-in-out 1.8s infinite; }

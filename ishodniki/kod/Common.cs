@@ -6,6 +6,7 @@ using System.IO;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 
 // Отказ с текстом для человека. Всё остальное считается сбоем и пишется в журнал целиком.
 class Refusal : Exception { public Refusal(string text) : base(text) { } }
@@ -93,10 +94,12 @@ class Journal
 }
 
 // Личные настройки этого компьютера: moi-nastrojki.txt. Испорченный или пропавший файл значит «всё по умолчанию».
+// Пишут сюда и окно, и фоновая работа, поэтому по одному (gate). Файл в этот миг может читать антивирус, поэтому пробуем несколько раз.
 class Settings
 {
     readonly string path;
     readonly Dictionary<string, string> values;
+    readonly object gate = new object();
 
     public Settings(string folder)
     {
@@ -116,17 +119,24 @@ class Settings
 
     public string this[string name]
     {
-        get { string v; return values.TryGetValue(name, out v) ? v : ""; }
+        get { lock (gate) { string v; return values.TryGetValue(name, out v) ? v : ""; } }
         set
         {
-            value = (value ?? "").Replace("\r", "").Replace("\n", " ");
-            if (this[name] == value) return;
-            values[name] = value;
-            StringBuilder b = new StringBuilder();
-            foreach (KeyValuePair<string, string> v in values) b.Append(v.Key).Append('=').Append(v.Value).Append("\r\n");
-            try { Files.WriteSafely(path, b.ToString()); }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
+            lock (gate)
+            {
+                value = (value ?? "").Replace("\r", "").Replace("\n", " ");
+                if (this[name] == value) return;
+                values[name] = value;
+                StringBuilder b = new StringBuilder();
+                foreach (KeyValuePair<string, string> v in values) b.Append(v.Key).Append('=').Append(v.Value).Append("\r\n");
+                for (int attempt = 0; attempt < 8; attempt++)
+                {
+                    try { Files.WriteSafely(path, b.ToString()); return; }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                    Thread.Sleep(10);
+                }
+            }
         }
     }
 }
@@ -134,7 +144,7 @@ class Settings
 static class Net
 {
     // Любая беда с сетью приходит наружу как WebException, слишком большой ответ тоже.
-    public static byte[] Get(string url, int maxBytes) { return Send(url, null, null, maxBytes, 15000); }
+    public static byte[] Get(string url, int maxBytes, int timeout = 15000) { return Send(url, null, null, maxBytes, timeout); }
     public static string PostForm(string url, string form) { return Encoding.UTF8.GetString(Send(url, Encoding.UTF8.GetBytes(form), "application/x-www-form-urlencoded", 8 * 1024 * 1024, 20000)); }
     public static string PostJson(string url, string json) { return Encoding.UTF8.GetString(Send(url, Encoding.UTF8.GetBytes(json), "application/json", 256 * 1024, 10000)); }
 

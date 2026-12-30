@@ -76,7 +76,7 @@ if ($rsa.ToXmlString($false) -ne $cfg.klyuch) { Stop-Vse 'Закрытый кл�
 Copy-Item -LiteralPath (Join-Path $here 'README.md') -Destination $repo -Force
 foreach ($n in 'ishodniki', 'kartinki') { if (Test-Path -LiteralPath "$repo\$n") { Remove-Item -LiteralPath "$repo\$n" -Recurse -Force }; New-Item -ItemType Directory -Force "$repo\$n" | Out-Null }
 Copy-Item "$here\kartinki\*.png" "$repo\kartinki"
-foreach ($n in 'kod', 'okno', 'risunki', 'app.manifest') { Copy-Item -LiteralPath "$here\src\$n" -Destination "$repo\ishodniki" -Recurse }
+foreach ($n in 'kod', 'okno', 'risunki', 'dannye', 'app.manifest') { Copy-Item -LiteralPath "$here\src\$n" -Destination "$repo\ishodniki" -Recurse }
 foreach ($n in 'server', 'testy', 'sobrat.ps1', 'vylozhit.ps1', 'kartinki.ps1', 'KAK-USTROENO.md') { Copy-Item -LiteralPath "$here\$n" -Destination "$repo\ishodniki" -Recurse }
 
 # 4. Личного в открытой папке быть не должно

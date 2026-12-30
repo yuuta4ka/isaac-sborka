@@ -1,6 +1,6 @@
 ﻿param([string]$Akkaunt, [string]$Repo = 'isaac-sborka', [string]$Versiya, [string]$Kuda, [string]$Nomer, [string]$Klyuch)
 # Собирает Isaac-launcher.exe компилятором, который уже есть в Windows.
-#   src\kod - программа, src\okno - страница окна, src\ui - готовые картинки, src\risunki - чем они нарисованы.
+#   src\kod - программа, src\okno - страница окна, src\dannye - каталог целей, их значки и подарки, src\ui - готовые картинки, src\risunki - чем они нарисованы.
 #   -Akkaunt <имя>    один раз: имя аккаунта GitHub, оно запоминается в nastrojki.json.
 #   -Versiya 1.0.1    новый номер лаунчера: тогда лаунчер друга обновит и сам себя.
 #   -Kuda, -Nomer, -Klyuch   для проверок: другой файл, номер и открытый ключ.
@@ -42,7 +42,7 @@ try {
     $out = if ($Kuda) { $Kuda } else { Join-Path $here 'Isaac-launcher.exe' }
     # Если лаунчер сейчас открыт, его файл нельзя перезаписать, но можно переименовать. Старый уберёт сам лаунчер при следующем запуске.
     if (Test-Path -LiteralPath $out) { try { [IO.File]::Delete($out) } catch { $st = "$out.staryj"; if (Test-Path -LiteralPath $st) { $st = "$out.$(Get-Date -Format HHmmss).staryj" }; Move-Item -LiteralPath $out -Destination $st } }
-    $res = @("/res:$tmp\nastrojki.txt,nastrojki.txt") + @(Get-ChildItem (Join-Path $src 'okno') -File | ForEach-Object { "/res:$($_.FullName),ui.$($_.Name)" }) + @(Get-ChildItem $ui -File | Where-Object { $_.Extension -ne '.ico' } | ForEach-Object { "/res:$($_.FullName),ui.$($_.Name)" })
+    $res = @("/res:$tmp\nastrojki.txt,nastrojki.txt", "/res:$src\dannye\celi.txt,celi.txt", "/res:$src\dannye\risunki.txt,risunki.txt", "/res:$src\dannye\podarki.txt,podarki.txt") + @(Get-ChildItem (Join-Path $src 'okno') -File | ForEach-Object { "/res:$($_.FullName),ui.$($_.Name)" }) + @(Get-ChildItem $ui -File | Where-Object { $_.Extension -ne '.ico' } | ForEach-Object { "/res:$($_.FullName),ui.$($_.Name)" })
     & $csc /nologo /utf8output /codepage:65001 /target:winexe /optimize+ /warn:4 "/out:$out" "/win32icon:$ui\ikonka.ico" "/win32manifest:$src\app.manifest" /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.Web.Extensions.dll @res "$src\kod\*.cs" "$tmp\Versiya.cs"
     if ($LASTEXITCODE) { throw 'лаунчер не собрался, ошибки выше' }
     Write-Host "  [OK] $out, версия лаунчера $n, $([math]::Round((Get-Item $out).Length / 1KB)) КБ, GitHub: $who/$rp"
