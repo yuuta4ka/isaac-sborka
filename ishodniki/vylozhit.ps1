@@ -91,7 +91,7 @@ if (-not $Kuda) {
     $root = Split-Path $here; [IO.File]::WriteAllBytes((Join-Path $root 'Isaac-online-sborka-dlya-druga.zip'), $zip)
     $pf = Join-Path $root 'PROMPT-DLYA-AGENTA-DRUGA.txt'
     if (Test-Path -LiteralPath $pf) {
-        $p = [IO.File]::ReadAllText($pf, $utf8); $p2 = $p -replace '(?m)^(SHA256 архива: )[0-9A-F]{64}', "`1$sha" -replace '(ВЕРСИЯ СБОРКИ: |Версия должна остаться )\d+\.\d+\.\d+', "`1$ver"
+        $p = [IO.File]::ReadAllText($pf, $utf8); $p2 = $p -replace '(?m)^(SHA256 архива: )[0-9A-F]{64}', "`${1}$sha" -replace '(ВЕРСИЯ СБОРКИ: |Версия должна остаться )\d+\.\d+\.\d+', "`${1}$ver"
         if ($p2 -ne $p) { [IO.File]::WriteAllText($pf, $p2, $utf8) }
     }
 }
